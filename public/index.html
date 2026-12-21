@@ -29,7 +29,25 @@ dialog{background:var(--paper);color:var(--ink);width:min(610px,94vw);border:0;b
 #viewer{background:#101327;color:white;text-align:center;width:min(96vw,1350px)}#large{width:100%;height:65dvh;object-fit:contain}#viewer nav{justify-content:center}#viewer button{background:white;color:#231e39}
 .entry{padding:16px 0;border-bottom:1px solid var(--line)}.entry strong{display:block}.entry .summary{font-size:.94rem}
 </style>
-</head><body><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><b>◆ &nbsp; Sân khấu &nbsp; / &nbsp; <span id="role"></span></b><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
+<style>
+.screen .story .pics{position:relative;display:block;overflow:hidden;border-radius:16px}
+.screen .story .pics button.photo{width:100%;display:block;background:#101329}
+.screen .story .pics .photo img,.screen #large{height:70vh;height:70dvh;width:100%;object-fit:contain;display:block}
+.screen .story .pics button.photo[hidden]{display:none}
+.screen .story .pics .steps{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#101329de;color:white;border-radius:24px;padding:4px 6px;white-space:nowrap;font-weight:650}
+.screen .story .pics .steps button{background:#ffffff20;color:white;border:0;border-radius:50%;width:38px;height:38px;padding:0;text-align:center;margin:0;font-size:20px}
+.screen main:has(.pics){max-width:none;padding:1vh 2vw}
+.screen main:has(.pics) header{display:none}
+.screen main:has(.pics) h1{font-size:4vh;margin:0 0 1vh;line-height:1.2}
+.screen .story .pics{margin:0 auto}
+.screen .story .summary{font-size:2.3vh;line-height:1.25;margin:.7vh auto;max-height:6vh;overflow:auto}
+.screen main:has(.pics) section{margin:0;padding:.6vh 1vw}
+.screen main:has(.pics) .big{font-size:4.2vh}
+.screen main:has(.pics) h2{font-size:2.5vh;margin:0;line-height:1.25}
+.screen main:has(.pics) .grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:6px;margin-bottom:.5vh}
+.screen main:has(.pics) progress{display:block;margin:.6vh auto;width:70%;height:1vh}
+.screen main:has(.pics) .story{margin-bottom:.7vh}
+</style></head><body><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><b>◆ &nbsp; Sân khấu &nbsp; / &nbsp; <span id="role"></span></b><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
 
@@ -43,10 +61,30 @@ const phases={setup:'Chuẩn bị',wait:'Đón giám khảo',live:'Đang chấm'
 function btn(t,op,arg='',cl='',off=false){return '<button type="button" class="'+cl+'" data-op="'+op+'" data-arg="'+arg+'" '+(off?'disabled':'')+'>'+esc(t)+'</button>'}
 function src(ref){return '/api?photo='+encodeURIComponent(ref)}
 function intro(i){return d.intros?.[i]||{text:'',photos:[]}}
-function info(i){
+const slides=new Map()
+function advanceSlide(box,delta){
+ const images=[...box.querySelectorAll('.photo')]
+ if(images.length<2)return
+ const n=((slides.get(box.dataset.item)||0)+delta+images.length)%images.length
+ slides.set(box.dataset.item,n)
+ images.forEach((img,k)=>img.hidden=k!==n)
+ box.querySelector('output').textContent=(n+1)+' / '+images.length
+}
+setInterval(()=>{
+ if(role==='screen'&&!$('viewer').open)document.querySelectorAll('.pics').forEach(box=>advanceSlide(box,1))
+},6000)
+function originalInfo(i){
  const o=intro(i)
  if(!o.text&&!o.photos.length)return ''
  return '<div class="story">'+(o.photos.length?'<div class="pics">'+o.photos.map((r,k)=>'<button class="photo" data-op="zoom" data-arg="'+i+'" data-no="'+k+'" aria-label="Phóng to ảnh '+(k+1)+'"><img loading="lazy" alt="Ảnh '+(k+1)+' · Bài '+(i+1)+'" src="'+src(r)+'"></button>').join('')+'</div>':'')+(o.text?'<div class="summary">'+esc(o.text)+'</div>':'')+'</div>'
+}
+function info(i){
+ if(role!=='screen')return originalInfo(i)
+ const o=intro(i)
+ if(!o.text&&!o.photos.length)return ''
+ const active=(slides.get(String(i))||0)%Math.max(1,o.photos.length)
+ const controls=o.photos.length>1?'<div class="steps"><button aria-label="Ảnh trước" data-op="slide" data-arg="-1">‹</button><output>'+(active+1)+' / '+o.photos.length+'</output><button aria-label="Ảnh sau" data-op="slide" data-arg="1">›</button></div>':''
+ return '<div class="story">'+(o.photos.length?'<div class="pics" data-item="'+i+'">'+o.photos.map((r,k)=>'<button '+(k===active?'':'hidden ')+'class="photo" data-op="zoom" data-arg="'+i+'" data-no="'+k+'" aria-label="Phóng to ảnh '+(k+1)+'"><img loading="lazy" alt="Ảnh '+(k+1)+' · Bài '+(i+1)+'" src="'+src(r)+'"></button>').join('')+controls+'</div>':'')+(o.text?'<div class="summary">'+esc(o.text)+'</div>':'')+'</div>'
 }
 let draft,zoomed
 function editor(i){
@@ -247,6 +285,7 @@ document.addEventListener('click',e=>{
  if(op==='saveStory')return saveStory()
  if(op==='cancelStory')return $('editor').close()
  if(op==='removePhoto'){draft.photos.splice(i,1);return preview()}
+ if(op==='slide')return advanceSlide(b.closest('.pics'),i)
  if(op==='zoom')return zoom(i,Number(b.dataset.no))
  if(op==='hide')return $('viewer').close()
  if(op==='prev'||op==='next')return zoom(zoomed.i,zoomed.k+(op==='next'?1:-1))
