@@ -211,7 +211,7 @@ body.screen #speaker:not([hidden]){display:block;position:fixed;bottom:12px;righ
 @keyframes pulse55{to{transform:scale(1.045);box-shadow:0 0 0 18px #fcd36a14,0 0 100px #ffca6396}}
 }
 </style>
-</head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
+<style>.retryPanel{border-color:#a56c42}.retryPanel button{color:inherit;border:1px solid #cd854b;white-space:normal}.retryPanel button:hover{background:#934327;color:white}.retryPanel .line{flex-wrap:wrap}</style></head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
 <dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
@@ -450,10 +450,11 @@ function request(op='read',extra={}){
   }
   if(role==='judge'&&x.j!==undefined)try{sessionStorage.setItem('judge.'+cfg.url,key)}catch(e){}
   syncCue()
-  const signature=role==='screen'&&x.phase==='awards'?[x.phase,x.ceremony?.revealAt,x.ceremony?.step].join('|'):[x.ceremony?.revealAt,x.styleRev,x.ceremony?.step,x.ceremony?.running,x.slideSeconds,x.mediaRev,x.phase,x.i,x.mine,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
+  const signature=role==='screen'&&x.phase==='awards'?[x.phase,x.ceremony?.revealAt,x.ceremony?.step].join('|'):[x.ceremony?.revealAt,x.styleRev,x.ceremony?.step,x.ceremony?.running,x.slideSeconds,x.mediaRev,x.phase,x.i,x.mine,x.round,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
   status('')
   if(write||signature!==last||(d.phase==='awards'&&d.ceremony&&!preShow()&&paintedAt!==d.ceremony.revealAt)){
    last=signature;draw();syncSlides()
+   if(op==='resetEntry')status(extra.reopen?'Đã mở lượt chấm mới.':'Đã về phòng chờ. Chọn Mở ở bài muốn chấm.')
    if(op==='timing')status('Đã lưu · '+timingText(x.slideSeconds))
    if(op==='customize')status('Đã lưu tùy chỉnh sân khấu.')
    if(op==='score')status('Đã lưu '+extra.value+'/10.')
@@ -563,7 +564,7 @@ function suspense(rank){
 
 function ceremonyConfig(){
  const s=d.style
- if(!s)return '<p>Hãy triển khai Code.gs V5.5 trước khi trao giải.</p>'
+ if(!s)return '<p>Hãy triển khai Code.gs V5.6 trước khi trao giải.</p>'
  return '<section class="configure"><div class="line"><div><small>Thiết lập sân khấu</small><h2>'+esc(s.name)+'</h2>'+ (s.auto?'Tự động · '+s.delay+' giây mỗi hạng':'MC điều khiển từng hạng')+'</div>'+soundButton()+btn('Tùy chỉnh','configShow','','primary')+'</div></section>'
 }
 function showSettings(){
@@ -639,6 +640,7 @@ function admin(){
   h+='<section><small>'+d.order.filter(complete).length+' / '+d.t.length+' bài hoàn tất</small><h2>'+(i<0?'Sẵn sàng bắt đầu':title(i))+'</h2>'
   if(i>=0)h+='<p>'+d.g.map((g,j)=>esc(g)+(d.marks[i][j]?' ✓':' …')).join('　')+'</p>'
   h+='<div class="line">'+(p==='live'?btn('Hiện điểm lên máy chiếu','reveal','','primary',!complete(i)):'')+(next!==undefined?btn('Mở bài '+(next+1),'show',next,'primary',p==='live'&&!complete(i)):'')+'</div></section>'
+  if(i>=0)h+='<section class="retryPanel"><h2>Chấm lại bài '+(i+1)+' · '+esc(d.t[i])+'</h2><p>Đã nhận '+d.marks[i].filter(Number.isInteger).length+'/'+d.g.length+' điểm. Chỉ xóa điểm của bài này. Các bài khác giữ nguyên.</p><div class="line">'+btn('Xóa điểm và về phòng chờ','clearEntry',i)+btn('Xóa điểm và chấm lại ngay','retryEntry',i)+'</div></section>'
   if(all)h+=timeForm()
   h+='<section><h2>Thứ tự trình diễn</h2>'+d.order.map((k,z)=>'<div class="line '+(k===i?'onAir':'')+'"><strong>'+(complete(k)?'✓ ':'')+title(k)+'</strong>'+btn('↑','up',k,'',!z)+btn('↓','down',k,'',z===d.order.length-1)+btn(k===i&&p==='live'?'Đang chấm':complete(k)?'Chấm lại':'Mở', 'show',k,'',p==='live'&&(!complete(i)||i===k))+'</div>').join('')+'</section>'
  }
@@ -684,6 +686,11 @@ let paintedAt=null;function draw(){paintedAt=preShow()?null:d?.ceremony?.revealA
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-op]');if(!b||busy)return
  const op=b.dataset.op,i=Number(b.dataset.arg)
+ if(op==='retryEntry'||op==='clearEntry'){
+  const reopen=op==='retryEntry',count=d.marks[i].filter(Number.isInteger).length
+  if(confirm('Bài '+(i+1)+' · '+d.t[i]+'\nXóa toàn bộ '+count+' điểm đã gửi và '+(reopen?'mở lại bài này ngay':'đưa giám khảo về phòng chờ')+'?\nKhông thể hoàn tác trong ứng dụng.'))request('resetEntry',{i,version:d.rev,event:d.event,reopen})
+  return
+ }
  if(op==='soundToggle')return request('sound',{enabled:d.style.sound===false})
  if(op==='configShow')return showSettings()
  if(op==='cancelShow')return $('options').close()
@@ -732,7 +739,7 @@ document.addEventListener('click',e=>{
  if(op==='edit'){editing=i;draw();document.querySelector('.score').scrollIntoView({block:'center'});return}
  if(op==='score'){
   const k=d.phase==='vote'?editing:d.i
-  if(confirm('Lưu '+i+'/10 cho '+d.t[k]+'?'))request(op,{i:k,value:i})
+  if(confirm('Lưu '+i+'/10 cho '+d.t[k]+'?'))request(op,{i:k,value:i,round:d.round||0})
   return
  }
  if(op==='up'||op==='down')return request('move',{i,dir:op==='up'?-1:1})
