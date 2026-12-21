@@ -16,7 +16,23 @@ button.red{background:#a12945;color:white}button:hover{border-color:var(--a)}
 .me,time{background:var(--tint);color:var(--ink)}.screen{background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--a) 55%,#14142e),#111128 70%)}
 .screen .prefs{display:none}.prefs{font-size:14px;margin-bottom:14px}.prefs summary{text-align:right}.prefs select{margin-top:8px;padding:8px}
 </style>
-</head><body><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><b>◆ &nbsp; Sân khấu &nbsp; / &nbsp; <span id="role"></span></b><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main>
+<style>
+dialog{background:var(--paper);color:var(--ink);width:min(610px,94vw);border:0;border-radius:20px;padding:20px;max-height:92dvh}dialog::backdrop{background:#081025cc}
+#preview,.pics{display:flex;gap:8px;margin:12px 0}#preview>div,.pics button{flex:1;min-width:0}#preview img{display:block;width:100%;height:100px;object-fit:contain}
+.pics .photo{border:0;padding:0;overflow:hidden;background:#11132b0d;cursor:zoom-in;margin:0}
+.photo img{display:block;width:100%;height:clamp(98px,24vw,225px);object-fit:contain}
+.photo:only-child img{height:clamp(154px,47vw,290px)}
+.summary{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55;margin:12px 0}
+.screen .story{margin:0 auto 1vh;max-width:92vw}.screen .photo img{height:29vh}.screen .summary{font-size:clamp(16px,1.6vw,28px)}
+.screen main:has(.story){padding:1.4vw}.screen main:has(.story) h1{font-size:clamp(26px,3.4vw,60px)}
+.screen main:has(.story) .big{font-size:clamp(38px,5vw,80px)}.screen main:has(.story) section{padding:12px;margin:5px 0}
+#viewer{background:#101327;color:white;text-align:center;width:min(96vw,1350px)}#large{width:100%;height:65dvh;object-fit:contain}#viewer nav{justify-content:center}#viewer button{background:white;color:#231e39}
+.entry{padding:16px 0;border-bottom:1px solid var(--line)}.entry strong{display:block}.entry .summary{font-size:.94rem}
+</style>
+</head><body><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><b>◆ &nbsp; Sân khấu &nbsp; / &nbsp; <span id="role"></span></b><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
+<p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
+<dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
+
 <script>
 const cfg= {url:location.origin+'/',role:['admin','screen','judge','fan'].includes(new URLSearchParams(location.search).get('role'))?new URLSearchParams(location.search).get('role'):'fan'};
 const $=x=>document.getElementById(x),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -25,6 +41,78 @@ document.body.className=role;$('role').textContent=labels[role]
 let retryAfter=0,d=null,key='',id='',chosen=new Set(),busy=false,seq=0,last='',offset=0,editing=-1,timer,polling=false
 const phases={setup:'Chuẩn bị',wait:'Đón giám khảo',live:'Đang chấm',reveal:'Hiện điểm',vote:'Bình chọn & rà soát',stop:'Đã hết giờ',final:'Kết quả'}
 function btn(t,op,arg='',cl='',off=false){return '<button type="button" class="'+cl+'" data-op="'+op+'" data-arg="'+arg+'" '+(off?'disabled':'')+'>'+esc(t)+'</button>'}
+function src(ref){return '/api?photo='+encodeURIComponent(ref)}
+function intro(i){return d.intros?.[i]||{text:'',photos:[]}}
+function info(i){
+ const o=intro(i)
+ if(!o.text&&!o.photos.length)return ''
+ return '<div class="story">'+(o.photos.length?'<div class="pics">'+o.photos.map((r,k)=>'<button class="photo" data-op="zoom" data-arg="'+i+'" data-no="'+k+'" aria-label="Phóng to ảnh '+(k+1)+'"><img loading="lazy" alt="Ảnh '+(k+1)+' · Bài '+(i+1)+'" src="'+src(r)+'"></button>').join('')+'</div>':'')+(o.text?'<div class="summary">'+esc(o.text)+'</div>':'')+'</div>'
+}
+let draft,zoomed
+function editor(i){
+ draft={i,text:intro(i).text,photos:[...intro(i).photos]}
+ $('storyTitle').textContent='Bài '+(i+1)+' · '+d.t[i]
+ $('summary').value=draft.text;$('mediaNote').textContent='';preview();$('editor').showModal()
+}
+function preview(){
+ $('preview').innerHTML=draft.photos.map((r,k)=>'<div><img src="'+src(r)+'" alt="Ảnh '+(k+1)+'">'+btn('Bỏ ảnh','removePhoto',k)+'</div>').join('')
+ $('files').disabled=draft.photos.length>=3
+}
+async function compress(file){
+ if(file.size>20000000)throw Error('Chọn ảnh dưới 20 MB.')
+ const img=new Image(),url=URL.createObjectURL(file)
+ try{img.src=url;await img.decode()}catch{throw Error('Không đọc được ảnh. Hãy dùng JPG, PNG hoặc WebP.')}finally{URL.revokeObjectURL(url)}
+ const c=document.createElement('canvas'),ctx=c.getContext('2d')
+ for(const limit of [1400,1080,800,600]){
+  const scale=Math.min(1,limit/Math.max(img.width,img.height))
+  c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
+  for(const quality of [.84,.68,.51]){
+   const data=c.toDataURL('image/jpeg',quality).split(',')[1]
+   if(data&&data.length<=290000)return data
+  }
+ }
+ throw Error('Hãy chọn ảnh nhỏ hơn.')
+}
+let working=false
+function waitMedia(flag){
+ working=flag
+ $('editor').querySelectorAll('button,input,textarea').forEach(x=>x.disabled=flag)
+ if(!flag)preview()
+}
+$('editor').oncancel=e=>{if(working)e.preventDefault()}
+$('files').onchange=async e=>{
+ const files=Array.from(e.target.files);e.target.value=''
+ if(files.length+draft.photos.length>3){$('mediaNote').textContent='Tối đa 3 ảnh mỗi bài.';return}
+ waitMedia(true)
+ try{
+  for(const [k,f] of files.entries()){
+   $('mediaNote').textContent='Đang tải ảnh '+(k+1)+'/'+files.length+'…'
+   const result=await call({role,token:cfg.token,op:'upload',jpeg:await compress(f)})
+   if(!result.ref)throw Error('Kiểm tra phiên bản Code.gs.')
+   draft.photos.push(result.ref)
+  }
+  $('mediaNote').textContent='Ảnh đã tải lên. Bấm Lưu để hiển thị.'
+ }catch(e){$('mediaNote').textContent=e.message}finally{waitMedia(false)}
+}
+async function saveStory(){
+ waitMedia(true);$('mediaNote').textContent='Đang lưu…'
+ try{
+ const x=await call({role,token:cfg.token,op:'intro',i:draft.i,content:{text:$('summary').value,photos:draft.photos}})
+ if(!x.intros)throw Error('Kiểm tra phiên bản Code.gs.')
+ $('editor').close();last='';request()
+ }catch(e){$('mediaNote').textContent=e.message}finally{waitMedia(false)}
+}
+function zoom(i,k){
+ const o=intro(i);if(!o.photos.length)return $('viewer').close();zoomed={i,k:(k+o.photos.length)%o.photos.length}
+ $('large').src=src(o.photos[zoomed.k])
+ $('caption').textContent=d.t[i]+' · '+(zoomed.k+1)+'/'+o.photos.length
+ if(!$('viewer').open)$('viewer').showModal()
+}
+document.addEventListener('keydown',e=>{
+ if($('viewer').open&&['ArrowLeft','ArrowRight'].includes(e.key))zoom(zoomed.i,zoomed.k+(e.key==='ArrowLeft'?-1:1))
+})
+
 function title(i){return 'Bài '+(i+1)+' · '+esc(d.t[i])}
 function link(r){return cfg.url+'?role='+r}
 function qr(r){return '<canvas data-qr="'+r+'"></canvas>'}
@@ -68,6 +156,7 @@ function request(op='read',extra={}){
   finish()
   if(x.now)offset=x.now-Date.now()
   if(x.phase!==d?.phase||x.i!==d?.i||write)editing=-1
+  if(x.i!==d?.i||x.phase!==d?.phase||x.mediaRev!==d?.mediaRev){if($('viewer').open)$('viewer').close()}
   d=x
   if(role==='fan'&&x.phase==='vote'&&!id){
    try{
@@ -79,7 +168,7 @@ function request(op='read',extra={}){
    request();return
   }
   if(role==='judge'&&x.j!==undefined)try{sessionStorage.setItem('judge.'+cfg.url,key)}catch(e){}
-  const signature=[x.phase,x.i,x.mine,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
+  const signature=[x.mediaRev,x.phase,x.i,x.mine,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
   status('')
   if(write||signature!==last){
    last=signature;draw()
@@ -104,6 +193,7 @@ function setup(){
 function admin(){
  const p=d.phase,i=d.i,complete=k=>d.marks[k].every(Number.isInteger),all=d.order.every(complete)
  let h='<details id="links"><summary>Link máy chiếu, giám khảo và khán giả</summary>'+['screen','judge','fan'].map(r=>'<p>'+labels[r]+'<input class="full" readonly onclick="this.select()" value="'+esc(link(r))+'"></p>').join('')+'</details><details id="keys"><summary>Mã riêng của giám khảo</summary>'+d.g.map((g,j)=>'<div class="line"><strong>'+esc(g)+'</strong><code>'+d.keys[j]+'</code></div>').join('')+'</details>'
+ h+='<details id="stories"><summary>Ảnh và mô tả bài thi</summary>'+d.order.map(k=>'<div class="line"><strong>'+title(k)+' · '+intro(k).photos.length+' ảnh'+(intro(k).text?' · Có mô tả':'')+'</strong>'+btn('Chỉnh sửa','story',k)+'</div>').join('')+'</details>'
  if(['wait','live','reveal'].includes(p)){
   const next=d.order.find(k=>!complete(k))
   h+='<section><small>'+d.order.filter(complete).length+' / '+d.t.length+' bài hoàn tất</small><h2>'+(i<0?'Sẵn sàng bắt đầu':title(i))+'</h2>'
@@ -121,24 +211,24 @@ function screen(){
  if(d.phase==='wait')return '<small>Trước giờ thi</small><h1>Giám khảo quét để vào chấm</h1>'+qr('judge')+'<p>Quét một lần và nhập mã riêng</p>'
  if(d.phase==='vote')return '<h1>Chọn 3 bài bạn yêu thích</h1><time id="clock"></time>'+qr('fan')+'<h2>'+d.n+' phiếu đã nhận</h2>'
  if(d.phase==='stop')return '<h1>Đã kết thúc bình chọn</h1><h2>'+d.n+' phiếu · Chờ công bố kết quả</h2>'
- return '<h1>'+title(d.i)+'</h1>'+(d.phase==='live'?'<section><div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>':'<div class="grid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+d.scores[j]+'</div></section>').join('')+'</div><section><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+b,0)/d.g.length).toFixed(2)+'</h2></section>')
+ return '<h1>'+title(d.i)+'</h1>'+info(d.i)+(d.phase==='live'?'<section><div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>':'<div class="grid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+d.scores[j]+'</div></section>').join('')+'</div><section><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+b,0)/d.g.length).toFixed(2)+'</h2></section>')
 }
 function pad(i){
  const m=d.phase==='vote'?d.marks[i][d.j]:d.mine
- return '<section><h2>'+title(i)+'</h2><p>'+(m?'Đã lưu '+m+'/10. Chọn lại để thay điểm.':'Chọn điểm rồi xác nhận.')+'</p><div class="score">'+Array.from({length:10},(_,k)=>btn(k+1,'score',k+1,m===k+1?'picked':'')).join('')+'</div></section>'
+ return '<section><h2>'+title(i)+'</h2>'+info(i)+'<p>'+(m?'Đã lưu '+m+'/10. Chọn lại để thay điểm.':'Chọn điểm rồi xác nhận.')+'</p><div class="score">'+Array.from({length:10},(_,k)=>btn(k+1,'score',k+1,m===k+1?'picked':'')).join('')+'</div></section>'
 }
 function judge(){
  let h='<div class="line"><strong>'+esc(d.g[d.j])+'</strong>'+btn('Thoát','exit')+'</div>'
  if(d.phase==='wait')return h+'<section><h2>Đã vào phòng chấm</h2>Hãy giữ trang này mở. Bài thi sẽ tự xuất hiện.</section>'
  if(d.phase==='live')return h+pad(d.i)+'<p>Trang sẽ tự chuyển bài theo ban tổ chức.</p>'
- if(d.phase==='reveal')return h+'<section><h2>'+title(d.i)+'</h2>Đã ghi nhận '+d.mine+'/10. Chờ bài tiếp theo.</section>'
+ if(d.phase==='reveal')return h+'<section><h2>'+title(d.i)+'</h2>'+info(d.i)+'Đã ghi nhận '+d.mine+'/10. Chờ bài tiếp theo.</section>'
  return h+'<section>'+(d.phase==='vote'?'<time id="clock"></time><p>Chạm điểm trong cột màu xanh để sửa. Vuốt ngang để xem đủ các cột.</p>':'<h2>Đã khóa điểm</h2>')+table(d.phase==='vote')+'</section>'+(editing>=0?pad(editing):'')
 }
 function fan(){
  if(d.phase==='stop')return '<section><h1>Đã hết giờ</h1>Chờ công bố kết quả.</section>'
  if(d.phase!=='vote')return '<section><h1>Chưa mở bình chọn</h1>Hãy chờ ban tổ chức.</section>'
  if(d.sent)return '<section><h1>Đã ghi nhận phiếu</h1>Cảm ơn bạn đã bình chọn. Mở lại trang sau khi công bố để xem kết quả.</section>'
- return '<section><time id="clock"></time><h1>Chọn 3 bài yêu thích</h1><p>Mỗi trình duyệt một phiếu. Trang lưu ID ngẫu nhiên để hạn chế gửi trùng.</p><div class="ballot">'+d.t.map((t,i)=>btn((chosen.has(i)?'✓ ':'')+(i+1)+' · '+t,'pick',i,'full '+(chosen.has(i)?'picked':''),!chosen.has(i)&&chosen.size===3)).join('')+'</div><div class="bar">'+btn('Gửi bình chọn · '+chosen.size+'/3','send','','full primary',chosen.size!==3)+'</div></section>'
+ return '<section><time id="clock"></time><h1>Chọn 3 bài yêu thích</h1><p>Mỗi trình duyệt một phiếu. Trang lưu ID ngẫu nhiên để hạn chế gửi trùng.</p><div class="ballot">'+d.t.map((t,i)=>'<article class="entry"><strong>'+title(i)+'</strong>'+info(i)+btn(chosen.has(i)?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+(i+1),'pick',i,'full '+(chosen.has(i)?'picked':''),!chosen.has(i)&&chosen.size===3)+'</article>').join('')+'</div><div class="bar">'+btn('Gửi bình chọn · '+chosen.size+'/3','send','','full primary',chosen.size!==3)+'</div></section>'
 }
 function draw(){
  const details=Array.from(document.querySelectorAll('details[open]')).map(e=>e.id)
@@ -153,6 +243,13 @@ function draw(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-op]');if(!b||busy)return
  const op=b.dataset.op,i=Number(b.dataset.arg)
+ if(op==='story')return editor(i)
+ if(op==='saveStory')return saveStory()
+ if(op==='cancelStory')return $('editor').close()
+ if(op==='removePhoto'){draft.photos.splice(i,1);return preview()}
+ if(op==='zoom')return zoom(i,Number(b.dataset.no))
+ if(op==='hide')return $('viewer').close()
+ if(op==='prev'||op==='next')return zoom(zoomed.i,zoomed.k+(op==='next'?1:-1))
  if(op==='signin'){cfg.token=$('secret').value.trim();if(!cfg.token)return status('Nhập khóa.');return request()}
  if(op==='logout')return location.reload()
  if(op==='json'||op==='csv')return backup(op==='csv')
