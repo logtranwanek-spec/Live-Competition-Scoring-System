@@ -153,7 +153,65 @@ body.screen .story .pics button.photo{box-shadow:0 0 0 1px #a1f6ff47,0 12px 32px
 .screen #app .board,.screen #app .revealGrid section,.screen #app .totalScore{background:#091a32ed}
 .screen #app .board{border-color:#5dabc963}
 </style>
-</head><body><div id="sky" aria-hidden="true"></div><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
+<style>
+.screen #sky[hidden]{display:none!important}
+.screen[data-tone=violet]{background:radial-gradient(ellipse at top,#421f79,#0c0920);--accent:#dfbcff}
+.screen[data-tone=gold]{background:radial-gradient(ellipse at top,#583112,#120e19);--accent:#ffdd8b}
+.screen[data-tone=green]{background:radial-gradient(ellipse at top,#084b47,#041420);--accent:#76ffe4}
+.screen[data-tone=violet] #sky{filter:hue-rotate(62deg)}.screen[data-tone=green] #sky{filter:hue-rotate(-45deg)}.screen[data-tone=gold] #sky{filter:sepia(1) saturate(3)}
+#options label{display:block;margin-bottom:12px;font-size:14px;font-weight:600}
+#options input:not([type=checkbox]),#options select{display:block;width:100%;margin-top:4px}
+#options .labels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#options .toggle{display:flex;align-items:center;gap:8px}
+#options .toggle input{width:20px;height:20px;accent-color:var(--a)}
+#options nav{position:sticky;bottom:-20px;background:var(--paper);padding:10px 0;margin:0}
+.configure h2{margin:6px 0}.controls time{display:inline-block}
+.screen .awardStage{isolation:isolate;position:relative;text-shadow:0 3px 16px #050917}
+.screen .awardStage h1{font-size:clamp(28px,5.8vh,90px);margin:1vh auto;max-width:96%}
+.awardStage .eyebrow{font-size:clamp(15px,2vh,34px);color:var(--accent);overflow-wrap:anywhere}
+.rostrum{display:flex;align-items:flex-end;justify-content:center;gap:1.1vw;min-height:56vh;padding-top:3vh;border-bottom:2px solid #d7ecff73}
+.plinth{flex:1;min-width:0;max-width:42%;--metal:#ffca9c;--rise:11vh;color:var(--metal);padding-top:1vh}
+.pos2{--metal:#c8e7ff;--rise:15vh}.pos1{--metal:#ffdb75;--rise:21vh}
+.block{position:relative;display:grid;place-items:center;height:var(--rise);border:1px solid var(--metal);border-top:5px solid var(--metal);border-radius:16px 16px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--metal) 34%,#091126),#091327e6);box-shadow:inset 0 8px 44px #ffffff10}
+.block b{font-size:8vh;line-height:1;font-weight:850}.plinth.pending{--metal:#839ab7}.pending .block{height:7vh;border:1px dashed #91bce755;background:#091834aa}.pending b{font-size:3.7vh}.mystery{font-size:6vh;opacity:.55}
+.laurel{font-size:clamp(13px,2.25vh,38px);letter-spacing:.12em;text-transform:uppercase;font-weight:800;overflow-wrap:anywhere}
+.laurel svg{display:block;width:8vh;margin:auto auto 1vh;filter:drop-shadow(0 0 16px #ffd45f70)}
+.names{color:white;font-size:clamp(15px,min(2.35vw,4vh),72px);font-weight:780;line-height:1.19;margin:1.5vh .2vw;overflow-wrap:anywhere;text-wrap:balance}
+.names div+div{margin-top:.45em}.plinth strong{font-size:4vh;display:block;margin-bottom:1.5vh}
+.visible.pos1 .block{box-shadow:0 -8px 65px #ffc9503b}
+.shower{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}.shower i{position:absolute;top:-28px;width:8px;height:17px;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.newest .block{transform-origin:bottom;animation:lift .98s cubic-bezier(.19,1,.32,1) both}
+.newest :is(.names,.laurel,strong){animation:spot .72s .38s ease-out both}
+.shower i{animation:fall linear both}
+@keyframes lift{from{transform:scaleY(.15);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@keyframes spot{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.94}100%{transform:translate(6vw,110vh) rotate(660deg) rotateY(460deg);opacity:0}}
+}
+</style>
+<style>
+#speaker{display:none}
+body.screen #speaker:not([hidden]){display:block;position:fixed;bottom:12px;right:12px;z-index:12;background:#09223eeb;border:1px solid #87f4e5;color:white;padding:10px 17px}
+.drama{display:grid;justify-items:center;align-content:center;min-height:70vh;position:relative;isolation:isolate;text-shadow:0 3px 20px #040916}
+.drama h1{margin:1.6vh 0 4vh;font-size:clamp(32px,7vh,104px)}
+.drama p{font-size:clamp(18px,2.6vh,40px);letter-spacing:.12em;margin:4vh 0}
+.seal{display:grid;place-items:center;width:min(32vh,55vw);aspect-ratio:1;border:2px solid #ffda80;border-radius:50%;font-size:min(18vh,33vw);font-weight:850;color:#ffe399;background:radial-gradient(#443518,#101932);box-shadow:0 0 0 12px #fcd36a17,0 0 90px #ffbf475c}
+.lights{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.lights i{position:absolute;top:-2vh;left:12%;margin-left:-23vw;width:46vw;height:132vh;transform-origin:50% 0;background:linear-gradient(180deg,#fff,#fff2a9aa 25%,#ffc5552b 78%,transparent);clip-path:polygon(49% 0,51% 0,100% 100%,0 100%);transform:rotate(-28deg);mix-blend-mode:screen}
+.lights i:nth-child(2){left:88%;transform:rotate(28deg)}
+.lights i:nth-child(3),.lights i:nth-child(4){left:36%;background:linear-gradient(180deg,#fff,#77f7ff66 24%,transparent 84%);opacity:.7}
+.lights i:nth-child(4){left:64%;transform:rotate(28deg)}
+@media(prefers-reduced-motion:no-preference){
+.lights i{animation:sweepL 1.55s ease-in-out infinite alternate}
+.lights i:nth-child(even){animation-name:sweepR}
+.lights i:nth-child(n+3){animation-duration:1.13s;animation-delay:-.48s}
+@keyframes sweepL{from{transform:rotate(7deg)}to{transform:rotate(-51deg)}}
+@keyframes sweepR{from{transform:rotate(-7deg)}to{transform:rotate(51deg)}}
+.seal{animation:pulse55 .75s ease-in-out alternate infinite}
+@keyframes pulse55{to{transform:scale(1.045);box-shadow:0 0 0 18px #fcd36a14,0 0 100px #ffca6396}}
+}
+</style>
+</head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
 <dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
@@ -164,7 +222,7 @@ const $=x=>document.getElementById(x),esc=x=>String(x).replace(/[&<>"']/g,c=>({'
 const role=cfg.role,labels={judge:'Giám khảo',screen:'Máy chiếu',fan:'Khán giả',admin:'Điều khiển'}
 document.body.className=role;$('role').textContent=labels[role]
 let retryAfter=0,d=null,key='',id='',chosen=new Set(),busy=false,seq=0,last='',offset=0,editing=-1,timer,polling=false
-const phases={setup:'Chuẩn bị',wait:'Đón giám khảo',live:'Đang chấm',reveal:'Hiện điểm',vote:'Bình chọn & rà soát',stop:'Đã hết giờ',final:'Kết quả'}
+const phases={awards:'Lễ trao giải',setup:'Chuẩn bị',wait:'Đón giám khảo',live:'Đang chấm',reveal:'Hiện điểm',vote:'Bình chọn & rà soát',stop:'Đã hết giờ',final:'Kết quả'}
 function btn(t,op,arg='',cl='',off=false){return '<button type="button" class="'+cl+'" data-op="'+op+'" data-arg="'+arg+'" '+(off?'disabled':'')+'>'+esc(t)+'</button>'}
 function src(ref){return '/api?photo='+encodeURIComponent(ref)}
 function intro(i){return d.intros?.[i]||{text:'',photos:[]}}
@@ -356,8 +414,8 @@ function tick(){
 }
 function schedule(){
  clearTimeout(timer)
- if(role==='judge'&&!key||d?.phase==='final'||role==='fan'&&d?.sent)return
- timer=setTimeout(()=>request(),role==='fan'?14000:role==='admin'?4500:3500)
+ if(role==='judge'&&!key||d?.phase==='final'&&role!=='screen')return
+ timer=setTimeout(()=>request(),role==='fan'?15000:d?.phase==='awards'&&role!=='judge'?1600:role==='admin'?4500:3500)
 }
 function request(op='read',extra={}){
  if(role==='admin'&&!cfg.token)return
@@ -391,11 +449,13 @@ function request(op='read',extra={}){
    request();return
   }
   if(role==='judge'&&x.j!==undefined)try{sessionStorage.setItem('judge.'+cfg.url,key)}catch(e){}
-  const signature=[x.slideSeconds,x.mediaRev,x.phase,x.i,x.mine,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
+  syncCue()
+  const signature=role==='screen'&&x.phase==='awards'?[x.phase,x.ceremony?.revealAt,x.ceremony?.step].join('|'):[x.ceremony?.revealAt,x.styleRev,x.ceremony?.step,x.ceremony?.running,x.slideSeconds,x.mediaRev,x.phase,x.i,x.mine,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
   status('')
-  if(write||signature!==last){
+  if(write||signature!==last||(d.phase==='awards'&&d.ceremony&&!preShow()&&paintedAt!==d.ceremony.revealAt)){
    last=signature;draw();syncSlides()
    if(op==='timing')status('Đã lưu · '+timingText(x.slideSeconds))
+   if(op==='customize')status('Đã lưu tùy chỉnh sân khấu.')
    if(op==='score')status('Đã lưu '+extra.value+'/10.')
   }
   schedule()
@@ -411,10 +471,144 @@ function wave(){
  }
  return '<svg aria-hidden="true" class="wave" viewBox="0 0 1000 400" preserveAspectRatio="none"><defs><linearGradient id="spectrum"><stop stop-color="#4c70f4" stop-opacity="0"/><stop offset=".52" stop-color="#5994ff"/><stop offset="1" stop-color="#57ffed"/></linearGradient></defs><g fill="none" stroke="url(#spectrum)" stroke-width="1.5">'+paths+'</g></svg>'
 }
-function hero(name,info=''){return '<section class="splash">'+wave()+'<div class="eyebrow">Cuộc thi ứng dụng AI</div><h1>'+name+'</h1><p>'+info+'</p></section>'}
+function hero(name,info=''){return '<section class="splash">'+wave()+'<div class="eyebrow">'+esc(d?.style?.name||'Cuộc thi ứng dụng AI')+'</div><h1>'+name+'</h1><p>'+info+'</p></section>'}
 function portal(voting){
- return '<div class="portal">'+wave()+'<div><div class="eyebrow">Cuộc thi ứng dụng AI</div><h1>'+(voting?'Bình chọn dự án yêu thích':'Chào mừng ban giám khảo')+'</h1><p>'+(voting?'Quét mã và chọn 3 bài bạn yêu thích.':'Quét mã một lần, nhập mã giám khảo và giữ trang chấm thi mở.')+'</p>'+(voting?'<time id="clock"></time><h2>'+d.n+' phiếu đã nhận</h2>':'')+'</div>'+qr(voting?'fan':'judge')+'</div>'
+ return '<div class="portal">'+wave()+'<div><div class="eyebrow">'+esc(d?.style?.name||'Cuộc thi ứng dụng AI')+'</div><h1>'+(voting?'Bình chọn dự án yêu thích':'Chào mừng ban giám khảo')+'</h1><p>'+(voting?'Quét mã và chọn 3 bài bạn yêu thích.':'Quét mã một lần, nhập mã giám khảo và giữ trang chấm thi mở.')+'</p>'+(voting?'<time id="clock"></time><h2>'+d.n+' phiếu đã nhận</h2>':'')+'</div>'+qr(voting?'fan':'judge')+'</div>'
 }
+const audioFiles={roll:'./roll.mp3',prize:'./prize.mp3',champion:'./champion.mp3'}
+let ac,master,clips={},activeSource=null,unlocked=false,loadingAudio=false,lastCue='',cueTimer,playId='',demoStart=null
+function silence(){
+ if(activeSource){try{activeSource.stop()}catch{}activeSource=null}
+ playId=''
+}
+function playClip(code,from=0){
+ if(!unlocked||!ac||ac.state!=='running'||!clips[code]||d?.style?.sound===false)return
+ silence()
+ if(from>=clips[code].duration)return
+ const source=ac.createBufferSource()
+ source.buffer=clips[code];source.connect(master);source.start(0,Math.max(0,from))
+ activeSource=source;playId=code
+}
+function speaker(){
+ if(role!=='screen')return
+ const el=$('speaker')
+ el.hidden=d?.style?.sound===false||unlocked&&ac?.state==='running'
+ el.textContent=loadingAudio?'Đang nạp âm thanh…':d?.style?.sound===false?'Admin đã tắt âm thanh':'♪ Kích hoạt loa'
+ el.disabled=loadingAudio||d?.style?.sound===false
+}
+async function enableAudio(){
+ if(loadingAudio)return
+ loadingAudio=true;speaker()
+ try{
+  if(!ac){
+   ac=new (window.AudioContext||window.webkitAudioContext)()
+   master=ac.createGain();master.gain.value=.73;master.connect(ac.destination)
+   ac.onstatechange=speaker
+  }
+  await ac.resume()
+  if(ac.state!=='running')throw Error()
+  await Promise.all(Object.keys(audioFiles).map(async k=>{
+   if(clips[k])return
+   const r=await fetch(audioFiles[k])
+   if(!r.ok)throw Error()
+   clips[k]=await ac.decodeAudioData(await r.arrayBuffer())
+  }))
+  unlocked=true
+  if(demoStart){const fn=demoStart;demoStart=null;fn()}
+  else if(d?.phase==='awards')syncAudio()
+  else if(d?.style?.sound!==false){
+   const test=ac.createOscillator(),amp=ac.createGain()
+   test.frequency.value=660;test.connect(amp);amp.connect(master)
+   amp.gain.setValueAtTime(.08,ac.currentTime);amp.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35)
+   test.start();test.stop(ac.currentTime+.4)
+  }
+ }catch{unlocked=false;status('Chưa bật được loa. Kiểm tra 3 tệp MP3 và bấm lại.')}
+ finally{loadingAudio=false;speaker()}
+}
+function preShow(){return d?.phase==='awards'&&d.ceremony?.revealAt>Date.now()+offset}
+function syncAudio(){
+ if(role!=='screen')return
+ speaker()
+ if(d?.phase!=='awards'||!d.ceremony||d.style.sound===false){lastCue='';silence();return}
+ if(!unlocked)return
+ const c=d.ceremony,rank=c.levels[c.step],when=c.revealAt
+ if(!when)return
+ const now=Date.now()+offset,diff=(now-when)/1000
+ const code=diff<0?'roll':rank===1?'champion':'prize',key=when+'-'+rank+'-'+code
+ if(lastCue===key)return
+ lastCue=key
+ if(diff<0){
+  const remaining=-diff
+  silence()
+  const source=ac.createBufferSource()
+  source.buffer=clips.roll;source.connect(master)
+  source.start(ac.currentTime+Math.max(0,remaining-5),Math.max(0,5-remaining))
+  activeSource=source;playId='roll'
+ }else playClip(code,diff)
+}
+function syncCue(){
+ clearTimeout(cueTimer)
+ syncAudio()
+ if(preShow())cueTimer=setTimeout(()=>{
+  if(preShow()){syncCue();return}
+  draw();syncAudio()
+ },Math.max(5,d.ceremony.revealAt-Date.now()-offset+12))
+}
+function soundButton(){
+ return btn(d.style.sound===false?'Bật âm thanh':'Tắt âm thanh','soundToggle','',d.style.sound===false?'primary':'')
+}
+function suspense(rank){
+ return '<div class="drama">'+(rank===1&&d.style.spots!==false?'<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>':'')+'<div class="eyebrow">'+esc(d.style.name)+'</div><h1>'+esc(d.style.labels[rank-1])+'</h1><div class="seal">'+rank+'</div><p>Chuẩn bị công bố</p></div>'
+}
+
+function ceremonyConfig(){
+ const s=d.style
+ if(!s)return '<p>Hãy triển khai Code.gs V5.5 trước khi trao giải.</p>'
+ return '<section class="configure"><div class="line"><div><small>Thiết lập sân khấu</small><h2>'+esc(s.name)+'</h2>'+ (s.auto?'Tự động · '+s.delay+' giây mỗi hạng':'MC điều khiển từng hạng')+'</div>'+soundButton()+btn('Tùy chỉnh','configShow','','primary')+'</div></section>'
+}
+function showSettings(){
+ const s=d.style
+ $('options').innerHTML='<h2>Tùy chỉnh sân khấu</h2><label>Tên cuộc thi<input id="showName" maxlength="70" value="'+esc(s.name)+'"></label><label>Tên ban tổ chức / thương hiệu<input id="showTag" maxlength="40" value="'+esc(s.tag)+'"></label><div class="labels">'+s.labels.map((l,k)=>'<label>Hạng '+(k+1)+'<input id="label'+k+'" maxlength="32" value="'+esc(l)+'"></label>').join('')+'</div><label>Màu nền máy chiếu<select id="palette">'+['Xanh đại dương','Tím','Vàng hổ phách','Xanh ngọc'].map((x,k)=>'<option value="'+['ocean','violet','gold','green'][k]+'">'+x+'</option>').join('')+'</select></label><label>Thời gian giữ mỗi hạng sau khi hiện tên (5–90 giây)<input id="delay" type="number" required min="5" max="90" step="1" value="'+s.delay+'"></label>'+[['auto','Tự chuyển hạng (bỏ chọn để MC điều khiển)'],['points','Hiện điểm trên bục trao giải'],['motion','Nền chuyển động trên máy chiếu'],['sound','Âm thanh trên máy chiếu'],['spots','Đèn rọi trước hạng nhất'],['confetti','Pháo giấy khi công bố quán quân']].map(([k,t])=>'<label class="toggle"><input type="checkbox" id="opt'+k+'" '+(s[k]?'checked':'')+'>'+t+'</label>').join('')+'<nav>'+btn('Hủy','cancelShow')+btn('Lưu tùy chỉnh','saveShow','','primary')+'</nav>'
+ $('palette').value=s.color;$('options').showModal()
+}
+function readOptions(){
+ if(!$('delay').reportValidity())return
+ const style={name:$('showName').value,tag:$('showTag').value,labels:[0,1,2].map(i=>$('label'+i).value),delay:$('delay').valueAsNumber,color:$('palette').value}
+ for(const k of ['points','motion','auto','confetti','sound','spots'])style[k]=$('opt'+k).checked
+ $('options').close();request('customize',{style})
+}
+function stageTheme(){
+ if(!d.style)return
+ document.body.dataset.tone=d.style.color
+ document.querySelector('header .identity strong').textContent=d.style.tag
+ if(role==='screen')$('sky').hidden=!d.style.motion
+}
+function controlShow(){
+ const c=d.ceremony,r=c.levels[c.step],next=c.levels[c.step+1]
+ if(preShow())return '<section class="controls"><h2>Đang chuẩn bị công bố '+esc(d.style.labels[r-1])+'</h2><p>Chờ hết hồi trống để chuyển bước.</p>'+soundButton()+'</section>'
+ return '<section class="controls">'+soundButton()+'<small>Đang trao giải · '+(c.step+1)+' / '+c.levels.length+'</small><h1>'+esc(d.style.labels[r-1])+'</h1><p>'+d.winners.filter(x=>x.rank===r).map(x=>esc(d.t[x.i])).join(' · ')+'</p><p>'+(next?(c.running?'Tự chuyển hạng sau <time id="remaining"></time>':'Chờ hiệu lệnh của MC'):'Đang giữ màn hình vinh danh quán quân')+'</p><nav>'+(next?btn(c.running?'Tạm dừng':'Tiếp tục tự động',c.running?'pauseAward':'resumeAward')+btn('Hiện hạng '+next,'nextAward','','primary'):btn('Công bố bảng tổng sắp','release','','primary'))+btn('Phát lại từ đầu','replay')+'</nav></section><small>Bảng điểm riêng của quản trị viên</small>'+ranking()
+}
+function paper(){
+ return '<div class="shower" aria-hidden="true">'+Array.from({length:96},(_,i)=>'<i style="left:'+i*31%100+'%;animation-delay:'+((i*71)%210)/100+'s;animation-duration:'+(2.7+i%13*.16)+'s;background:'+['#ffe195','#58fbe5','#fff','#a695ff'][i%4]+'"></i>').join('')+'</div>'
+}
+function awards(){
+ if(role==='admin')return controlShow()
+ if(role!=='screen')return hero('Đang trao giải','Mời bạn theo dõi màn hình sân khấu. Bảng điểm sẽ hiện khi ban tổ chức công bố.')
+ const c=d.ceremony,r=c.levels[c.step],s=d.style
+ if(preShow())return suspense(r)
+ const cards=[2,1,3].filter(k=>c.levels.includes(k)).map(k=>{
+  const group=d.winners.filter(x=>x.rank===k)
+  const winner=group.length>0
+  return '<div class="plinth pos'+k+(winner?' visible':' pending')+(k===r?' newest':'')+'">'+(winner?'<div class="laurel">'+(k===1?'<svg viewBox="0 0 90 54" aria-hidden="true"><path fill="currentColor" d="M8 10 30 27 45 3 60 27 82 10 73 41H17ZM17 46H73V51H17Z"/></svg>':'')+'<span>'+esc(s.labels[k-1])+'</span></div><div class="names">'+group.map(x=>'<div>'+esc(d.t[x.i])+'</div>').join('')+'</div>'+(s.points?'<strong>'+group[0].total.toFixed(2)+'</strong>':''):'<div class="mystery">?</div>')+'<div class="block"><b>'+k+'</b></div></div>'
+ }).join('')
+ return '<div class="awardStage"><div class="eyebrow">'+esc(s.name)+'</div><h1>'+(r===1?'Chúc mừng '+esc(s.labels[0]) : 'Vinh danh '+esc(s.labels[r-1]))+'</h1><div class="rostrum">'+cards+'</div></div>'+(r===1&&s.confetti?paper():'')
+}
+function countAward(){
+ const el=$('remaining')
+ if(el&&d?.ceremony?.running)el.textContent=Math.max(0,Math.ceil((d.ceremony.next-Date.now()-offset)/1000))+' giây'
+}
+setInterval(countAward,500)
+
 function podium(){
  const top=d.results.filter(r=>r.rank<=3)
  return '<div class="grid podium '+(top.length===3&&top.every((x,i)=>x.rank===i+1)?'trio':'')+'">'+top.map(r=>'<section data-rank="'+r.rank+'"><div class="place" aria-label="Hạng '+r.rank+'">'+r.rank+'</div><h2>'+esc(d.t[r.i])+'</h2><strong>'+r.total.toFixed(2)+'</strong></section>').join('')+'</div>'
@@ -437,7 +631,7 @@ function setup(){
 }
 function admin(){
  const p=d.phase,i=d.i,complete=k=>d.marks[k].every(Number.isInteger),all=d.order.every(complete)
- let h=hero('Điều khiển cuộc thi')+metrics(d.order.filter(complete).length)+'<details id="links"><summary>Link máy chiếu, giám khảo và khán giả</summary>'+['screen','judge','fan'].map(r=>'<p>'+labels[r]+'<input class="full" readonly onclick="this.select()" value="'+esc(link(r))+'"></p>').join('')+'</details><details id="keys"><summary>Mã riêng của giám khảo</summary>'+d.g.map((g,j)=>'<div class="line"><strong>'+esc(g)+'</strong><code>'+d.keys[j]+'</code></div>').join('')+'</details>'
+ let h=hero('Điều khiển cuộc thi')+metrics(d.order.filter(complete).length)+ceremonyConfig()+'<details id="links"><summary>Link máy chiếu, giám khảo và khán giả</summary>'+['screen','judge','fan'].map(r=>'<p>'+labels[r]+'<input class="full" readonly onclick="this.select()" value="'+esc(link(r))+'"></p>').join('')+'</details><details id="keys"><summary>Mã riêng của giám khảo</summary>'+d.g.map((g,j)=>'<div class="line"><strong>'+esc(g)+'</strong><code>'+d.keys[j]+'</code></div>').join('')+'</details>'
  h+='<div class="line config"><strong>Máy chiếu · '+timingText(d.slideSeconds??6)+'</strong>'+btn('Chỉnh thời gian chuyển ảnh','timingBox')+'</div>'
  h+='<details id="stories" ><summary>Ảnh và mô tả bài thi</summary>'+d.order.map(k=>'<div class="line"><strong>'+title(k)+' · '+intro(k).photos.length+' ảnh'+(intro(k).text?' · Có mô tả':'')+'</strong>'+btn('Chỉnh sửa','story',k)+'</div>').join('')+'</details>'
  if(['wait','live','reveal'].includes(p)){
@@ -449,13 +643,13 @@ function admin(){
   h+='<section><h2>Thứ tự trình diễn</h2>'+d.order.map((k,z)=>'<div class="line '+(k===i?'onAir':'')+'"><strong>'+(complete(k)?'✓ ':'')+title(k)+'</strong>'+btn('↑','up',k,'',!z)+btn('↓','down',k,'',z===d.order.length-1)+btn(k===i&&p==='live'?'Đang chấm':complete(k)?'Chấm lại':'Mở', 'show',k,'',p==='live'&&(!complete(i)||i===k))+'</div>').join('')+'</section>'
  }
  if(p==='vote')h+='<section><h2><time id="clock"></time>　'+d.n+' phiếu</h2>'+btn('Dừng bình chọn và sửa điểm','stop','','red')+'</section>'
- if(p==='stop')h+='<section><h2>Đã khóa điểm và '+d.n+' phiếu</h2>'+btn('Công bố kết quả','publish','','primary',!d.n)+'</section>'+timeForm()+(d.results?'<small>Xem trước riêng cho quản trị viên</small>'+ranking():'')
+ if(p==='stop')h+='<section><h2>Đã khóa điểm và '+d.n+' phiếu</h2>'+btn('Bắt đầu trao giải','publish','','primary',!d.n)+'</section>'+timeForm()+(d.results?'<small>Xem trước riêng cho quản trị viên</small>'+ranking():'')
  return h+'<section><h2>Điểm hiện tại</h2>'+table()+'</section>'
 }
 function timeForm(){return '<section><h2>Bình chọn và rà soát điểm</h2><input id="minutes" type="number" min="1" max="180" value="5"> phút　'+btn(d.phase==='stop'?'Mở thêm thời gian':'Mở bình chọn','start','','primary')+'</section>'}
 function screen(){
  if(['wait','vote'].includes(d.phase))return portal(d.phase==='vote')
- if(d.phase==='stop')return '<section class="board">'+wave()+'<div class="eyebrow">Cuộc thi ứng dụng AI</div><h1>Đã kết thúc bình chọn</h1><h2>'+d.n+' phiếu · Chờ công bố kết quả</h2></section>'
+ if(d.phase==='stop')return '<section class="board">'+wave()+'<div class="eyebrow">'+esc(d?.style?.name||'Cuộc thi ứng dụng AI')+'</div><h1>Đã kết thúc bình chọn</h1><h2>'+d.n+' phiếu · Chờ công bố kết quả</h2></section>'
  const heading='<h1 class="stageTitle"><span>'+String(d.i+1).padStart(2,'0')+' /</span>'+esc(d.t[d.i])+'</h1>'+info(d.i)
  if(d.phase==='live')return heading+'<section class="board"><div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>'
  return heading+'<div class="grid revealGrid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+d.scores[j]+'</div></section>').join('')+'</div><section class="totalScore"><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+b,0)/d.g.length).toFixed(2)+'</h2></section>'
@@ -474,22 +668,31 @@ function judge(){
 function fan(){
  if(d.phase==='stop')return '<section><h1>Đã hết giờ</h1>Chờ công bố kết quả.</section>'
  if(d.phase!=='vote')return hero('Chưa mở bình chọn','Hãy chờ thông báo từ ban tổ chức.')
- if(d.sent)return '<section><h1>Đã ghi nhận phiếu</h1>Cảm ơn bạn đã bình chọn. Mở lại trang sau khi công bố để xem kết quả.</section>'
+ if(d.sent)return '<section><h1>Đã ghi nhận phiếu</h1>Cảm ơn bạn đã bình chọn. Bảng điểm sẽ hiện sau khi ban tổ chức công bố.</section>'
  return hero('Chọn 3 bài yêu thích')+'<section><time id="clock"></time><p>Mỗi trình duyệt một phiếu. Trang lưu ID ngẫu nhiên để hạn chế gửi trùng.</p><div class="ballot">'+d.t.map((t,i)=>'<article class="entry"><strong>'+title(i)+'</strong>'+info(i)+btn(chosen.has(i)?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+(i+1),'pick',i,'full '+(chosen.has(i)?'picked':''),!chosen.has(i)&&chosen.size===3)+'</article>').join('')+'</div><div class="bar">'+btn('Gửi bình chọn · '+chosen.size+'/3','send','','full primary',chosen.size!==3)+'</div></section>'
 }
-function draw(){
+let paintedAt=null;function draw(){paintedAt=preShow()?null:d?.ceremony?.revealAt;
  const details=Array.from(document.querySelectorAll('details[open]')).map(e=>e.id)
  const mins=$('minutes')?.value
- $('badge').textContent=phases[d.phase]
- set(d.phase==='setup'?(role==='admin'?setup():'Chưa tạo cuộc thi.'):d.phase==='final'?ranking():role==='admin'?admin():role==='judge'?judge():role==='screen'?screen():fan())
+ stageTheme();$('badge').textContent=phases[d.phase]
+ set(d.phase==='setup'?(role==='admin'?setup():'Chưa tạo cuộc thi.'):d.phase==='awards'?awards():d.phase==='final'?(role==='admin'?ceremonyConfig()+btn('Phát lại lễ trao giải','replay','','primary'):'')+ranking():role==='admin'?admin():role==='judge'?judge():role==='screen'?screen():fan())
  if(role==='admin')$('demo').innerHTML='<nav>'+btn('Đăng xuất','logout')+(d.phase==='setup'?'':btn('Sao lưu riêng','json')+btn('Xuất CSV','csv'))+'</nav>'
- if(mins&&$('minutes'))$('minutes').value=mins
+ countAward();if(mins&&$('minutes'))$('minutes').value=mins
  details.forEach(k=>{if($(k))$(k).open=true})
  tick()
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-op]');if(!b||busy)return
  const op=b.dataset.op,i=Number(b.dataset.arg)
+ if(op==='soundToggle')return request('sound',{enabled:d.style.sound===false})
+ if(op==='configShow')return showSettings()
+ if(op==='cancelShow')return $('options').close()
+ if(op==='saveShow')return readOptions()
+ if(op==='replay'){if(confirm('Phát lại trên máy chiếu từ giải đầu tiên? Điểm vẫn giữ nguyên.'))request(op);return}
+ if(['nextAward','pauseAward','resumeAward','release'].includes(op)){
+  if(op==='release'&&!confirm('Hiện bảng tổng sắp trên tất cả màn hình?'))return
+  return request(op,{step:d.ceremony.step,version:d.rev})
+ }
  if(op==='timingBox'){
   $('seconds').value=d.slideSeconds??6
   $('timingBox').showModal();$('seconds').select();return
@@ -535,11 +738,12 @@ document.addEventListener('click',e=>{
  if(op==='up'||op==='down')return request('move',{i,dir:op==='up'?-1:1})
  if(op==='start'){if(confirm('Bắt đầu đếm ngược và cho phép chỉnh điểm?'))request(op,{minutes:Number($('minutes').value)});return}
  if(op==='stop'&&!confirm('Dừng cả bình chọn và chỉnh điểm ngay?'))return
- if(op==='publish'&&!confirm('Công bố lên màn hình và khóa vĩnh viễn?'))return
+ if(op==='publish'&&!confirm('Khóa điểm vĩnh viễn và bắt đầu trao giải từ hạng thấp nhất trong Top 3?'))return
  if(op==='show'&&!confirm('Chuyển toàn bộ giám khảo sang bài '+(i+1)+'?'))return
  request(op,{i})
 })
 function boot(){
+ if(role==='screen')speaker()
  if(role==='admin')return signIn()
  if(role==='judge'){
   try{key=sessionStorage.getItem('judge.'+cfg.url)||''}catch(e){}
