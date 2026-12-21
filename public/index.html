@@ -124,7 +124,36 @@ body:not(.screen) .score button{min-width:0}
 body:not(.screen) .identity span{color:var(--muted)}
 @media(max-width:480px){.score{gap:5px}#demo nav{gap:4px}#demo nav button{font-size:13px}.metrics span{display:block;min-height:36px}}
 </style>
-</head><body><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
+<style>
+body.screen .story .pics{display:flex;align-items:center;justify-content:center;isolation:isolate;background:transparent;overflow:hidden;border-radius:0;gap:0}
+body.screen .story .pics button.photo{width:auto;max-width:92%;min-width:0;flex:0 1 auto;border:none;background:transparent;border-radius:6px;padding:0;margin:0}
+body.screen .story .pics button.photo img{display:block;width:auto;max-width:100%;height:70vh;height:70dvh;object-fit:contain;margin:0 auto}
+body.screen .story .pics .steps{top:1.5vh;bottom:auto;right:0;left:auto;transform:none;flex-direction:column;gap:4px;padding:5px 2px;width:min(3.5vw,52px);font-size:min(1vw,16px);background:#0a2137;z-index:1}
+body.screen .story .pics .steps button{width:min(3vw,38px);height:min(3vw,38px);line-height:1;font-size:min(2.5vw,24px)}
+.screen .story .summary{scrollbar-width:thin;scrollbar-color:#3d627c transparent}
+.screen .board progress{accent-color:#58ead7}
+@media(prefers-reduced-motion:no-preference){
+ .screen .wave{animation:floatSignal 9s ease-in-out infinite alternate}
+ .screen .wave path:nth-child(5n){stroke-dasharray:20 160;animation:movePulse 7s linear infinite}
+ @keyframes floatSignal{from{transform:translateY(-3%) scaleY(.92)}to{transform:translateY(3%) scaleY(1.08)}}
+ @keyframes movePulse{to{stroke-dashoffset:-360}}
+}
+</style>
+<style>
+#sky{display:none}
+.screen #sky{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#sky svg{display:block;width:100%;height:100%}
+.screen main{position:relative;z-index:1}
+.screen .wave{display:none}
+.screen .story,.screen #app,.screen main{background:transparent}
+body.screen .story .pics{background:transparent}
+body.screen .story .pics button.photo{box-shadow:0 0 0 1px #a1f6ff47,0 12px 32px #02091770}
+.screen .stageTitle,.screen .portal,.screen .summary,.screen header{text-shadow:0 2px 5px #020816,0 0 16px #020816}
+.screen .story .summary{background:linear-gradient(90deg,transparent,#040f25bf 15%,#040f25bf 85%,transparent)}
+.screen #app .board,.screen #app .revealGrid section,.screen #app .totalScore{background:#091a32ed}
+.screen #app .board{border-color:#5dabc963}
+</style>
+</head><body><div id="sky" aria-hidden="true"></div><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
 <dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
@@ -167,6 +196,32 @@ function originalInfo(i){
  if(!o.text&&!o.photos.length)return ''
  return '<div class="story">'+(o.photos.length?'<div class="pics">'+o.photos.map((r,k)=>'<button class="photo" data-op="zoom" data-arg="'+i+'" data-no="'+k+'" aria-label="Phóng to ảnh '+(k+1)+'"><img loading="lazy" alt="Ảnh '+(k+1)+' · Bài '+(i+1)+'" src="'+src(r)+'"></button>').join('')+'</div>':'')+(o.text?'<div class="summary">'+esc(o.text)+'</div>':'')+'</div>'
 }
+function fullStage(){
+ const still=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ const tau=Math.PI*2
+ let lines='',dots=''
+ for(let band=0;band<3;band++){
+  const height=[135,510,865][band],duration=[18,14,22][band]
+  for(let k=0;k<19;k++){
+   const f=k/18
+   function path(t){
+    const y=j=>Math.round(height+(band===1?185:108)*Math.sin(j*1.48+t+f*1.45+band*1.37)+(f-.5)*(band===1?190:110)*Math.cos(j*1.1-t))
+    return 'M-240 '+y(0)+' C-80 '+y(0)+' 80 '+y(1)+' 240 '+y(1)+' S560 '+y(2)+' 720 '+y(2)+' S1040 '+y(3)+' 1200 '+y(3)+' S1520 '+y(4)+' 1680 '+y(4)+' S2000 '+y(5)+' 2160 '+y(5)
+   }
+   const frames=Array.from({length:9},(_,n)=>path(n*tau/8))
+   const morph=still?'':'<animate attributeName="d" dur="'+duration+'s" repeatCount="indefinite" values="'+frames.join(';')+'"/>'
+   lines+='<path d="'+frames[0]+'" stroke="url(#strand'+band+')" stroke-width="1.3" opacity="'+(band===1?.49:.29)+'">'+morph+'</path>'
+   if(!still&&k%6===1)lines+='<path d="'+frames[0]+'" stroke="#a8fff7" stroke-width="2.6" opacity=".75" stroke-linecap="round" stroke-dasharray="4 850">'+morph+'<animate attributeName="stroke-dashoffset" from="854" to="0" begin="-'+k+'s" dur="'+(6+band+f*3)+'s" repeatCount="indefinite"/></path>'
+  }
+ }
+ for(let n=0;n<125;n++){
+  const x=(n*757)%1800,y=(n*311+n*n*7)%1000
+  dots+='<circle cx="'+x+'" cy="'+y+'" r="'+(.9+n%4*.43)+'" fill="'+(n%2?'#aefdfa':'#8cbfff')+'" opacity=".5">'+(still?'':'<animateTransform attributeName="transform" type="translate" values="0 0;42 -68;0 0" dur="'+(9+n%11)+'s" begin="-'+n+'s" repeatCount="indefinite"/><animate attributeName="opacity" values=".15;.85;.15" dur="'+(4+n%6)+'s" begin="-'+n+'s" repeatCount="indefinite"/>')+'</circle>'
+ }
+ const gradients=['#5278ff','#44e5e7','#7586ff'].map((color,i)=>'<linearGradient id="strand'+i+'" gradientUnits="userSpaceOnUse" x1="0" x2="1800"><stop stop-color="'+color+'"/><stop offset=".3" stop-color="#6f88ff"/><stop offset=".66" stop-color="#36d8fa"/><stop offset="1" stop-color="#69fce1"/></linearGradient>').join('')
+ return '<svg aria-hidden="true" viewBox="0 0 1800 1000" preserveAspectRatio="none" fill="none"><defs>'+gradients+'</defs>'+dots+lines+'</svg>'
+}
+if(role==='screen')$('sky').innerHTML=fullStage()
 function info(i){
  if(role!=='screen')return originalInfo(i)
  const o=intro(i)
@@ -250,7 +305,25 @@ function paint(c){
  c.width=c.height=8*(n+8);ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#081b30'
  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))ctx.fillRect((x+4)*8,(y+4)*8,8,8)
 }
-function set(html){$('app').innerHTML=html;document.querySelectorAll('canvas').forEach(paint)}
+function set(html){
+ const before=role==='screen'?document.querySelector('.pics'):null
+ const app=$('app')
+ if(before&&html.includes('class="pics"')){
+  const t=document.createElement('template');t.innerHTML=html
+  const next=t.content.querySelector('.pics')
+  if(next&&next.dataset.item===before.dataset.item&&Array.from(next.querySelectorAll('img'),m=>m.src).join('|')===Array.from(before.querySelectorAll('img'),m=>m.src).join('|')){
+   const story=before.closest('.story')
+   const fresh=next.closest('.story')
+   const oldText=story.querySelector('.summary'),newText=fresh.querySelector('.summary')
+   if(oldText&&!newText)oldText.remove()
+   if(newText){if(oldText)oldText.replaceWith(newText);else story.append(newText)}
+   for(const node of Array.from(app.children))if(node!==story)node.remove()
+   story.before(fresh.previousElementSibling)
+   while(fresh.nextElementSibling)app.append(fresh.nextElementSibling)
+   return
+  }
+ }
+ app.innerHTML=html;document.querySelectorAll('canvas').forEach(paint)}
 function status(t){$('status').textContent=t}
 function tick(){
  const t=$('clock');if(!t||!d)return
@@ -307,6 +380,7 @@ function request(op='read',extra={}){
  call(a).then(success).catch(fail)
 }
 function wave(){
+ if(role==='screen')return ''
  let paths=''
  for(let i=0;i<36;i++){
   const t=i/35
@@ -360,7 +434,7 @@ function screen(){
  if(['wait','vote'].includes(d.phase))return portal(d.phase==='vote')
  if(d.phase==='stop')return '<section class="board">'+wave()+'<div class="eyebrow">Cuộc thi ứng dụng AI</div><h1>Đã kết thúc bình chọn</h1><h2>'+d.n+' phiếu · Chờ công bố kết quả</h2></section>'
  const heading='<h1 class="stageTitle"><span>'+String(d.i+1).padStart(2,'0')+' /</span>'+esc(d.t[d.i])+'</h1>'+info(d.i)
- if(d.phase==='live')return heading+'<section class="board">'+wave()+'<div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>'
+ if(d.phase==='live')return heading+'<section class="board"><div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>'
  return heading+'<div class="grid revealGrid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+d.scores[j]+'</div></section>').join('')+'</div><section class="totalScore"><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+b,0)/d.g.length).toFixed(2)+'</h2></section>'
 }
 function pad(i){
