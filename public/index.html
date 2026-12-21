@@ -40,7 +40,7 @@ dialog{background:var(--paper);color:var(--ink);width:min(610px,94vw);border:0;b
 .screen main:has(.pics) header{display:none}
 .screen main:has(.pics) h1{font-size:4vh;margin:0 0 1vh;line-height:1.2}
 .screen .story .pics{margin:0 auto}
-.screen .story .summary{font-size:2.3vh;line-height:1.25;margin:.7vh auto;max-height:6vh;overflow:auto}
+.screen .story .summary{font-size:clamp(16px,2.25vh,38px);line-height:1.36;margin:.7vh auto;max-height:none;overflow:visible;padding:.32em .7em .4em;overflow-wrap:anywhere}
 .screen main:has(.pics) section{margin:0;padding:.6vh 1vw}
 .screen main:has(.pics) .big{font-size:4.2vh}
 .screen main:has(.pics) h2{font-size:2.5vh;margin:0;line-height:1.25}
@@ -127,10 +127,10 @@ body:not(.screen) .identity span{color:var(--muted)}
 <style>
 body.screen .story .pics{display:flex;align-items:center;justify-content:center;isolation:isolate;background:transparent;overflow:hidden;border-radius:0;gap:0}
 body.screen .story .pics button.photo{width:auto;max-width:92%;min-width:0;flex:0 1 auto;border:none;background:transparent;border-radius:6px;padding:0;margin:0}
-body.screen .story .pics button.photo img{display:block;width:auto;max-width:100%;height:70vh;height:70dvh;object-fit:contain;margin:0 auto}
+body.screen .story .pics button.photo img{display:block;width:auto;max-width:100%;height:70vh;height:var(--stage-photo,70dvh);object-fit:contain;margin:0 auto}
 body.screen .story .pics .steps{top:1.5vh;bottom:auto;right:0;left:auto;transform:none;flex-direction:column;gap:4px;padding:5px 2px;width:min(3.5vw,52px);font-size:min(1vw,16px);background:#0a2137;z-index:1}
 body.screen .story .pics .steps button{width:min(3vw,38px);height:min(3vw,38px);line-height:1;font-size:min(2.5vw,24px)}
-.screen .story .summary{scrollbar-width:thin;scrollbar-color:#3d627c transparent}
+.screen .story .summary{color:#f7fbff;border-radius:10px}
 .screen .board progress{accent-color:#58ead7}
 @media(prefers-reduced-motion:no-preference){
  .screen .wave{animation:floatSignal 9s ease-in-out infinite alternate}
@@ -149,7 +149,7 @@ body.screen .story .pics .steps button{width:min(3vw,38px);height:min(3vw,38px);
 body.screen .story .pics{background:transparent}
 body.screen .story .pics button.photo{box-shadow:0 0 0 1px #a1f6ff47,0 12px 32px #02091770}
 .screen .stageTitle,.screen .portal,.screen .summary,.screen header{text-shadow:0 2px 5px #020816,0 0 16px #020816}
-.screen .story .summary{background:linear-gradient(90deg,transparent,#040f25bf 15%,#040f25bf 85%,transparent)}
+.screen .story .summary{background:#061329de}
 .screen #app .board,.screen #app .revealGrid section,.screen #app .totalScore{background:#091a32ed}
 .screen #app .board{border-color:#5dabc963}
 </style>
@@ -305,7 +305,30 @@ function paint(c){
  c.width=c.height=8*(n+8);ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#081b30'
  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))ctx.fillRect((x+4)*8,(y+4)*8,8,8)
 }
+function stageHeight(viewport,other){
+ return Math.floor(Math.max(viewport*.18,Math.min(viewport*.7,viewport*.985-other-2)))
+}
+function fitStage(){
+ if(role!=='screen')return
+ const box=document.querySelector('#app .story .pics')
+ if(!box)return
+ const view=document.documentElement.clientHeight
+ const bottom=$('app').getBoundingClientRect().bottom+window.scrollY
+ const other=bottom-box.getBoundingClientRect().height
+ const px=stageHeight(view,other)+'px'
+ if(box.style.getPropertyValue('--stage-photo')!==px)box.style.setProperty('--stage-photo',px)
+}
+if(role==='screen'){
+ window.addEventListener?.('resize',fitStage)
+ document.addEventListener('fullscreenchange',fitStage)
+ document.fonts?.ready.then(fitStage)
+ if(typeof ResizeObserver==='function')new ResizeObserver(fitStage).observe($('app'))
+}
+
 function set(html){
+ try{renderContent(html)}finally{fitStage()}
+}
+function renderContent(html){
  const before=role==='screen'?document.querySelector('.pics'):null
  const app=$('app')
  if(before&&html.includes('class="pics"')){
