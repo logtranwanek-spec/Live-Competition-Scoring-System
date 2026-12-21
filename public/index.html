@@ -565,7 +565,7 @@ function suspense(rank){
 
 function ceremonyConfig(){
  const s=d.style
- if(!s)return '<p>Hãy triển khai Code.gs V5.7 trước khi trao giải.</p>'
+ if(!s)return '<p>Hãy triển khai Code.gs V5.8 trước khi trao giải.</p>'
  return '<section class="configure"><div class="line"><div><small>Thiết lập sân khấu</small><h2>'+esc(s.name)+'</h2>'+ (s.auto?'Tự động · '+s.delay+' giây mỗi hạng':'MC điều khiển từng hạng')+'</div>'+soundButton()+btn('Tùy chỉnh','configShow','','primary')+'</div></section>'
 }
 function showSettings(){
@@ -624,7 +624,7 @@ function login(){
  set(hero('Vào phòng chấm','Chỉ cần đăng nhập một lần cho cả buổi.')+'<section><h2>Mã giám khảo</h2><p>Nhập mã riêng bạn nhận từ ban tổ chức.</p><input class="full" id="code" inputmode="numeric" autocomplete="off" placeholder="Mã 6 chữ số"><button data-op="legacyPin">Nhập mã cũ có chữ</button><p></p>'+btn('Vào chấm thi','login','','primary full')+'</section>')
 }
 function table(review=false){
- return '<div class="scroll"><table><thead><tr><th>Bài thi</th>'+d.g.map((g,j)=>'<th class="'+(d.j===j?'me':'')+'">'+esc(g)+'</th>').join('')+'</tr></thead><tbody>'+d.t.map((t,i)=>'<tr><td>'+title(i)+'</td>'+d.marks[i].map((m,j)=>'<td class="'+(d.j===j?'me':'')+'">'+(review&&j===d.j?btn(m+' ✎','edit',i):m??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ return '<div class="scroll"><table><thead><tr><th>Bài thi</th>'+d.g.map((g,j)=>'<th class="'+(d.j===j?'me':'')+'">'+esc(g)+'</th>').join('')+'</tr></thead><tbody>'+d.t.map((t,i)=>'<tr><td>'+title(i)+'</td>'+d.marks[i].map((m,j)=>'<td class="'+(d.j===j?'me':'')+'">'+(review&&j===d.j&&m!==null?btn(m+' ✎','edit',i):m??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 function ranking(){
  return '<h1>Kết quả chung cuộc</h1><p>'+d.n+' phiếu · Giám khảo 70% · Khán giả 30%</p>'+podium()+'<section class="scroll"><table><tr><th>Bài thi</th><th>Hạng</th><th>TB GK</th><th>Lượt chọn</th><th>Điểm KG</th><th>Tổng</th></tr>'+d.results.map(r=>'<tr><td>'+title(r.i)+'</td><td>'+r.rank+'</td><td>'+r.avg.toFixed(2)+'</td><td>'+d.counts[r.i]+'</td><td>'+r.pop.toFixed(2)+'</td><td class="hot">'+r.total.toFixed(2)+'</td></tr>').join('')+'</table></section><details><summary>Chi tiết điểm giám khảo</summary>'+table()+'</details>'
@@ -633,7 +633,7 @@ function setup(){
  return '<section><h2>Đã có dữ liệu?</h2><input type="file" id="source" accept=".tsv,.json">'+btn('Nhập dữ liệu','migrate')+'</section><section><h1>Tạo cuộc thi</h1><p>Mỗi dòng một tên riêng biệt. Kiểm tra kỹ trước khi tạo, danh sách được cố định cho cả buổi.</p><div class="grid"><label>Giám khảo (1–20)<textarea id="g" placeholder="An&#10;Bình"></textarea></label><label>Bài thi (3–80)<textarea id="t" placeholder="Team 1&#10;Team 2&#10;Team 3&#10;Team 4"></textarea></label></div>'+btn('Tạo danh sách và cấp mã','create','','primary')+'</section>'
 }
 function admin(){
- const p=d.phase,i=d.i,complete=k=>d.marks[k].every(Number.isInteger),all=d.order.every(complete)
+ const p=d.phase,i=d.i,complete=k=>d.marks[k].every(Number.isInteger)||!!d.closed?.[k],all=d.order.every(complete)
  let h=hero('Điều khiển cuộc thi')+metrics(d.order.filter(complete).length)+ceremonyConfig()+'<details id="links"><summary>Link máy chiếu, giám khảo và khán giả</summary>'+['screen','judge','fan'].map(r=>'<p>'+labels[r]+'<input class="full" readonly onclick="this.select()" value="'+esc(link(r))+'"></p>').join('')+'</details><details id="keys"><summary>Mã riêng của giám khảo</summary>'+d.g.map((g,j)=>'<div class="line"><strong>'+esc(g)+'</strong><code>'+esc(d.keys[j])+'</code>'+btn('Đổi mã','editPin',j)+'</div>').join('')+'</details>'
  h+='<div class="line config"><strong>Máy chiếu · '+timingText(d.slideSeconds??6)+'</strong>'+btn('Chỉnh thời gian chuyển ảnh','timingBox')+'</div>'
  h+='<details id="stories" ><summary>Ảnh và mô tả bài thi</summary>'+d.order.map(k=>'<div class="line"><strong>'+title(k)+' · '+intro(k).photos.length+' ảnh'+(intro(k).text?' · Có mô tả':'')+'</strong>'+btn('Chỉnh sửa','story',k)+'</div>').join('')+'</details>'
@@ -642,9 +642,13 @@ function admin(){
   h+='<section><small>'+d.order.filter(complete).length+' / '+d.t.length+' bài hoàn tất</small><h2>'+(i<0?'Sẵn sàng bắt đầu':title(i))+'</h2>'
   if(i>=0)h+='<p>'+d.g.map((g,j)=>esc(g)+(d.marks[i][j]?' ✓':' …')).join('　')+'</p>'
   h+='<div class="line">'+(p==='live'?btn('Hiện điểm lên máy chiếu','reveal','','primary',!complete(i)):'')+(next!==undefined?btn('Mở bài '+(next+1),'show',next,'primary',p==='live'&&!complete(i)):'')+'</div></section>'
+  if(p==='live'&&!complete(i)&&d.ready>0){
+   const k=d.order.find(x=>x!==i&&!complete(x))
+   h+='<section><h2>Chốt với '+d.ready+'/'+d.g.length+' giám khảo</h2><p>Chưa chấm · '+d.g.filter((_,j)=>d.marks[i][j]===null).map(esc).join(', ')+'</p><p>Chỉ tính trung bình các điểm đã nhận. Giám khảo vắng vẫn được chấm bài sau.</p><div class="line">'+btn('Chốt và hiện điểm','partialReveal',i)+(k!==undefined?btn('Chốt và mở bài '+(k+1),'partialNext',k,'primary'):'')+'</div></section>'
+  }
   if(i>=0)h+='<section class="retryPanel"><h2>Chấm lại bài '+(i+1)+' · '+esc(d.t[i])+'</h2><p>Đã nhận '+d.marks[i].filter(Number.isInteger).length+'/'+d.g.length+' điểm. Chỉ xóa điểm của bài này. Các bài khác giữ nguyên.</p><div class="line">'+btn('Xóa điểm và về phòng chờ','clearEntry',i)+btn('Xóa điểm và chấm lại ngay','retryEntry',i)+'</div></section>'
   if(all)h+=timeForm()
-  h+='<section><h2>Thứ tự trình diễn</h2>'+d.order.map((k,z)=>'<div class="line '+(k===i?'onAir':'')+'"><strong>'+(complete(k)?'✓ ':'')+title(k)+'</strong>'+btn('↑','up',k,'',!z)+btn('↓','down',k,'',z===d.order.length-1)+btn(k===i&&p==='live'?'Đang chấm':complete(k)?'Chấm lại':'Mở', 'show',k,'',p==='live'&&(!complete(i)||i===k))+'</div>').join('')+'</section>'
+  h+='<section><h2>Thứ tự trình diễn</h2>'+d.order.map((k,z)=>'<div class="line '+(k===i?'onAir':'')+'"><strong>'+(d.closed?.[k]?'✓ '+d.marks[k].filter(Number.isInteger).length+'/'+d.g.length+' GK · ':complete(k)?'✓ ':'')+title(k)+'</strong>'+btn('↑','up',k,'',!z)+btn('↓','down',k,'',z===d.order.length-1)+btn(k===i&&p==='live'?'Đang chấm':complete(k)?'Chấm lại':'Mở', 'show',k,'',p==='live'&&(!complete(i)||i===k))+'</div>').join('')+'</section>'
  }
  if(p==='vote')h+='<section><h2><time id="clock"></time>　'+d.n+' phiếu</h2>'+btn('Dừng bình chọn và sửa điểm','stop','','red')+'</section>'
  if(p==='stop')h+='<section><h2>Đã khóa điểm và '+d.n+' phiếu</h2>'+btn('Bắt đầu trao giải','publish','','primary',!d.n)+'</section>'+timeForm()+(d.results?'<small>Xem trước riêng cho quản trị viên</small>'+ranking():'')
@@ -656,7 +660,7 @@ function screen(){
  if(d.phase==='stop')return '<section class="board">'+wave()+'<div class="eyebrow">'+esc(d?.style?.name||'Cuộc thi ứng dụng AI')+'</div><h1>Đã kết thúc bình chọn</h1><h2>'+d.n+' phiếu · Chờ công bố kết quả</h2></section>'
  const heading='<h1 class="stageTitle"><span>'+String(d.i+1).padStart(2,'0')+' /</span>'+esc(d.t[d.i])+'</h1>'+info(d.i)
  if(d.phase==='live')return heading+'<section class="board"><div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>'
- return heading+'<div class="grid revealGrid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+d.scores[j]+'</div></section>').join('')+'</div><section class="totalScore"><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+b,0)/d.g.length).toFixed(2)+'</h2></section>'
+ return heading+'<div class="grid revealGrid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+(d.scores[j]??'—')+'</div></section>').join('')+'</div><section class="totalScore"><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+(b??0),0)/d.scores.filter(Number.isInteger).length).toFixed(2)+'</h2></section>'
 }
 function pad(i){
  const m=d.phase==='vote'?d.marks[i][d.j]:d.mine
@@ -666,7 +670,7 @@ function judge(){
  let h='<div class="line"><strong>'+esc(d.g[d.j])+'</strong>'+btn('Thoát','exit')+'</div>'
  if(d.phase==='wait')return h+'<section><h2>Đã vào phòng chấm</h2>Hãy giữ trang này mở. Bài thi sẽ tự xuất hiện.</section>'
  if(d.phase==='live')return h+pad(d.i)+'<p>Trang sẽ tự chuyển bài theo ban tổ chức.</p>'
- if(d.phase==='reveal')return h+'<section><h2>'+title(d.i)+'</h2>'+info(d.i)+'Đã ghi nhận '+d.mine+'/10. Chờ bài tiếp theo.</section>'
+ if(d.phase==='reveal')return h+'<section><h2>'+title(d.i)+'</h2>'+info(d.i)+(d.mine===null?'Vắng ở bài này.':'Đã ghi nhận '+d.mine+'/10.')+' Chờ bài tiếp theo.</section>'
  return h+'<section>'+(d.phase==='vote'?'<time id="clock"></time><p>Chạm điểm trong cột được tô màu để sửa. Vuốt ngang để xem đủ các cột.</p>':'<h2>Đã khóa điểm</h2>')+table(d.phase==='vote')+'</section>'+(editing>=0?pad(editing):'')
 }
 function fan(){
@@ -706,6 +710,11 @@ document.addEventListener('click',e=>{
   const pin=$('newPin').value.trim()
   if(!/^[0-9]{6}$/.test(pin)||d.keys.includes(pin)){$('pinMsg').textContent='Chọn 6 chữ số khác các mã đang dùng.';return}
   $('pinBox').close();return request('changePin',{...pinEdit,pin})
+ }
+ if(op==='partialNext'||op==='partialReveal'){
+  const next=op==='partialNext'?i:null
+  if(confirm('Chốt bài '+(d.i+1)+' · '+d.t[d.i]+' với '+d.ready+'/'+d.g.length+' giám khảo?\nVắng · '+d.g.filter((_,j)=>d.marks[d.i][j]===null).join(', ')+'\n'+(next===null?'Hiện điểm lên máy chiếu.':'Chuyển tới bài '+(next+1)+' · '+d.t[next])))request('closePartial',{i:d.i,event:d.event,version:d.rev,next})
+  return
  }
  if(op==='retryEntry'||op==='clearEntry'){
   const reopen=op==='retryEntry',count=d.marks[i].filter(Number.isInteger).length
@@ -818,7 +827,7 @@ async function migrate(){
 }
 function result_(s){
  const rows=s.t.map((name,i)=>{
-  const avg=s.marks[i].reduce((a,b)=>a+b,0)/s.g.length,pop=10*s.counts[i]/s.votes.length
+  const avg=s.marks[i].reduce((a,b)=>a+(b??0),0)/s.marks[i].filter(Number.isInteger).length,pop=10*s.counts[i]/s.votes.length
   return {i,avg,pop,total:Math.round((avg*.7+pop*.3)*100)/100}
  }).sort((a,b)=>b.total-a.total||a.i-b.i)
  rows.forEach((r,i)=>r.rank=i&&r.total===rows[i-1].total?rows[i-1].rank:i+1)
