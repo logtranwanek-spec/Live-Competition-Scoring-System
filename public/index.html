@@ -1,9 +1,9 @@
-<!doctype html><html lang="vi"><head><title>Chấm thi V5</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="vi"><head><title>AI Arena · Cuộc thi ứng dụng AI</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#102a42;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}body.judge main,body.fan main{max-width:720px}
 header,.line,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}header b,small{font-weight:800;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#007469}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(26px,4vw,48px);line-height:1.14}h2{font-size:22px}section{background:white;border:1px solid #dce5ec;border-radius:18px;padding:22px;margin:14px 0}button,textarea,input,select{font:inherit;color:inherit;background:white;border:1px solid #bcccd7;padding:11px 14px;border-radius:11px;max-width:100%}button{font-weight:650;cursor:pointer}button:hover{border-color:#008270}button:disabled{opacity:.45;cursor:default}.primary,.picked{background:#006e60;color:white;border-color:#006e60}.red{background:#a42a3b;color:white}.line>*:first-child{flex:1}.line{padding:7px 0}textarea{width:100%;height:150px}input{min-width:0}input[type=number]{width:88px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.score{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0}.score button{padding:15px 0;font-size:21px}.full{width:100%}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center}th,td{padding:10px 8px;border-bottom:1px solid #9daeb84d}th{font-size:.85em}td:first-child,th:first-child{text-align:left;min-width:130px}.me{background:#d4f5ec;color:#005d52}.hot{color:#006e60;font-weight:800}.tag,time{background:#d9f6ee;color:#006354;padding:6px 12px;border-radius:10px;font-weight:700;font-variant-numeric:tabular-nums}#status{position:sticky;top:0;background:#fff0bc;color:#723800;z-index:5;border-radius:9px}#status:not(:empty){padding:10px}canvas{display:block;width:min(100%,320px);height:auto;margin:10px auto;image-rendering:pixelated}summary{cursor:pointer;font-weight:700}details{margin:12px 0}.screen{background:radial-gradient(ellipse at top right,#15445a,#081b30 66%);color:white;min-height:100vh}.screen main{max-width:1450px;text-align:center;padding:3vw}.screen section{background:#ffffff0b;border-color:#ffffff26}.screen header b,.screen small,.screen .hot{color:#82eed5}.screen h1{font-size:clamp(38px,5vw,86px)}.screen h2,.screen time{font-size:clamp(22px,2.5vw,42px)}.screen canvas{width:min(55vh,90vw)}.big{font-size:clamp(52px,7vw,106px);font-weight:850;color:#ffda84;line-height:1.15}.screen table{font-size:clamp(17px,1.65vw,30px)}.screen button{color:#103349}.screen nav{justify-content:center}nav{margin:0 auto 16px}nav button{padding:8px 12px}#badge{font-size:13px}button,td,th,h1,h2,strong{overflow-wrap:anywhere}progress{width:90%;accent-color:#62dbbd}.ballot button{text-align:left;margin:5px 0}.bar{position:sticky;bottom:0;background:white;padding:12px 0}code{font-size:16px}body.busy button{pointer-events:none}body.busy #status{background:#def8f1}
 @media(max-width:520px){main{padding:12px}section{padding:15px}.line{gap:6px}button{padding:10px}td,th{padding:8px 5px}header{margin-bottom:12px}}
-</style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#6540c5"><link rel="icon" href="/icon.svg">
+</style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#08142b"><link rel="icon" href="/icon.svg">
 <style>
 :root{--a:#6540c5;--tint:color-mix(in srgb,var(--a) 9%,white);--ink:#231e39;--paper:white;--bg:#f5f4fa;--line:#dedbec}
 :root[data-dark=yes]{color-scheme:dark;--ink:#f2efff;--paper:#242334;--line:#49475e;--bg:#151421;--tint:color-mix(in srgb,var(--a) 34%,#242334)}
@@ -47,7 +47,85 @@ dialog{background:var(--paper);color:var(--ink);width:min(610px,94vw);border:0;b
 .screen main:has(.pics) .grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:6px;margin-bottom:.5vh}
 .screen main:has(.pics) progress{display:block;margin:.6vh auto;width:70%;height:1vh}
 .screen main:has(.pics) .story{margin-bottom:.7vh}
-</style></head><body><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><b>◆ &nbsp; Sân khấu &nbsp; / &nbsp; <span id="role"></span></b><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
+</style><style>
+:root{--ink:#11233f;--paper:#fff;--bg:#eff4fa;--line:#d6e1ec;--muted:#526581;--accent:var(--a);--panel:#f4f8fc}
+:root[data-dark=yes],body.screen{--ink:#eef6ff;--paper:#0e1c32;--bg:#060f20;--line:#233958;--muted:#a5b8d4;--panel:#13253e;--accent:#67ebda;--tint:#19374b}
+body{min-height:100vh;font-family:"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body:not(.screen),body.screen{background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--a) 14%,transparent),transparent 60%),var(--bg);color:var(--ink)}
+body.screen{background:radial-gradient(ellipse at 74% 20%,#122f5c,transparent 65%),#040d20}
+body.screen:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#72c8ff09 1px,transparent 1px),linear-gradient(90deg,#72c8ff09 1px,transparent 1px);background-size:54px 54px;z-index:0}
+main{position:relative;max-width:1120px}body.screen main{max-width:1780px;padding:2.8vh 4vw}
+header,body:not(.screen) header{padding:14px 0;border-radius:0;background:none;border-bottom:1px solid var(--line);gap:10px;margin-bottom:18px}
+.identity{display:flex;align-items:center;gap:12px;text-align:left}.identity svg{width:46px;height:46px;flex-shrink:0}
+.identity strong{display:block;letter-spacing:-.8px;line-height:1.1;font-size:23px;font-weight:800}
+.identity span{display:block;font-size:11px;font-weight:700;letter-spacing:1.7px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+#badge{color:var(--accent);background:var(--tint);padding:6px 12px;border-radius:30px;font-weight:650}
+#badge:empty{display:none}#badge:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:8px}
+.prefs{margin:0 0 8px;color:var(--muted)}.prefs summary{font-size:13px}
+#demo nav{justify-content:flex-end}section{box-shadow:0 8px 30px #00133409;border-radius:18px}
+button,input,select,textarea{border-radius:11px}button{transition:background .18s,border-color .18s,transform .18s}
+button:active:not(:disabled){transform:scale(.98)}button:hover:not(:disabled){border-color:var(--accent)}
+button.primary,button.picked{background:linear-gradient(115deg,var(--a),color-mix(in srgb,var(--a) 80%,#23257e));border-color:transparent;color:white}
+button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-offset:2px}
+body:not(.screen) .hot,body:not(.screen) small,:root[data-dark=yes] body:not(.screen) :is(.hot,small){color:var(--accent)}
+.splash,body:not(.screen) section.splash{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#071731 24%,#0d3260);color:#f4fbff;border-color:#27507b;padding:28px;text-align:left}
+.splash h1{font-size:clamp(25px,3vw,39px);margin:8px 0;max-width:90%;letter-spacing:-.7px}
+.splash p{color:#cae3f7;margin:0}.wave{position:absolute;inset:auto -1% -6% auto;width:70%;height:120%;z-index:-1;pointer-events:none;opacity:.6}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7bfae9;font-weight:750}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.metrics div,.entry,#app>details,.config{padding:16px 20px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.metrics span{font-size:14px;color:var(--muted)}.metrics strong{display:block;font-size:28px;letter-spacing:-.5px}
+#app>details summary{color:var(--ink)}.line+.line{border-top:1px solid var(--line)}.onAir{padding:10px;border-radius:12px;background:var(--tint)}
+.admin .line>strong{min-width:125px}.admin section h2{letter-spacing:-.3px}.admin #app .primary{min-height:46px}
+.panelTitle{font-size:25px;margin:14px 0}th{color:var(--muted);font-weight:650}th,td{padding:13px 9px}
+.score button{background:var(--panel);font-size:23px;font-weight:750}.score .picked{background:var(--a);color:white}
+.score{gap:8px}.judge time,.fan time{display:inline-block;margin:0 0 12px}.judge section>small{display:block;margin-bottom:9px}
+.entry{background:var(--panel);margin-bottom:12px}.entry:has(.picked){border-color:var(--accent);background:var(--tint)}
+.entry strong{font-size:18px}.ballot .entry button.full{text-align:center}.bar{z-index:2;border-top:1px solid var(--line)}.bar button{min-height:50px}
+#status:not(:empty){margin:8px auto;border-radius:10px}
+.portal{min-height:73vh;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:5vw;position:relative;isolation:isolate;text-align:left}
+.portal .wave{width:110%;height:85%;bottom:-10%;opacity:.55}
+.screen .portal h1{font-size:clamp(37px,min(5.8vw,10vh),112px);letter-spacing:-.045em;line-height:1.08;margin:2.5vh 0}
+.portal p,.subline{font-size:clamp(17px,1.8vw,34px);color:var(--muted)}
+.portal .eyebrow{font-size:clamp(14px,1.3vw,25px)}.portal time{display:inline-block;color:#78f7e2;font-size:clamp(36px,6vw,110px);font-weight:700;background:none;padding:0;letter-spacing:-.04em}
+.screen .portal canvas{width:min(58vh,36vw);border-radius:18px;margin:auto;box-shadow:0 0 0 10px #8effed1a,0 0 60px #30deff33}
+.screen .stageTitle{font-size:clamp(30px,4.6vw,88px);margin:1.7vh 0 3vh;letter-spacing:-.025em}
+.screen .stageTitle span{color:#72e8db;font-weight:500;margin-right:1vw}
+.screen #app:has(.pics) h1.stageTitle{font-size:3.9vh;margin:0 0 1vh}
+.screen .big{color:#87f5e5;letter-spacing:-.035em}.screen section{border-color:#8dbbff38;background:linear-gradient(140deg,#132a48de,#0d1e37de)}
+.screen #app:not(:has(.pics)) .revealGrid{margin:5vh auto 2vh}
+.screen .revealGrid section{border-top:3px solid #52d8d5}.screen #app:has(.pics) .revealGrid section{border-top:1px solid #52d8d5}
+.screen .totalScore{color:#ffda87}.screen .totalScore h2{margin:0}
+.screen .board{position:relative;isolation:isolate;overflow:hidden;padding:10vh 4vw}.screen .board .wave{width:100%;height:90%;opacity:.4}
+.screen #app:has(.pics) .board{padding:1vh 2vw;display:flex;justify-content:center;align-items:center;gap:2vw}
+.screen #app:has(.pics) .board h2{margin:0}.screen #app:has(.pics) .board progress{width:25vw;margin:0}
+.podium{align-items:stretch;margin:22px auto}.podium section,.screen .podium section{text-align:center;margin:0;padding:22px 12px;border-color:#557db5}
+.podium .place{display:inline-block;border-radius:50%;padding:8px;width:48px;height:48px;line-height:32px;margin-bottom:12px;font-weight:850;font-size:22px;background:#bacfe8;color:#092448}
+.podium section[data-rank="1"]{border-color:#ffc758;background:linear-gradient(135deg,#3a2e25,#15233d);color:#fff5d8}
+.podium [data-rank="1"] .place{background:#ffdc86}
+.podium [data-rank="3"] .place{background:#ffa97e}
+.podium section strong{font-size:clamp(30px,4vw,75px);color:var(--accent)}
+.podium section[data-rank="1"] strong{color:#ffda86}
+@media(min-width:900px){.podium.trio section[data-rank="2"]{order:-1}.podium.trio section[data-rank="1"]{transform:translateY(-12px)}}
+@media(max-width:640px){.identity strong{font-size:19px}.identity svg{width:38px;height:38px}.identity span{font-size:10px}.identity{gap:8px}#badge{font-size:11px;padding:5px 8px}
+.metrics div{padding:12px 8px}.metrics span{font-size:12px}.metrics strong{font-size:21px}.metrics{gap:6px}
+body:not(.screen) section.splash{padding:20px}.entry{padding:14px}.score button{padding:12px 0}.screen .portal{grid-template-columns:1fr;text-align:center;gap:14px}.screen .portal canvas{width:min(60vw,38vh)}.screen .portal h1{font-size:36px}.portal .wave{width:100%}
+.admin .line>strong{flex-basis:100%}.admin .line button{flex:1}.admin #app>details,.config{padding:12px}.admin .line>button:first-child{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<style>
+.screen #app:has(.pics) .revealGrid section h2{font-size:2.25vh;margin:0}
+.screen .portal time{font-size:clamp(44px,6vw,110px)}
+body:not(.screen) .score button.picked{background:var(--a);color:white}
+body:not(.screen) .score button{min-width:0}
+.screen .story .pics button.photo{color:white}
+.screen .portal .wave{max-width:106%}
+.screen #app:has(.pics) .board .wave{height:130%}
+.screen .portal h1,.screen .stageTitle{text-wrap:balance}
+body:not(.screen) .identity span{color:var(--muted)}
+@media(max-width:480px){.score{gap:5px}#demo nav{gap:4px}#demo nav button{font-size:13px}.metrics span{display:block;min-height:36px}}
+</style>
+</head><body><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
+<dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
 
@@ -70,9 +148,20 @@ function advanceSlide(box,delta){
  images.forEach((img,k)=>img.hidden=k!==n)
  box.querySelector('output').textContent=(n+1)+' / '+images.length
 }
-setInterval(()=>{
- if(role==='screen'&&!$('viewer').open)document.querySelectorAll('.pics').forEach(box=>advanceSlide(box,1))
-},6000)
+let slideTimer,slideConfig
+function syncSlides(reset=false){
+ if(role!=='screen')return
+ const seconds=d.slideSeconds??6
+ const enabled=seconds>0&&document.querySelector('.pics .steps')
+ const config=enabled?[d.i,d.mediaRev,seconds].join(':'):'off'
+ if(!reset&&slideConfig===config)return
+ slideConfig=config
+ clearInterval(slideTimer)
+ if(enabled)slideTimer=setInterval(()=>{
+  if(!$('viewer').open)document.querySelectorAll('.pics').forEach(box=>advanceSlide(box,1))
+ },seconds*1000)
+}
+function timingText(seconds){return seconds===0?'Chuyển ảnh thủ công':'Tự chuyển sau '+seconds+' giây'}
 function originalInfo(i){
  const o=intro(i)
  if(!o.text&&!o.photos.length)return ''
@@ -206,39 +295,61 @@ function request(op='read',extra={}){
    request();return
   }
   if(role==='judge'&&x.j!==undefined)try{sessionStorage.setItem('judge.'+cfg.url,key)}catch(e){}
-  const signature=[x.mediaRev,x.phase,x.i,x.mine,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
+  const signature=[x.slideSeconds,x.mediaRev,x.phase,x.i,x.mine,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
   status('')
   if(write||signature!==last){
-   last=signature;draw()
+   last=signature;draw();syncSlides()
+   if(op==='timing')status('Đã lưu · '+timingText(x.slideSeconds))
    if(op==='score')status('Đã lưu '+extra.value+'/10.')
   }
   schedule()
  }
  call(a).then(success).catch(fail)
 }
+function wave(){
+ let paths=''
+ for(let i=0;i<36;i++){
+  const t=i/35
+  paths+='<path d="M0 '+(220+t*150)+' C260 '+(400-t*260)+' 400 '+(-90+t*550)+' 620 '+(230-t*30)+' S890 '+(350-t*450)+' 1040 '+(80+t*230)+'"/>'
+ }
+ return '<svg aria-hidden="true" class="wave" viewBox="0 0 1000 400" preserveAspectRatio="none"><defs><linearGradient id="spectrum"><stop stop-color="#4c70f4" stop-opacity="0"/><stop offset=".52" stop-color="#5994ff"/><stop offset="1" stop-color="#57ffed"/></linearGradient></defs><g fill="none" stroke="url(#spectrum)" stroke-width="1.5">'+paths+'</g></svg>'
+}
+function hero(name,info=''){return '<section class="splash">'+wave()+'<div class="eyebrow">Cuộc thi ứng dụng AI</div><h1>'+name+'</h1><p>'+info+'</p></section>'}
+function portal(voting){
+ return '<div class="portal">'+wave()+'<div><div class="eyebrow">Cuộc thi ứng dụng AI</div><h1>'+(voting?'Bình chọn dự án yêu thích':'Chào mừng ban giám khảo')+'</h1><p>'+(voting?'Quét mã và chọn 3 bài bạn yêu thích.':'Quét mã một lần, nhập mã giám khảo và giữ trang chấm thi mở.')+'</p>'+(voting?'<time id="clock"></time><h2>'+d.n+' phiếu đã nhận</h2>':'')+'</div>'+qr(voting?'fan':'judge')+'</div>'
+}
+function podium(){
+ const top=d.results.filter(r=>r.rank<=3)
+ return '<div class="grid podium '+(top.length===3&&top.every((x,i)=>x.rank===i+1)?'trio':'')+'">'+top.map(r=>'<section data-rank="'+r.rank+'"><div class="place" aria-label="Hạng '+r.rank+'">'+r.rank+'</div><h2>'+esc(d.t[r.i])+'</h2><strong>'+r.total.toFixed(2)+'</strong></section>').join('')+'</div>'
+}
+function metrics(done){
+ return '<div class="metrics">'+[['Bài đã chấm',done+' / '+d.t.length],['Giám khảo',d.g.length],['Phiếu khán giả',d.n]].map(([label,val])=>'<div><span>'+label+'</span><strong>'+val+'</strong></div>').join('')+'</div>'
+}
+
 function login(){
- set('<section><small>Một lần cho cả buổi</small><h1>Vào phòng chấm</h1><p>Nhập mã riêng bạn nhận từ ban tổ chức.</p><input class="full" id="code" autocomplete="off" placeholder="Mã giám khảo"><p></p>'+btn('Vào chấm thi','login','','primary full')+'</section>')
+ set(hero('Vào phòng chấm','Chỉ cần đăng nhập một lần cho cả buổi.')+'<section><h2>Mã giám khảo</h2><p>Nhập mã riêng bạn nhận từ ban tổ chức.</p><input class="full" id="code" autocomplete="off" placeholder="Mã giám khảo"><p></p>'+btn('Vào chấm thi','login','','primary full')+'</section>')
 }
 function table(review=false){
  return '<div class="scroll"><table><thead><tr><th>Bài thi</th>'+d.g.map((g,j)=>'<th class="'+(d.j===j?'me':'')+'">'+esc(g)+'</th>').join('')+'</tr></thead><tbody>'+d.t.map((t,i)=>'<tr><td>'+title(i)+'</td>'+d.marks[i].map((m,j)=>'<td class="'+(d.j===j?'me':'')+'">'+(review&&j===d.j?btn(m+' ✎','edit',i):m??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 function ranking(){
- return '<h1>Kết quả chung cuộc</h1><p>'+d.n+' phiếu · Giám khảo 70% · Khán giả 30%</p><div class="grid">'+d.results.filter(r=>r.rank<=3).map(r=>'<section><small>Hạng '+r.rank+'</small><h2>'+title(r.i)+'</h2><strong class="'+(role==='screen'?'big':'hot')+'">'+r.total.toFixed(2)+'</strong></section>').join('')+'</div><section class="scroll"><table><tr><th>Bài thi</th><th>Hạng</th><th>TB GK</th><th>Lượt chọn</th><th>Điểm KG</th><th>Tổng</th></tr>'+d.results.map(r=>'<tr><td>'+title(r.i)+'</td><td>'+r.rank+'</td><td>'+r.avg.toFixed(2)+'</td><td>'+d.counts[r.i]+'</td><td>'+r.pop.toFixed(2)+'</td><td class="hot">'+r.total.toFixed(2)+'</td></tr>').join('')+'</table></section><details><summary>Chi tiết điểm giám khảo</summary>'+table()+'</details>'
+ return '<h1>Kết quả chung cuộc</h1><p>'+d.n+' phiếu · Giám khảo 70% · Khán giả 30%</p>'+podium()+'<section class="scroll"><table><tr><th>Bài thi</th><th>Hạng</th><th>TB GK</th><th>Lượt chọn</th><th>Điểm KG</th><th>Tổng</th></tr>'+d.results.map(r=>'<tr><td>'+title(r.i)+'</td><td>'+r.rank+'</td><td>'+r.avg.toFixed(2)+'</td><td>'+d.counts[r.i]+'</td><td>'+r.pop.toFixed(2)+'</td><td class="hot">'+r.total.toFixed(2)+'</td></tr>').join('')+'</table></section><details><summary>Chi tiết điểm giám khảo</summary>'+table()+'</details>'
 }
 function setup(){
  return '<section><h2>Đã có dữ liệu?</h2><input type="file" id="source" accept=".tsv,.json">'+btn('Nhập dữ liệu','migrate')+'</section><section><h1>Tạo cuộc thi</h1><p>Mỗi dòng một tên riêng biệt. Kiểm tra kỹ trước khi tạo, danh sách được cố định cho cả buổi.</p><div class="grid"><label>Giám khảo (1–20)<textarea id="g" placeholder="An&#10;Bình"></textarea></label><label>Bài thi (3–80)<textarea id="t" placeholder="Team 1&#10;Team 2&#10;Team 3&#10;Team 4"></textarea></label></div>'+btn('Tạo danh sách và cấp mã','create','','primary')+'</section>'
 }
 function admin(){
  const p=d.phase,i=d.i,complete=k=>d.marks[k].every(Number.isInteger),all=d.order.every(complete)
- let h='<details id="links"><summary>Link máy chiếu, giám khảo và khán giả</summary>'+['screen','judge','fan'].map(r=>'<p>'+labels[r]+'<input class="full" readonly onclick="this.select()" value="'+esc(link(r))+'"></p>').join('')+'</details><details id="keys"><summary>Mã riêng của giám khảo</summary>'+d.g.map((g,j)=>'<div class="line"><strong>'+esc(g)+'</strong><code>'+d.keys[j]+'</code></div>').join('')+'</details>'
- h+='<details id="stories"><summary>Ảnh và mô tả bài thi</summary>'+d.order.map(k=>'<div class="line"><strong>'+title(k)+' · '+intro(k).photos.length+' ảnh'+(intro(k).text?' · Có mô tả':'')+'</strong>'+btn('Chỉnh sửa','story',k)+'</div>').join('')+'</details>'
+ let h=hero('Điều khiển cuộc thi')+metrics(d.order.filter(complete).length)+'<details id="links"><summary>Link máy chiếu, giám khảo và khán giả</summary>'+['screen','judge','fan'].map(r=>'<p>'+labels[r]+'<input class="full" readonly onclick="this.select()" value="'+esc(link(r))+'"></p>').join('')+'</details><details id="keys"><summary>Mã riêng của giám khảo</summary>'+d.g.map((g,j)=>'<div class="line"><strong>'+esc(g)+'</strong><code>'+d.keys[j]+'</code></div>').join('')+'</details>'
+ h+='<div class="line config"><strong>Máy chiếu · '+timingText(d.slideSeconds??6)+'</strong>'+btn('Chỉnh thời gian chuyển ảnh','timingBox')+'</div>'
+ h+='<details id="stories" ><summary>Ảnh và mô tả bài thi</summary>'+d.order.map(k=>'<div class="line"><strong>'+title(k)+' · '+intro(k).photos.length+' ảnh'+(intro(k).text?' · Có mô tả':'')+'</strong>'+btn('Chỉnh sửa','story',k)+'</div>').join('')+'</details>'
  if(['wait','live','reveal'].includes(p)){
   const next=d.order.find(k=>!complete(k))
   h+='<section><small>'+d.order.filter(complete).length+' / '+d.t.length+' bài hoàn tất</small><h2>'+(i<0?'Sẵn sàng bắt đầu':title(i))+'</h2>'
   if(i>=0)h+='<p>'+d.g.map((g,j)=>esc(g)+(d.marks[i][j]?' ✓':' …')).join('　')+'</p>'
   h+='<div class="line">'+(p==='live'?btn('Hiện điểm lên máy chiếu','reveal','','primary',!complete(i)):'')+(next!==undefined?btn('Mở bài '+(next+1),'show',next,'primary',p==='live'&&!complete(i)):'')+'</div></section>'
   if(all)h+=timeForm()
-  h+='<section><h2>Thứ tự trình diễn</h2>'+d.order.map((k,z)=>'<div class="line"><strong>'+(complete(k)?'✓ ':'')+title(k)+'</strong>'+btn('↑','up',k,'',!z)+btn('↓','down',k,'',z===d.order.length-1)+btn(k===i&&p==='live'?'Đang chấm':complete(k)?'Chấm lại':'Mở', 'show',k,'',p==='live'&&(!complete(i)||i===k))+'</div>').join('')+'</section>'
+  h+='<section><h2>Thứ tự trình diễn</h2>'+d.order.map((k,z)=>'<div class="line '+(k===i?'onAir':'')+'"><strong>'+(complete(k)?'✓ ':'')+title(k)+'</strong>'+btn('↑','up',k,'',!z)+btn('↓','down',k,'',z===d.order.length-1)+btn(k===i&&p==='live'?'Đang chấm':complete(k)?'Chấm lại':'Mở', 'show',k,'',p==='live'&&(!complete(i)||i===k))+'</div>').join('')+'</section>'
  }
  if(p==='vote')h+='<section><h2><time id="clock"></time>　'+d.n+' phiếu</h2>'+btn('Dừng bình chọn và sửa điểm','stop','','red')+'</section>'
  if(p==='stop')h+='<section><h2>Đã khóa điểm và '+d.n+' phiếu</h2>'+btn('Công bố kết quả','publish','','primary',!d.n)+'</section>'+timeForm()+(d.results?'<small>Xem trước riêng cho quản trị viên</small>'+ranking():'')
@@ -246,27 +357,28 @@ function admin(){
 }
 function timeForm(){return '<section><h2>Bình chọn và rà soát điểm</h2><input id="minutes" type="number" min="1" max="180" value="5"> phút　'+btn(d.phase==='stop'?'Mở thêm thời gian':'Mở bình chọn','start','','primary')+'</section>'}
 function screen(){
- if(d.phase==='wait')return '<small>Trước giờ thi</small><h1>Giám khảo quét để vào chấm</h1>'+qr('judge')+'<p>Quét một lần và nhập mã riêng</p>'
- if(d.phase==='vote')return '<h1>Chọn 3 bài bạn yêu thích</h1><time id="clock"></time>'+qr('fan')+'<h2>'+d.n+' phiếu đã nhận</h2>'
- if(d.phase==='stop')return '<h1>Đã kết thúc bình chọn</h1><h2>'+d.n+' phiếu · Chờ công bố kết quả</h2>'
- return '<h1>'+title(d.i)+'</h1>'+info(d.i)+(d.phase==='live'?'<section><div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>':'<div class="grid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+d.scores[j]+'</div></section>').join('')+'</div><section><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+b,0)/d.g.length).toFixed(2)+'</h2></section>')
+ if(['wait','vote'].includes(d.phase))return portal(d.phase==='vote')
+ if(d.phase==='stop')return '<section class="board">'+wave()+'<div class="eyebrow">Cuộc thi ứng dụng AI</div><h1>Đã kết thúc bình chọn</h1><h2>'+d.n+' phiếu · Chờ công bố kết quả</h2></section>'
+ const heading='<h1 class="stageTitle"><span>'+String(d.i+1).padStart(2,'0')+' /</span>'+esc(d.t[d.i])+'</h1>'+info(d.i)
+ if(d.phase==='live')return heading+'<section class="board">'+wave()+'<div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>'
+ return heading+'<div class="grid revealGrid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+d.scores[j]+'</div></section>').join('')+'</div><section class="totalScore"><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+b,0)/d.g.length).toFixed(2)+'</h2></section>'
 }
 function pad(i){
  const m=d.phase==='vote'?d.marks[i][d.j]:d.mine
- return '<section><h2>'+title(i)+'</h2>'+info(i)+'<p>'+(m?'Đã lưu '+m+'/10. Chọn lại để thay điểm.':'Chọn điểm rồi xác nhận.')+'</p><div class="score">'+Array.from({length:10},(_,k)=>btn(k+1,'score',k+1,m===k+1?'picked':'')).join('')+'</div></section>'
+ return '<section><small>Dự án '+String(i+1).padStart(2,'0')+' · Thang điểm 10</small><h2>'+esc(d.t[i])+'</h2>'+info(i)+'<p>'+(m?'Đã lưu '+m+'/10. Chọn lại để thay điểm.':'Chọn điểm rồi xác nhận.')+'</p><div class="score">'+Array.from({length:10},(_,k)=>btn(k+1,'score',k+1,m===k+1?'picked':'')).join('')+'</div></section>'
 }
 function judge(){
  let h='<div class="line"><strong>'+esc(d.g[d.j])+'</strong>'+btn('Thoát','exit')+'</div>'
  if(d.phase==='wait')return h+'<section><h2>Đã vào phòng chấm</h2>Hãy giữ trang này mở. Bài thi sẽ tự xuất hiện.</section>'
  if(d.phase==='live')return h+pad(d.i)+'<p>Trang sẽ tự chuyển bài theo ban tổ chức.</p>'
  if(d.phase==='reveal')return h+'<section><h2>'+title(d.i)+'</h2>'+info(d.i)+'Đã ghi nhận '+d.mine+'/10. Chờ bài tiếp theo.</section>'
- return h+'<section>'+(d.phase==='vote'?'<time id="clock"></time><p>Chạm điểm trong cột màu xanh để sửa. Vuốt ngang để xem đủ các cột.</p>':'<h2>Đã khóa điểm</h2>')+table(d.phase==='vote')+'</section>'+(editing>=0?pad(editing):'')
+ return h+'<section>'+(d.phase==='vote'?'<time id="clock"></time><p>Chạm điểm trong cột được tô màu để sửa. Vuốt ngang để xem đủ các cột.</p>':'<h2>Đã khóa điểm</h2>')+table(d.phase==='vote')+'</section>'+(editing>=0?pad(editing):'')
 }
 function fan(){
  if(d.phase==='stop')return '<section><h1>Đã hết giờ</h1>Chờ công bố kết quả.</section>'
- if(d.phase!=='vote')return '<section><h1>Chưa mở bình chọn</h1>Hãy chờ ban tổ chức.</section>'
+ if(d.phase!=='vote')return hero('Chưa mở bình chọn','Hãy chờ thông báo từ ban tổ chức.')
  if(d.sent)return '<section><h1>Đã ghi nhận phiếu</h1>Cảm ơn bạn đã bình chọn. Mở lại trang sau khi công bố để xem kết quả.</section>'
- return '<section><time id="clock"></time><h1>Chọn 3 bài yêu thích</h1><p>Mỗi trình duyệt một phiếu. Trang lưu ID ngẫu nhiên để hạn chế gửi trùng.</p><div class="ballot">'+d.t.map((t,i)=>'<article class="entry"><strong>'+title(i)+'</strong>'+info(i)+btn(chosen.has(i)?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+(i+1),'pick',i,'full '+(chosen.has(i)?'picked':''),!chosen.has(i)&&chosen.size===3)+'</article>').join('')+'</div><div class="bar">'+btn('Gửi bình chọn · '+chosen.size+'/3','send','','full primary',chosen.size!==3)+'</div></section>'
+ return hero('Chọn 3 bài yêu thích')+'<section><time id="clock"></time><p>Mỗi trình duyệt một phiếu. Trang lưu ID ngẫu nhiên để hạn chế gửi trùng.</p><div class="ballot">'+d.t.map((t,i)=>'<article class="entry"><strong>'+title(i)+'</strong>'+info(i)+btn(chosen.has(i)?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+(i+1),'pick',i,'full '+(chosen.has(i)?'picked':''),!chosen.has(i)&&chosen.size===3)+'</article>').join('')+'</div><div class="bar">'+btn('Gửi bình chọn · '+chosen.size+'/3','send','','full primary',chosen.size!==3)+'</div></section>'
 }
 function draw(){
  const details=Array.from(document.querySelectorAll('details[open]')).map(e=>e.id)
@@ -281,11 +393,21 @@ function draw(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-op]');if(!b||busy)return
  const op=b.dataset.op,i=Number(b.dataset.arg)
+ if(op==='timingBox'){
+  $('seconds').value=d.slideSeconds??6
+  $('timingBox').showModal();$('seconds').select();return
+ }
+ if(op==='cancelTime')return $('timingBox').close()
+ if(op==='saveTime'){
+  if(!$('seconds').reportValidity())return
+  $('timingBox').close()
+  return request('timing',{seconds:$('seconds').valueAsNumber})
+ }
  if(op==='story')return editor(i)
  if(op==='saveStory')return saveStory()
  if(op==='cancelStory')return $('editor').close()
  if(op==='removePhoto'){draft.photos.splice(i,1);return preview()}
- if(op==='slide')return advanceSlide(b.closest('.pics'),i)
+ if(op==='slide'){advanceSlide(b.closest('.pics'),i);syncSlides(true);return}
  if(op==='zoom')return zoom(i,Number(b.dataset.no))
  if(op==='hide')return $('viewer').close()
  if(op==='prev'||op==='next')return zoom(zoomed.i,zoomed.k+(op==='next'?1:-1))
@@ -296,7 +418,16 @@ document.addEventListener('click',e=>{
  if(op==='login'){key=$('code').value.trim().toUpperCase();if(!key)return status('Nhập mã giám khảo.');last='';return request()}
  if(op==='exit'){seq++;clearTimeout(timer);key='';last='';try{sessionStorage.removeItem('judge.'+cfg.url)}catch(e){}status('');return login()}
  if(op==='create'){if(confirm('Cố định danh sách và tạo cuộc thi?'))request(op,{g:$('g').value,t:$('t').value});return}
- if(op==='pick'){chosen.has(i)?chosen.delete(i):chosen.add(i);return draw()}
+ if(op==='pick'){
+  chosen.has(i)?chosen.delete(i):chosen.add(i)
+  document.querySelectorAll('[data-op="pick"]').forEach(el=>{
+   const k=Number(el.dataset.arg),on=chosen.has(k)
+   el.classList.toggle('picked',on);el.setAttribute('aria-pressed',on);el.disabled=!on&&chosen.size===3
+   el.textContent=on?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+(k+1)
+  })
+  const send=document.querySelector('[data-op="send"]')
+  send.textContent='Gửi bình chọn · '+chosen.size+'/3';send.disabled=chosen.size!==3;return
+ }
  if(op==='send'){if(confirm('Xác nhận phiếu cho các bài '+Array.from(chosen,k=>k+1).join(', ')+'?'))request('ballot',{picks:Array.from(chosen)});return}
  if(op==='edit'){editing=i;draw();document.querySelector('.score').scrollIntoView({block:'center'});return}
  if(op==='score'){
@@ -327,7 +458,7 @@ async function call(a){
  const x=await r.json();if(x.error)throw Error(x.error);return x
 }
 function signIn(){
- set('<section><h1>Quản trị cuộc thi</h1><p>Nhập khóa quản trị từ menu Chấm thi V5 trong Google Sheets.</p><input id="secret" type="password" class="full"><p></p>'+btn('Đăng nhập','signin','','primary')+'</section>')
+ set(hero('Điều khiển cuộc thi')+'<section><h2>Đăng nhập quản trị</h2><p>Nhập khóa quản trị từ menu Chấm thi V5 trong Google Sheets.</p><input id="secret" type="password" class="full"><p></p>'+btn('Đăng nhập','signin','','primary')+'</section>')
 }
 function saveFile(name,data){
  const url=URL.createObjectURL(new Blob([data])),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
@@ -1624,11 +1755,11 @@ module.exports = QRCode;
 
 const colors={'Tím':'#6540c5','Xanh biển':'#155dbd','Ngọc':'#006e60','Hồng':'#ad3269','Cam':'#ae490e','Chàm':'#454bb2','Đỏ':'#b32e41','Rêu':'#48682d'}
 for(const name of Object.keys(colors))$('hue').add(new Option(name,name))
-try{$('mode').value=localStorage.getItem('ctMode')||'auto';$('hue').value=localStorage.getItem('ctHue')||'Tím'}catch{}
+try{$('mode').value=localStorage.getItem('ctMode')||'dark';$('hue').value=localStorage.getItem('ctHue')||'Xanh biển'}catch{}
 function theme(){
  const m=$('mode').value,h=new Date().getHours()
  document.documentElement.dataset.dark=(m==='hour'?h>=18||h<6:m==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:m==='dark')?'yes':'no'
- document.documentElement.style.setProperty('--a',colors[$('hue').value])
+ document.documentElement.style.setProperty('--a',colors[$('hue').value]||'#155dbd')
 }
 $('mode').onchange=$('hue').onchange=()=>{theme();try{localStorage.setItem('ctMode',$('mode').value);localStorage.setItem('ctHue',$('hue').value)}catch{}}
 theme();setInterval(theme,30000)
