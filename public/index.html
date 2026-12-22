@@ -247,8 +247,26 @@ body.screen[data-finale=on] #sky::after{
 @keyframes arenaDrift{from{transform:translateY(8%);opacity:.18}to{transform:translateY(-8%);opacity:.78}}
 }
 </style>
+<style>
+.arenaFinal .pos1 .block{animation:none!important}
+.arenaFinal.searching .pos1 :is(.names,.laurel,strong){visibility:hidden!important;animation:none!important}
+.arenaFinal.searching .pos1 .block{box-shadow:0 -6px 44px #ffdb7555}
+@media(prefers-reduced-motion:no-preference){
+body[data-finale=on] .arenaFinal:not(.searching) .pos1 .names{animation:champLeap 1.05s .07s both;transform-origin:50% 100%}
+body[data-finale=on] .arenaFinal:not(.searching) .pos1 .laurel{animation:spot .55s .48s both}
+body[data-finale=on] .arenaFinal:not(.searching) .pos1 strong{animation:spot .55s .76s both}
+@keyframes champLeap{
+ 0%{transform:translateY(12vh) scale(.35);opacity:0}
+ 22%{opacity:1}
+ 54%{transform:translateY(-2vh) scale(1.06)}
+ 74%{transform:translateY(.8vh) scale(.98)}
+ 88%{transform:translateY(-.35vh) scale(1.01)}
+ 100%{transform:none;opacity:1}
+}
+}
+</style>
 </head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
-<dialog id="pinBox"><h2 id="pinTitle"></h2><label>Mã mới gồm 6 chữ số<input class="full" type="text" inputmode="numeric" maxlength="6" autocomplete="off" id="newPin" placeholder="Nhập 6 chữ số"></label><p>Giám khảo này cần đăng nhập lại bằng mã mới. Điểm đã chấm vẫn được giữ. Mã cũ sẽ hết hiệu lực.</p><p id="pinMsg" role="alert"></p><nav><button data-op="randomPin">Tạo ngẫu nhiên</button><button data-op="cancelPin">Hủy</button><button class="primary" data-op="savePin">Lưu mã mới</button></nav></dialog><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
+<dialog id="resetBox"><h2>Đặt lại cuộc thi</h2><p>Hệ thống tạo bản sao bảng tính trong Google Drive trước khi xóa. Giữ riêng bản sao vì có mã giám khảo.</p><h3>Chạy lại với danh sách hiện tại</h3><p>Xóa điểm, phiếu, kết quả và về phòng chờ. Giữ mã giám khảo, ảnh, mô tả và thứ tự.</p><button data-op="restartScores">Xóa điểm và chạy lại</button><hr><h3>Tạo cuộc thi mới</h3><p>Xóa thêm danh sách, mã giám khảo, ảnh, mô tả và thiết lập cuộc thi. Giữ khóa quản trị và kết nối.</p><button class="red" data-op="restartBlank">Xóa toàn bộ cuộc thi</button><p></p><button data-op="cancelReset">Hủy</button></dialog><dialog id="pinBox"><h2 id="pinTitle"></h2><label>Mã mới gồm 6 chữ số<input class="full" type="text" inputmode="numeric" maxlength="6" autocomplete="off" id="newPin" placeholder="Nhập 6 chữ số"></label><p>Giám khảo này cần đăng nhập lại bằng mã mới. Điểm đã chấm vẫn được giữ. Mã cũ sẽ hết hiệu lực.</p><p id="pinMsg" role="alert"></p><nav><button data-op="randomPin">Tạo ngẫu nhiên</button><button data-op="cancelPin">Hủy</button><button class="primary" data-op="savePin">Lưu mã mới</button></nav></dialog><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
 
@@ -490,6 +508,7 @@ function request(op='read',extra={}){
   status('')
   if(write||signature!==last||(d.phase==='awards'&&d.ceremony&&!preShow()&&paintedAt!==d.ceremony.revealAt)){
    last=signature;draw();syncSlides()
+   if(op==='resetArena'&&x.backupName)alert('Đã đặt lại. Tải lại các thiết bị. Bản sao trong Google Drive · '+x.backupName)
    if(op==='changePin')status('Đã đổi mã cho '+x.g[extra.judge]+'. Hãy gửi riêng mã mới cho giám khảo.')
    if(op==='resetEntry')status(extra.reopen?'Đã mở lượt chấm mới.':'Đã về phòng chờ. Chọn Mở ở bài muốn chấm.')
    if(op==='timing')status('Đã lưu · '+timingText(x.slideSeconds))
@@ -628,19 +647,87 @@ function controlShow(){
  return '<section class="controls">'+soundButton()+'<small>Đang trao giải · '+(c.step+1)+' / '+c.levels.length+'</small><h1>'+esc(d.style.labels[r-1])+'</h1><p>'+d.winners.filter(x=>x.rank===r).map(x=>esc(d.t[x.i])).join(' · ')+'</p><p>'+(next?(c.running?'Tự chuyển hạng sau <time id="remaining"></time>':'Chờ hiệu lệnh của MC'):'Đang giữ màn hình vinh danh quán quân')+'</p><nav>'+(next?btn(c.running?'Tạm dừng':'Tiếp tục tự động',c.running?'pauseAward':'resumeAward')+btn('Hiện hạng '+next,'nextAward','','primary'):btn('Công bố bảng tổng sắp','release','','primary'))+btn('Phát lại từ đầu','replay')+'</nav></section><small>Bảng điểm riêng của quản trị viên</small>'+ranking()
 }
 function paper(){
- return '<div class="shower" aria-hidden="true">'+Array.from({length:96},(_,i)=>'<i style="left:'+i*31%100+'%;animation-delay:'+((i*71)%210)/100+'s;animation-duration:'+(2.7+i%13*.16)+'s;background:'+['#ffe195','#58fbe5','#fff','#a695ff'][i%4]+'"></i>').join('')+'</div>'
+ return '<div class="shower" aria-hidden="true">'+Array.from({length:96},(_,i)=>'<i style="left:'+i*31%100+'%;animation-delay:'+((i*71)%210)/100+'s;animation-duration:'+(2.7+i%13*.16)+'s;background:'+['#ffe195','#58fbe5','#fff','#a695ff','#ff71bc','#67bfff'][i%6]+'"></i>').join('')+'</div>'
 }
+let beamFrame
+function lightShow(){
+ cancelAnimationFrame(beamFrame)
+ const stage=document.querySelector('.arenaFinal'),block=stage?.querySelector('.pos1 .block')
+ if(!block||!d.style.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const canvas=document.createElement('canvas')
+ canvas.setAttribute('aria-hidden','true')
+ canvas.style.cssText='position:absolute;pointer-events:none;z-index:-1;left:0;top:-24vh;width:100%;height:calc(100% + 29vh)'
+ stage.appendChild(canvas)
+ const g=canvas.getContext('2d'),start=performance.now(),pending=stage.classList.contains('searching')
+ const left=Math.max(1,d.ceremony.revealAt-Date.now()-offset)
+ const colors=['#58fff1','#ac85ff','#ff73b2','#ffd872','#52baff','#fff7de']
+ function frame(t){
+  if(!canvas.isConnected)return
+  const age=Math.max(0,t-start),rect=canvas.getBoundingClientRect(),b=block.getBoundingClientRect()
+  const W=rect.width,H=rect.height,X=b.left+b.width/2-rect.left,Y=b.top-rect.top
+  const ratio=Math.min(1.5,devicePixelRatio||1)
+  if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){
+   canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)
+  }
+  g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,W,H)
+  g.globalCompositeOperation='lighter'
+  const q=pending?Math.min(1,age/(left*.84)):1
+  const lock=Math.max(0,(q-.68)/.32),swing=1-lock*lock*(3-2*lock)
+  if(d.style.spots!==false){
+   const fade=pending?1:Math.max(0,1-age/3400)
+   for(let i=0;i<4&&fade>0;i++){
+    const sx=W*[.035,.965,.27,.73][i],sy=H*.015
+    const target=X+swing*(W*(.5+.414*Math.sin(q*Math.PI*4.4+i*1.7)-.5)+W*.5-X)
+    const color=['#6fecff','#ffa7e7','#af92ff','#ffda71'][i]
+    const radius=W*(.045+.048*swing)
+    g.save();g.globalAlpha=fade
+    const beam=g.createLinearGradient(sx,sy,target,Y)
+    beam.addColorStop(0,'#ffffffb0');beam.addColorStop(.25,color+'45');beam.addColorStop(.9,color+'16');beam.addColorStop(1,color+'04')
+    g.fillStyle=beam;g.beginPath();g.moveTo(sx-2,sy);g.lineTo(target-radius,Y);g.lineTo(target+radius,Y);g.lineTo(sx+2,sy);g.fill()
+    g.translate(target,Y);g.scale(1,.19)
+    const pool=g.createRadialGradient(0,0,0,0,0,radius*1.7)
+    pool.addColorStop(0,color+'bd');pool.addColorStop(1,color+'00')
+    g.fillStyle=pool;g.fillRect(-radius*2,-radius*2,radius*4,radius*4);g.restore()
+   }
+  }
+  if(d.style.confetti!==false){
+   for(let i=0;i<64;i++){
+    const u=(age/4200+i*.618)%1
+    const x=(i*157%101)/101*W+12*Math.sin(i+u*5),y=Y*(1-u*.85)
+    g.globalAlpha=.65*Math.sin(Math.PI*u);g.fillStyle=colors[i%6]
+    g.fillRect(x,y,2+i%3,2+i%3)
+   }
+   if(!pending)for(let j=0;j<6;j++){
+    const p=(age-[50,50,490,490,1020,1020][j])/1450
+    if(p<0||p>=1)continue
+    const x=W*[.13,.87,.27,.73,.06,.94][j],y=Y*[.5,.5,.35,.35,.72,.72][j]
+    for(let i=0;i<42;i++){
+     const a=i*2.4,r=Math.min(W,H)*(.08+.10*(i%5)/4),dx=r*Math.cos(a),dy=r*Math.sin(a)
+     const v=1-(1-p)**3,w=Math.max(0,v-.12*(1-p))
+     g.globalAlpha=(1-p)**1.3;g.strokeStyle=colors[(i+j)%6];g.lineWidth=1.8
+     g.beginPath();g.moveTo(x+w*dx,y+w*dy+r*p*p*.44);g.lineTo(x+v*dx,y+v*dy+r*p*p*.44);g.stroke()
+    }
+   }
+   g.globalAlpha=1
+  }
+  if(pending||age<4600)beamFrame=requestAnimationFrame(frame)
+  else canvas.remove()
+ }
+ frame(start)
+}
+
 function awards(){
  if(role==='admin')return controlShow()
  if(role!=='screen')return hero('Đang trao giải','Mời bạn theo dõi màn hình sân khấu. Bảng điểm sẽ hiện khi ban tổ chức công bố.')
  const c=d.ceremony,r=c.levels[c.step],s=d.style
- if(preShow())return suspense(r)
+ const searching=preShow()
+ if(searching&&r!==1)return suspense(r)
  const cards=[2,1,3].filter(k=>c.levels.includes(k)).map(k=>{
   const group=d.winners.filter(x=>x.rank===k)
   const winner=group.length>0
   return '<div class="plinth pos'+k+(winner?' visible':' pending')+(k===r?' newest':'')+'">'+(winner?'<div class="laurel">'+(k===1?'<svg viewBox="0 0 90 54" aria-hidden="true"><path fill="currentColor" d="M8 10 30 27 45 3 60 27 82 10 73 41H17ZM17 46H73V51H17Z"/></svg>':'')+'<span>'+esc(s.labels[k-1])+'</span></div><div class="names">'+group.map(x=>'<div>'+esc(d.t[x.i])+'</div>').join('')+'</div>'+(s.points?'<strong>'+group[0].total.toFixed(2)+'</strong>':''):'<div class="mystery">?</div>')+'<div class="block"><b>'+k+'</b></div></div>'
  }).join('')
- return '<div class="awardStage"><div class="eyebrow">'+esc(s.name)+'</div><h1>'+(r===1?'Chúc mừng '+esc(s.labels[0]) : 'Vinh danh '+esc(s.labels[r-1]))+'</h1><div class="rostrum">'+cards+'</div></div>'+(r===1&&s.confetti?paper():'')
+ return '<div class="awardStage'+(r===1?' arenaFinal':'')+(searching?' searching':'')+'" ><div class="eyebrow">'+esc(s.name)+'</div><h1>'+(searching?'Ai sẽ là '+esc(s.labels[0])+'?':r===1?'Chúc mừng '+esc(s.labels[0]) : 'Vinh danh '+esc(s.labels[r-1]))+'</h1><div class="rostrum">'+cards+'</div></div>'+(!searching&&r===1&&s.confetti?paper():'')
 }
 function countAward(){
  const el=$('remaining')
@@ -721,7 +808,8 @@ let paintedAt=null;function draw(){paintedAt=preShow()?null:d?.ceremony?.revealA
  const mins=$('minutes')?.value
  stageTheme();$('badge').textContent=phases[d.phase]
  set(d.phase==='setup'?(role==='admin'?setup():'Chưa tạo cuộc thi.'):d.phase==='awards'?awards():d.phase==='final'?(role==='admin'?ceremonyConfig()+btn('Phát lại lễ trao giải','replay','','primary'):'')+ranking():role==='admin'?admin():role==='judge'?judge():role==='screen'?screen():fan())
- if(role==='admin')$('demo').innerHTML='<nav>'+btn('Đăng xuất','logout')+(d.phase==='setup'?'':btn('Sao lưu riêng','json')+btn('Xuất CSV','csv'))+'</nav>'
+ if(role==='admin')$('demo').innerHTML='<nav>'+btn('Đăng xuất','logout')+(d.phase==='setup'?'':btn('Sao lưu riêng','json')+btn('Xuất CSV','csv')+(['awards','final'].includes(d.phase)?btn('Đặt lại cuộc thi','resetMenu','','red'):''))+'</nav>'
+ if(role==='screen')lightShow()
  countAward();if(mins&&$('minutes'))$('minutes').value=mins
  details.forEach(k=>{if($(k))$(k).open=true})
  tick()
@@ -786,6 +874,15 @@ document.addEventListener('click',e=>{
  if(op==='hide')return $('viewer').close()
  if(op==='prev'||op==='next')return zoom(zoomed.i,zoomed.k+(op==='next'?1:-1))
  if(op==='signin'){cfg.token=$('secret').value.trim();if(!cfg.token)return status('Nhập khóa.');return request()}
+ if(op==='resetMenu')return $('resetBox').showModal()
+ if(op==='cancelReset')return $('resetBox').close()
+ if(op==='restartScores'||op==='restartBlank'){
+  const blank=op==='restartBlank',word=blank?'XOA HET':'XOA DIEM'
+  const confirmText=prompt((blank?'Xóa cả danh sách, ảnh và mã giám khảo?':'Xóa điểm, phiếu và kết quả của tất cả bài?')+' Nhập '+word+' để xác nhận.')
+  if(confirmText?.trim()!==word)return
+  $('resetBox').close()
+  return request('resetArena',{mode:blank?'blank':'scores',version:d.rev,event:d.event,confirmText:word})
+ }
  if(op==='logout')return location.reload()
  if(op==='json'||op==='csv')return backup(op==='csv')
  if(op==='migrate')return migrate()
