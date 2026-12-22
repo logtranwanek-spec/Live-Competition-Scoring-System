@@ -206,6 +206,18 @@ body.screen:has(.arenaPodium) #status:empty{display:none}
  }
 }
 </style>
+<style>
+#book20{width:100%;height:100vh;height:100dvh;overflow:hidden;background:#040e2f}
+body:has(#sample) #book20{height:90vh;height:90dvh}
+#track20{height:100%;transition:transform 1.22s cubic-bezier(.63,.02,.18,1)}
+#track20.lift20{transform:translateY(-100%)}
+#pod20,#list20{height:100%;overflow:hidden}
+body.screen #app #book20 svg{display:block;width:100%;height:100%;max-height:none}
+#list20{font-variant-numeric:tabular-nums}
+#list20 svg{animation:open20 .48s ease-out}
+@keyframes open20{from{opacity:.38;transform:translateY(1.2%)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#track20{transition:none}#list20 svg{animation:none}}
+</style>
 </head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
 <dialog id="resetBox"><h2>Đặt lại cuộc thi</h2><p>Hệ thống tạo bản sao bảng tính trong Google Drive trước khi xóa. Giữ riêng bản sao vì có mã giám khảo.</p><h3>Chạy lại với danh sách hiện tại</h3><p>Xóa điểm, phiếu, kết quả và về phòng chờ. Giữ mã giám khảo, ảnh, mô tả và thứ tự.</p><button data-op="restartScores">Xóa điểm và chạy lại</button><hr><h3>Tạo cuộc thi mới</h3><p>Xóa thêm danh sách, mã giám khảo, ảnh, mô tả và thiết lập cuộc thi. Giữ khóa quản trị và kết nối.</p><button class="red" data-op="restartBlank">Xóa toàn bộ cuộc thi</button><p></p><button data-op="cancelReset">Hủy</button></dialog><dialog id="pinBox"><h2 id="pinTitle"></h2><label>Mã mới gồm 6 chữ số<input class="full" type="text" inputmode="numeric" maxlength="6" autocomplete="off" id="newPin" placeholder="Nhập 6 chữ số"></label><p>Giám khảo này cần đăng nhập lại bằng mã mới. Điểm đã chấm vẫn được giữ. Mã cũ sẽ hết hiệu lực.</p><p id="pinMsg" role="alert"></p><nav><button data-op="randomPin">Tạo ngẫu nhiên</button><button data-op="cancelPin">Hủy</button><button class="primary" data-op="savePin">Lưu mã mới</button></nav></dialog><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><hr><label>Ảnh vinh danh nếu đạt quán quân · nên dùng ảnh vuông, khuôn mặt ở giữa<input id="faceFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="facePreview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
@@ -469,6 +481,7 @@ function request(op='read',extra={}){
    if(op==='customize')status('Đã lưu tùy chỉnh sân khấu.')
    if(op==='score')status('Đã lưu '+extra.value+'/10.')
   }
+  if(role==='screen'&&d.phase==='awards'&&d.results)update20()
   schedule()
  }
  call(a).then(success).catch(fail)
@@ -595,7 +608,7 @@ function stageTheme(){
 function controlShow(){
  const c=d.ceremony,r=c.levels[c.step],next=c.levels[c.step+1]
  if(preShow())return '<section class="controls"><h2>Đang chuẩn bị công bố '+esc(d.style.labels[r-1])+'</h2><p>Chờ hết hồi trống để chuyển bước.</p>'+soundButton()+'</section>'
- return '<section class="controls">'+soundButton()+'<small>Đang trao giải · '+(c.step+1)+' / '+c.levels.length+'</small><h1>'+esc(d.style.labels[r-1])+'</h1><p>'+d.winners.filter(x=>x.rank===r).map(x=>esc(d.t[x.i])).join(' · ')+'</p><p>'+(next?(c.running?'Tự chuyển hạng sau <time id="remaining"></time>':'Chờ hiệu lệnh của MC'):'Đang giữ màn hình vinh danh quán quân')+'</p><nav>'+(next?btn(c.running?'Tạm dừng':'Tiếp tục tự động',c.running?'pauseAward':'resumeAward')+btn('Hiện hạng '+next,'nextAward','','primary'):btn('Công bố bảng tổng sắp','release','','primary'))+btn('Phát lại từ đầu','replay')+'</nav></section><small>Bảng điểm riêng của quản trị viên</small>'+ranking()
+ return '<section class="controls">'+soundButton()+'<small>Đang trao giải · '+(c.step+1)+' / '+c.levels.length+'</small><h1>'+esc(d.style.labels[r-1])+'</h1><p>'+d.winners.filter(x=>x.rank===r).map(x=>esc(d.t[x.i])).join(' · ')+'</p><p>'+(next?(c.running?'Tự chuyển hạng sau <time id="remaining"></time>':'Chờ hiệu lệnh của MC'):'Máy chiếu tự chuyển từ Top 3 sang kết quả. Bấm công bố để mở bảng điểm trên điện thoại.')+'</p><nav>'+(next?btn(c.running?'Tạm dừng':'Tiếp tục tự động',c.running?'pauseAward':'resumeAward')+btn('Hiện hạng '+next,'nextAward','','primary'):btn('Công bố bảng tổng sắp cho tất cả','release','','primary'))+btn('Phát lại từ đầu','replay')+'</nav></section><small>Bảng điểm riêng của quản trị viên</small>'+ranking()
 }
 const digits18=['', 'number-1.png', 'number-2.png', 'number-3.png']
 const crowns18=['', 'crown-1.png', 'crown-2.png', 'crown-3.png']
@@ -768,6 +781,117 @@ function podiumStage(final=false){
  }
  return svg+'</svg>'
 }
+// Public projector only. Keep the ceremony independent of the phone release.
+const PAGE20=7, HOLD20=8400, TURN20=8000
+let opened20=null, slide20, turn20, page20=0, stopped20=false
+function book20(stage){
+ return '<div id="book20"><div id="track20"><div id="pod20">'+stage+'</div><div id="list20"></div></div></div>'
+}
+function svgBoard20(page){
+ const rows=d.results.slice(page*PAGE20,(page+1)*PAGE20)
+ const pages=Math.ceil(d.results.length/PAGE20), scores=d.phase==='final'||d.style.points!==false
+ const gold=['','#ffda73','#d8eaff','#ffa870']
+ const pen=['','#562a03','#1c3557','#542206']
+ const colors=['',['#ffedac','#ffc347','#bc6e0b'],['#f9fdff','#c0dbf8','#708eb5'],['#ffdbb1','#ff9e64','#b95228']]
+ const ctx=typeof document!=='undefined'&&document.createElement?document.createElement('canvas').getContext('2d'):null
+ function measure(t,px,b){
+  if(!ctx)return Array.from(t).length*.63*px
+  ctx.font=b+' '+px+'px system-ui, sans-serif'
+  return ctx.measureText(t).width
+ }
+ function label(x,y,t,px,fill,anchor='start',weight=650,w=1550){
+  const size=Math.min(px,px*w/Math.max(1,measure(String(t),px,weight)))
+  return '<text x="'+x+'" y="'+y+'" font-size="'+size.toFixed(2)+'" font-weight="'+weight+'" text-anchor="'+anchor+'" fill="'+fill+'">'+esc(t)+'</text>'
+ }
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="system-ui,sans-serif" role="img" aria-label="Bảng kết quả, trang '+(page+1)+' trên '+pages+'"><defs>'+
+ '<linearGradient id="night20" x2=".95" y2="1"><stop stop-color="#061438"/><stop offset=".5" stop-color="#08266a"/><stop offset="1" stop-color="#040f32"/></linearGradient>'+
+ '<radialGradient id="bloom20"><stop stop-color="#1d7cfe" stop-opacity=".45"/><stop offset="1" stop-color="#2353e7" stop-opacity="0"/></radialGradient>'
+ for(let k=1;k<=3;k++){
+  const [lit,mid,dark]=colors[k]
+  s+='<linearGradient id="m20'+k+'" x1="0" y1="0" x2=".52" y2="1"><stop stop-color="'+dark+'"/><stop offset=".21" stop-color="'+mid+'"/><stop offset=".45" stop-color="'+lit+'"/><stop offset=".91" stop-color="'+mid+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient>'+
+  '<linearGradient id="r20'+k+'"><stop stop-color="'+mid+'" stop-opacity=".24"/><stop offset=".41" stop-color="#143569" stop-opacity=".93"/><stop offset="1" stop-color="#0c2556"/></linearGradient>'
+ }
+ s+='</defs><rect width="1600" height="900" fill="url(#night20)"/><ellipse cx="1370" cy="55" rx="670" ry="470" fill="url(#bloom20)"/>'
+ for(let i=0;i<18;i++)s+='<path d="M725 '+(35+i*6)+' Q1160 '+(-160+i*11)+' 1640 '+(139-i*9)+'" stroke="#60caff" stroke-opacity=".15" fill="none"/>'
+ s+='<path fill="#58eadf" d="M71 63l19-35h8L79 63zm16 0 11-21 12 21h-9l-3-7-3 7z"/><path stroke="#edf7ff" stroke-width="6" d="M111 30v14"/><circle cx="111" cy="51" r="3.4" fill="#5fefdf"/>'
+ s+=label(131,56,d.style.tag+'   /   '+d.style.name.toUpperCase(),23,'#ade3ff','start',700,1060)
+ s+=label(70,130,'Kết quả chung cuộc',60,'#ffffff','start',800,960)
+ s+=label(1525,116,d.results.length+' bài thi   ·   '+d.n+' phiếu',28,'#d7edff','end',600,485)
+ s+='<path d="M72 155H1528" stroke="#78bfff" stroke-opacity=".55"/><path d="M72 155H190" stroke="#58eeea" stroke-width="4"/>'
+ const fields=[[147,'HẠNG'],[235,'THÍ SINH / BÀI THI']]
+ if(scores)fields.push([880,'TB GIÁM KHẢO'],[1085,'LƯỢT CHỌN'],[1270,'ĐIỂM KHÁN GIẢ'],[1452,'TỔNG'])
+ for(const [x,t] of fields)s+=label(x,201,t,20,'#b3d7ff',x===235?'start':'middle',750,177)
+ const pitch=Math.min(113,610/rows.length),h=pitch-8
+ rows.forEach((r,index)=>{
+  const k=r.rank<=3?r.rank:0,shade=gold[k]||'#a2e4f4',y=220+index*pitch,mid=y+h/2
+  s+='<g data-result="'+r.i+'"><rect x="72" y="'+y+'" width="1456" height="'+h+'" rx="13" fill="'+(k?'url(#r20'+k+')':index%2?'#0d2857':'#102e61')+'" stroke="'+(k?shade:'#558ad2')+'" stroke-opacity="'+(k?.65:.32)+'"/>'
+  if(k){
+   s+='<g transform="translate(147 '+mid+')"><path d="M-49 -11L-27 -5V13L-49 18L-43 3ZM49 -11L27 -5V13L49 18L43 3Z" fill="url(#m20'+k+')"/><circle r="31" fill="url(#m20'+k+')" stroke="'+shade+'" stroke-width="2"/><circle r="26.5" fill="none" stroke="'+pen[k]+'" stroke-opacity=".35"/></g>'
+   s+=label(147,mid+12,String(k),35,pen[k],'middle',850)
+  }else{
+   s+='<rect x="109" y="'+(mid-22)+'" width="76" height="44" rx="22" fill="#153f73" stroke="#599bcb"/>'
+   s+=label(147,mid+9,'KK',25,shade,'middle',750)
+  }
+  const name=d.t[r.i],width=scores?533:1240
+  if(measure(name,30,700)>width){
+   const chars=Array.from(name),midpoint=chars.length/2
+   let split=Math.floor(midpoint),gap=Infinity
+   chars.forEach((c,i)=>{if(c===' '&&Math.abs(i-midpoint)<gap){gap=Math.abs(i-midpoint);split=i}})
+   if(gap>midpoint*.36)split=Math.floor(midpoint)
+   s+=label(235,mid-4,chars.slice(0,split).join('').trim(),26,'#f4f9ff','start',700,width)+label(235,mid+25,chars.slice(split).join('').trim(),26,'#f4f9ff','start',700,width)
+  }else s+=label(235,mid+11,name,34,'#f7fbff','start',720,width)
+  if(scores){
+   s+=label(880,mid+11,r.avg.toFixed(2),32,'#e2efff','middle',600,157)
+   s+=label(1085,mid+11,d.counts[r.i],32,'#e2efff','middle',600,164)
+   s+=label(1270,mid+11,r.pop.toFixed(2),32,'#e2efff','middle',600,160)
+   s+='<path d="M1366 '+(mid-22)+'v44" stroke="#9fc7ff" stroke-opacity=".34"/>'
+   s+=label(1452,mid+14,r.total.toFixed(2),40,k?shade:'#77f2e7','middle',800,145)
+  }
+  s+='</g>'
+ })
+ s+=label(73,870,'KK · Khuyến khích',23,'#9edbff','start',650)
+ if(scores)s+=label(800,870,'Giám khảo 70%    /    Khán giả 30%',22,'#b8d5f4','middle',550)
+ if(pages>1)s+=label(1526,870,(stopped20?'Tạm dừng   ·   ':'')+'Trang '+(page+1)+' / '+pages,23,'#ffffff','end',700)
+ return s+'</svg>'
+}
+function paint20(){
+ clearTimeout(turn20)
+ const list=document.querySelector('#list20')
+ if(!list||!d.results?.length)return
+ const count=Math.ceil(d.results.length/PAGE20)
+ page20=(page20+count)%count
+ list.innerHTML=svgBoard20(page20)
+ if(!stopped20&&count>1)turn20=setTimeout(()=>{page20++;paint20()},TURN20)
+}
+function update20(){
+ const track=document.querySelector('#track20')
+ if(!track){
+  clearTimeout(slide20);clearTimeout(turn20);page20=0;stopped20=false;opened20=null
+  return
+ }
+ if(opened20===null)opened20=performance.now()
+ if(!d.results?.length||track.dataset.ready)return
+ track.dataset.ready='yes'
+ const wait=Math.max(0,HOLD20-(performance.now()-opened20))
+ clearTimeout(slide20)
+ function lift(){
+  if(!track.isConnected)return
+  paint20()
+  track.classList.add('lift20')
+  document.querySelector('#pod20').setAttribute('aria-hidden','true')
+ }
+ if(wait>0)slide20=setTimeout(lift,wait)
+ else lift()
+}
+document.addEventListener('keydown',e=>{
+ if(role!=='screen'||!document.querySelector('#track20.lift20')||!d.results||d.results.length<=PAGE20||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,button,summary'))return
+ if(!['ArrowLeft','ArrowRight',' '].includes(e.key))return
+ e.preventDefault()
+ if(e.key===' ')stopped20=!stopped20
+ else page20+=e.key==='ArrowLeft'?-1:1
+ paint20()
+})
+
 function awards(){
  if(role==='admin')return controlShow()
  if(role!=='screen')return hero('Đang trao giải','Mời bạn theo dõi màn hình sân khấu. Bảng điểm sẽ hiện khi ban tổ chức công bố.')
@@ -777,7 +901,8 @@ function awards(){
   const delay=current.revealAt+10000-Date.now()-offset
   if(delay>0)summaryTimer=setTimeout(()=>{if(d.phase==='awards'&&d.ceremony.revealAt===current.revealAt)draw()},delay+30)
  }
- return podiumStage()
+ const svg=podiumStage()
+ return svg.includes('id="sparks19"')?book20(svg):svg
 }
 function countAward(){
  const el=$('remaining')
@@ -801,7 +926,8 @@ function table(review=false){
  return '<div class="scroll"><table><thead><tr><th>Bài thi</th>'+d.g.map((g,j)=>'<th class="'+(d.j===j?'me':'')+'">'+esc(g)+'</th>').join('')+'</tr></thead><tbody>'+d.t.map((t,i)=>'<tr><td>'+title(i)+'</td>'+d.marks[i].map((m,j)=>'<td class="'+(d.j===j?'me':'')+'">'+(review&&j===d.j&&m!==null?btn(m+' ✎','edit',i):m??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 function ranking(){
- return (role==='screen'?podiumStage(true):'<h1>Kết quả chung cuộc</h1><p>'+d.n+' phiếu · Giám khảo 70% · Khán giả 30%</p>'+podium())+'<section class="scroll"><table><tr><th>Bài thi</th><th>Hạng</th><th>TB GK</th><th>Lượt chọn</th><th>Điểm KG</th><th>Tổng</th></tr>'+d.results.map(r=>'<tr><td>'+title(r.i)+'</td><td>'+r.rank+'</td><td>'+r.avg.toFixed(2)+'</td><td>'+d.counts[r.i]+'</td><td>'+r.pop.toFixed(2)+'</td><td class="hot">'+r.total.toFixed(2)+'</td></tr>').join('')+'</table></section><details><summary>Chi tiết điểm giám khảo</summary>'+table()+'</details>'
+ if(role==='screen')return book20(podiumStage(true))+'<details><summary>Chi tiết điểm giám khảo</summary>'+table()+'</details>'
+ return ('<h1>Kết quả chung cuộc</h1><p>'+d.n+' phiếu · Giám khảo 70% · Khán giả 30%</p>'+podium())+'<section class="scroll"><table><tr><th>Bài thi</th><th>Hạng</th><th>TB GK</th><th>Lượt chọn</th><th>Điểm KG</th><th>Tổng</th></tr>'+d.results.map(r=>'<tr><td>'+title(r.i)+'</td><td>'+r.rank+'</td><td>'+r.avg.toFixed(2)+'</td><td>'+d.counts[r.i]+'</td><td>'+r.pop.toFixed(2)+'</td><td class="hot">'+r.total.toFixed(2)+'</td></tr>').join('')+'</table></section><details><summary>Chi tiết điểm giám khảo</summary>'+table()+'</details>'
 }
 function setup(){
  return '<section><h2>Đã có dữ liệu?</h2><input type="file" id="source" accept=".tsv,.json">'+btn('Nhập dữ liệu','migrate')+'</section><section><h1>Tạo cuộc thi</h1><p>Mỗi dòng một tên riêng biệt. Kiểm tra kỹ trước khi tạo, danh sách được cố định cho cả buổi.</p><div class="grid"><label>Giám khảo (1–20)<textarea id="g" placeholder="An&#10;Bình"></textarea></label><label>Bài thi (3–80)<textarea id="t" placeholder="Team 1&#10;Team 2&#10;Team 3&#10;Team 4"></textarea></label></div>'+btn('Tạo danh sách và cấp mã','create','','primary')+'</section>'
@@ -859,7 +985,7 @@ let paintedAt=null;function draw(){paintedAt=preShow()?null:d?.ceremony?.revealA
  stageTheme();$('badge').textContent=phases[d.phase]
  set(d.phase==='setup'?(role==='admin'?setup():'Chưa tạo cuộc thi.'):d.phase==='awards'?awards():d.phase==='final'?(role==='admin'?ceremonyConfig()+btn('Phát lại lễ trao giải','replay','','primary'):'')+ranking():role==='admin'?admin():role==='judge'?judge():role==='screen'?screen():fan())
  if(role==='admin')$('demo').innerHTML='<nav>'+btn('Đăng xuất','logout')+(d.phase==='setup'?'':btn('Sao lưu riêng','json')+btn('Xuất CSV','csv')+(['awards','final'].includes(d.phase)?btn('Đặt lại cuộc thi','resetMenu','','red'):''))+'</nav>'
- if(role==='screen')startFireworks19()
+ if(role==='screen'){startFireworks19();update20()}
  countAward();if(mins&&$('minutes'))$('minutes').value=mins
  details.forEach(k=>{if($(k))$(k).open=true})
  tick()
