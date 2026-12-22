@@ -1,4 +1,4 @@
-const name='chamthi-shell-5.20.0'
+const name='chamthi-shell-5.21.0'
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['/','/icon.svg','/manifest.webmanifest'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('chamthi-shell-')&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{

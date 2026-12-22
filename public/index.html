@@ -218,8 +218,20 @@ body.screen #app #book20 svg{display:block;width:100%;height:100%;max-height:non
 @keyframes open20{from{opacity:.38;transform:translateY(1.2%)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#track20{transition:none}#list20 svg{animation:none}}
 </style>
-</head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
-<dialog id="resetBox"><h2>Đặt lại cuộc thi</h2><p>Hệ thống tạo bản sao bảng tính trong Google Drive trước khi xóa. Giữ riêng bản sao vì có mã giám khảo.</p><h3>Chạy lại với danh sách hiện tại</h3><p>Xóa điểm, phiếu, kết quả và về phòng chờ. Giữ mã giám khảo, ảnh, mô tả và thứ tự.</p><button data-op="restartScores">Xóa điểm và chạy lại</button><hr><h3>Tạo cuộc thi mới</h3><p>Xóa thêm danh sách, mã giám khảo, ảnh, mô tả và thiết lập cuộc thi. Giữ khóa quản trị và kết nối.</p><button class="red" data-op="restartBlank">Xóa toàn bộ cuộc thi</button><p></p><button data-op="cancelReset">Hủy</button></dialog><dialog id="pinBox"><h2 id="pinTitle"></h2><label>Mã mới gồm 6 chữ số<input class="full" type="text" inputmode="numeric" maxlength="6" autocomplete="off" id="newPin" placeholder="Nhập 6 chữ số"></label><p>Giám khảo này cần đăng nhập lại bằng mã mới. Điểm đã chấm vẫn được giữ. Mã cũ sẽ hết hiệu lực.</p><p id="pinMsg" role="alert"></p><nav><button data-op="randomPin">Tạo ngẫu nhiên</button><button data-op="cancelPin">Hủy</button><button class="primary" data-op="savePin">Lưu mã mới</button></nav></dialog><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
+<style>
+#keys code{display:block;white-space:pre-wrap;white-space:break-spaces;overflow-wrap:anywhere;min-width:0;max-width:100%;max-height:9em;overflow:auto;font:600 1rem/1.5 system-ui,sans-serif;background:var(--tint);color:var(--ink);padding:6px 12px;border-radius:8px;unicode-bidi:plaintext;user-select:all}
+#keys .line{gap:12px}
+#pinBox{max-width:min(92vw,540px)}
+#pinBox::backdrop{background:#020b1dcc}
+#pinBox label{font-weight:700}
+#pinBox p,.pinHint21{font-size:15px;line-height:1.55}
+#pinBox #newPin,#code{display:block;height:auto;min-height:3.1em;resize:vertical;max-height:32vh;margin:8px 0 14px;line-height:1.5;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+#pinBox #pinMsg:not(:empty){font-weight:700;border-left:3px solid #ed9647;padding:6px 10px}
+#pinBox nav{justify-content:flex-end}
+#pinBox nav button:first-child{margin-right:auto}
+@media(max-width:580px){#keys .line>code{order:3;flex:1 1 100%}#pinBox nav button{flex:1 0 auto}}
+</style></head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
+<dialog id="resetBox"><h2>Đặt lại cuộc thi</h2><p>Hệ thống tạo bản sao bảng tính trong Google Drive trước khi xóa. Giữ riêng bản sao vì có mã giám khảo.</p><h3>Chạy lại với danh sách hiện tại</h3><p>Xóa điểm, phiếu, kết quả và về phòng chờ. Giữ mã giám khảo, ảnh, mô tả và thứ tự.</p><button data-op="restartScores">Xóa điểm và chạy lại</button><hr><h3>Tạo cuộc thi mới</h3><p>Xóa thêm danh sách, mã giám khảo, ảnh, mô tả và thiết lập cuộc thi. Giữ khóa quản trị và kết nối.</p><button class="red" data-op="restartBlank">Xóa toàn bộ cuộc thi</button><p></p><button data-op="cancelReset">Hủy</button></dialog><dialog id="pinBox" aria-labelledby="pinTitle"><h2 id="pinTitle"></h2><label for="newPin">Mã giám khảo mới</label><textarea class="full" rows="2" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" id="newPin" aria-describedby="pinHelp21 pinMsg" placeholder="Ví dụ: A, GK-01, Chị Hà 🌟"></textarea><p id="pinHelp21">Bạn có thể dùng chữ, số, dấu cách, emoji và ký tự đặc biệt. Mã phân biệt chữ hoa, chữ thường và tính cả khoảng trắng ở hai đầu.</p><p>Giám khảo sẽ đăng nhập lại bằng mã mới. Điểm đã chấm được giữ nguyên.</p><p id="pinMsg" role="alert"></p><nav><button data-op="randomPin">Tạo ngẫu nhiên</button><button data-op="cancelPin">Hủy</button><button class="primary" data-op="savePin">Lưu mã mới</button></nav></dialog><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><hr><label>Ảnh vinh danh nếu đạt quán quân · nên dùng ảnh vuông, khuôn mặt ở giữa<input id="faceFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="facePreview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
 
@@ -449,7 +461,11 @@ function request(op='read',extra={}){
   if(ticket!==seq)return
   finish();retryAfter=Date.now()+5000;status(e.message||String(e))
   if(role==='admin'&&/Sai khóa/.test(e.message)){cfg.token='';signIn();return}
-  if(role==='judge'&&/mã giám khảo|sai mã/i.test(e.message)){key='';login()}
+  if(op==='changePin'&&$('pinBox').open)$('pinMsg').textContent=e.message||String(e)
+  if(role==='judge'&&/mã giám khảo|sai mã/i.test(e.message)){
+   key='';last='';try{sessionStorage.removeItem('judge.'+cfg.url)}catch{}
+   login()
+  }
   else schedule()
  }
  function success(x){
@@ -475,6 +491,7 @@ function request(op='read',extra={}){
   if(write||signature!==last||(d.phase==='awards'&&d.ceremony&&!preShow()&&paintedAt!==d.ceremony.revealAt)){
    last=signature;draw();syncSlides()
    if(op==='resetArena'&&x.backupName)alert('Đã đặt lại. Tải lại các thiết bị. Bản sao trong Google Drive · '+x.backupName)
+   if(op==='changePin'){$('pinBox').close();$('newPin').value='';pinEdit=null}
    if(op==='changePin')status('Đã đổi mã cho '+x.g[extra.judge]+'. Hãy gửi riêng mã mới cho giám khảo.')
    if(op==='resetEntry')status(extra.reopen?'Đã mở lượt chấm mới.':'Đã về phòng chờ. Chọn Mở ở bài muốn chấm.')
    if(op==='timing')status('Đã lưu · '+timingText(x.slideSeconds))
@@ -918,9 +935,12 @@ function metrics(done){
  return '<div class="metrics">'+[['Bài đã chấm',done+' / '+d.t.length],['Giám khảo',d.g.length],['Phiếu khán giả',d.n]].map(([label,val])=>'<div><span>'+label+'</span><strong>'+val+'</strong></div>').join('')+'</div>'
 }
 
+function pinText21(v){
+ return typeof v==='string'?v.replace(/\r\n?/g,'\n').normalize('NFC'):''
+}
 let pinEdit
 function login(){
- set(hero('Vào phòng chấm','Chỉ cần đăng nhập một lần cho cả buổi.')+'<section><h2>Mã giám khảo</h2><p>Nhập mã riêng bạn nhận từ ban tổ chức.</p><input class="full" id="code" inputmode="numeric" autocomplete="off" placeholder="Mã 6 chữ số"><button data-op="legacyPin">Nhập mã cũ có chữ</button><p></p>'+btn('Vào chấm thi','login','','primary full')+'</section>')
+ set(hero('Vào phòng chấm','Chỉ cần đăng nhập một lần cho cả buổi.')+'<section><h2>Mã giám khảo</h2><p class="pinHint21">Nhập đúng mã ban tổ chức đã cấp, kể cả chữ hoa, chữ thường và khoảng trắng.</p><textarea class="full" rows="2" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" id="code" aria-label="Mã giám khảo" placeholder="Nhập hoặc dán mã của bạn"></textarea>' +btn('Vào chấm thi','login','','primary full')+'</section>')
 }
 function table(review=false){
  return '<div class="scroll"><table><thead><tr><th>Bài thi</th>'+d.g.map((g,j)=>'<th class="'+(d.j===j?'me':'')+'">'+esc(g)+'</th>').join('')+'</tr></thead><tbody>'+d.t.map((t,i)=>'<tr><td>'+title(i)+'</td>'+d.marks[i].map((m,j)=>'<td class="'+(d.j===j?'me':'')+'">'+(review&&j===d.j&&m!==null?btn(m+' ✎','edit',i):m??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
@@ -993,9 +1013,6 @@ let paintedAt=null;function draw(){paintedAt=preShow()?null:d?.ceremony?.revealA
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-op]');if(!b||busy)return
  const op=b.dataset.op,i=Number(b.dataset.arg)
- if(op==='legacyPin'){
-  const el=$('code');el.inputMode='text';el.placeholder='Mã cũ bắt đầu bằng G';el.focus();return
- }
  if(op==='editPin'){
   pinEdit={judge:i,event:d.event,previous:d.keys[i]}
   $('pinTitle').textContent='Đổi mã · '+d.g[i];$('newPin').value='';$('pinMsg').textContent=''
@@ -1008,9 +1025,10 @@ document.addEventListener('click',e=>{
   $('newPin').value=pin;$('pinMsg').textContent='';return
  }
  if(op==='savePin'){
-  const pin=$('newPin').value.trim()
-  if(!/^[0-9]{6}$/.test(pin)||d.keys.includes(pin)){$('pinMsg').textContent='Chọn 6 chữ số khác các mã đang dùng.';return}
-  $('pinBox').close();return request('changePin',{...pinEdit,pin})
+  const pin=pinText21($('newPin').value)
+  if(!pin.trim()){$('pinMsg').textContent='Nhập mã có ít nhất một ký tự khác khoảng trắng.';return}
+  if(d.keys.includes(pin)){$('pinMsg').textContent='Mã này đang được dùng. Hãy chọn mã khác.';return}
+  return request('changePin',{...pinEdit,pin})
  }
  if(op==='partialNext'||op==='partialReveal'){
   const next=op==='partialNext'?i:null
@@ -1063,7 +1081,7 @@ document.addEventListener('click',e=>{
  if(op==='logout')return location.reload()
  if(op==='json'||op==='csv')return backup(op==='csv')
  if(op==='migrate')return migrate()
- if(op==='login'){key=$('code').value.trim().toUpperCase();if(!key)return status('Nhập mã giám khảo.');last='';return request()}
+ if(op==='login'){const entered=pinText21($('code').value);if(!entered.trim())return status('Nhập mã giám khảo.');key=entered;last='';return request()}
  if(op==='exit'){seq++;clearTimeout(timer);key='';last='';try{sessionStorage.removeItem('judge.'+cfg.url)}catch(e){}status('');return login()}
  if(op==='create'){if(confirm('Cố định danh sách và tạo cuộc thi?'))request(op,{g:$('g').value,t:$('t').value});return}
  if(op==='pick'){
