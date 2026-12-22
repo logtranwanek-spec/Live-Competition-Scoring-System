@@ -530,7 +530,7 @@ function wave(){
 }
 function hero(name,info=''){return '<section class="splash">'+wave()+'<div class="eyebrow">'+esc(d?.style?.name||'Cuộc thi ứng dụng AI')+'</div><h1>'+name+'</h1><p>'+info+'</p></section>'}
 function portal(voting){
- return '<div class="portal">'+wave()+'<div><div class="eyebrow">'+esc(d?.style?.name||'Cuộc thi ứng dụng AI')+'</div><h1>'+(voting?'Bình chọn dự án yêu thích':'Nhiệt liệt Chào mừng ban giám khảo')+'</h1><p>'+(voting?'Quét mã và chọn 3 bài bạn yêu thích.':'Quét mã một lần, nhập mã giám khảo và giữ trang chấm thi mở.')+'</p>'+(voting?'<time id="clock"></time><h2>'+d.n+' phiếu đã nhận</h2>':'')+'</div>'+qr(voting?'fan':'judge')+'</div>'
+ return '<div class="portal">'+wave()+'<div><div class="eyebrow">'+esc(d?.style?.name||'Cuộc thi ứng dụng AI')+'</div><h1>'+(voting?'Bình chọn dự án yêu thích':'Chào mừng ban giám khảo')+'</h1><p>'+(voting?'Quét mã và chọn 3 bài bạn yêu thích.':'Quét mã một lần, nhập mã giám khảo và giữ trang chấm thi mở.')+'</p>'+(voting?'<time id="clock"></time><h2>'+d.n+' phiếu đã nhận</h2>':'')+'</div>'+qr(voting?'fan':'judge')+'</div>'
 }
 const audioFiles={roll:'./roll.mp3',prize:'./prize.mp3',champion:'./champion.mp3'}
 let ac,master,clips={},activeSource=null,unlocked=false,loadingAudio=false,lastCue='',cueTimer,playId='',demoStart=null
