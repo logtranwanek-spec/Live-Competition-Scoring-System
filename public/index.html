@@ -211,7 +211,43 @@ body.screen #speaker:not([hidden]){display:block;position:fixed;bottom:12px;righ
 @keyframes pulse55{to{transform:scale(1.045);box-shadow:0 0 0 18px #fcd36a14,0 0 100px #ffca6396}}
 }
 </style>
-<style>.retryPanel{border-color:#a56c42}.retryPanel button{color:inherit;border:1px solid #cd854b;white-space:normal}.retryPanel button:hover{background:#934327;color:white}.retryPanel .line{flex-wrap:wrap}</style></head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
+<style>.retryPanel{border-color:#a56c42}.retryPanel button{color:inherit;border:1px solid #cd854b;white-space:normal}.retryPanel button:hover{background:#934327;color:white}.retryPanel .line{flex-wrap:wrap}</style><style>
+@media (prefers-reduced-motion:no-preference){
+body.screen[data-finale=on] .podium section{
+ position:relative;isolation:isolate;overflow:hidden;
+ animation:arenaEnter .8s cubic-bezier(.2,.75,.25,1) backwards
+}
+body.screen[data-finale=on] .podium [data-rank="2"]{animation-delay:.24s}
+body.screen[data-finale=on] .podium [data-rank="1"]{animation-delay:.52s}
+body.screen[data-finale=on] :is(.podium section,.visible .block)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(114deg,transparent 41%,#ffffff08 44%,#ffffff24 49%,#ffffff09 53%,transparent 60%) 152% 0 / 350% 100% no-repeat;
+ animation:arenaGloss 7s ease-in-out infinite
+}
+body.screen[data-finale=on] .podium [data-rank="2"]::after{animation-delay:.55s}
+body.screen[data-finale=on] .podium [data-rank="1"]::after{animation-delay:1.1s}
+body.screen[data-finale=on] :is(.podium [data-rank="1"] .place,.visible.pos1 .laurel svg){
+ animation:arenaGlow 3.2s ease-in-out infinite
+}
+body.screen[data-finale=on] .podium [data-rank="1"] .place{position:relative}
+body.screen[data-finale=on] .podium [data-rank="1"] .place::after{
+ content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid #ffdc86;
+ pointer-events:none;animation:arenaRing 3.2s ease-out infinite
+}
+body.screen[data-finale=on] #sky::after{
+ content:"";position:fixed;inset:-15% 0;pointer-events:none;
+ background-image:radial-gradient(circle,#fff9 0 1px,transparent 2px),radial-gradient(circle,#89fff5a6 0 1.2px,transparent 2.4px);
+ background-position:0 0,67px 42px;background-size:167px 193px,283px 251px;
+ animation:arenaDrift 12s ease-in-out infinite alternate
+}
+@keyframes arenaEnter{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes arenaGloss{0%,9%{background-position:152% 0}40%,100%{background-position:-52% 0}}
+@keyframes arenaGlow{0%,100%{filter:drop-shadow(0 0 3px #ffdc8622)}50%{filter:drop-shadow(0 0 14px #ffdc8699)}}
+@keyframes arenaRing{0%,15%{opacity:0;transform:scale(1)}23%{opacity:.65}70%,100%{opacity:0;transform:scale(1.38)}}
+@keyframes arenaDrift{from{transform:translateY(8%);opacity:.18}to{transform:translateY(-8%);opacity:.78}}
+}
+</style>
+</head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
 <dialog id="pinBox"><h2 id="pinTitle"></h2><label>Mã mới gồm 6 chữ số<input class="full" type="text" inputmode="numeric" maxlength="6" autocomplete="off" id="newPin" placeholder="Nhập 6 chữ số"></label><p>Giám khảo này cần đăng nhập lại bằng mã mới. Điểm đã chấm vẫn được giữ. Mã cũ sẽ hết hiệu lực.</p><p id="pinMsg" role="alert"></p><nav><button data-op="randomPin">Tạo ngẫu nhiên</button><button data-op="cancelPin">Hủy</button><button class="primary" data-op="savePin">Lưu mã mới</button></nav></dialog><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
@@ -580,6 +616,7 @@ function readOptions(){
  $('options').close();request('customize',{style})
 }
 function stageTheme(){
+ document.body.dataset.finale=role==='screen'&&d.style?.motion!==false&&['awards','final'].includes(d.phase)?'on':'off'
  if(!d.style)return
  document.body.dataset.tone=d.style.color
  document.querySelector('header .identity strong').textContent=d.style.tag
