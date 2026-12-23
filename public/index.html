@@ -230,8 +230,55 @@ body.screen #app #book20 svg{display:block;width:100%;height:100%;max-height:non
 #pinBox nav{justify-content:flex-end}
 #pinBox nav button:first-child{margin-right:auto}
 @media(max-width:580px){#keys .line>code{order:3;flex:1 1 100%}#pinBox nav button{flex:1 0 auto}}
-</style></head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
-<dialog id="resetBox"><h2>Đặt lại cuộc thi</h2><p>Hệ thống tạo bản sao bảng tính trong Google Drive trước khi xóa. Giữ riêng bản sao vì có mã giám khảo.</p><h3>Chạy lại với danh sách hiện tại</h3><p>Xóa điểm, phiếu, kết quả và về phòng chờ. Giữ mã giám khảo, ảnh, mô tả và thứ tự.</p><button data-op="restartScores">Xóa điểm và chạy lại</button><hr><h3>Tạo cuộc thi mới</h3><p>Xóa thêm danh sách, mã giám khảo, ảnh, mô tả và thiết lập cuộc thi. Giữ khóa quản trị và kết nối.</p><button class="red" data-op="restartBlank">Xóa toàn bộ cuộc thi</button><p></p><button data-op="cancelReset">Hủy</button></dialog><dialog id="pinBox" aria-labelledby="pinTitle"><h2 id="pinTitle"></h2><label for="newPin">Mã giám khảo mới</label><textarea class="full" rows="2" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" id="newPin" aria-describedby="pinHelp21 pinMsg" placeholder="Ví dụ: A, GK-01, Chị Hà 🌟"></textarea><p id="pinHelp21">Bạn có thể dùng chữ, số, dấu cách, emoji và ký tự đặc biệt. Mã phân biệt chữ hoa, chữ thường và tính cả khoảng trắng ở hai đầu.</p><p>Giám khảo sẽ đăng nhập lại bằng mã mới. Điểm đã chấm được giữ nguyên.</p><p id="pinMsg" role="alert"></p><nav><button data-op="randomPin">Tạo ngẫu nhiên</button><button data-op="cancelPin">Hủy</button><button class="primary" data-op="savePin">Lưu mã mới</button></nav></dialog><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
+</style><style>
+#keys>summary{font-size:1.15rem;font-weight:750;cursor:pointer}
+#keys .panelHead22{margin-top:12px;color:var(--muted)}
+.person22{display:grid;grid-template-columns:minmax(160px,1.1fr) minmax(86px,.85fr) auto;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.person22 .name22{display:flex;gap:12px;align-items:center;overflow-wrap:anywhere}
+.name22 strong{font-size:1.04rem}
+.name22 div div,.past22 p{font-size:.86rem;color:var(--muted)}
+.avatar22{display:grid;place-items:center;width:40px;height:40px;flex:none;background:linear-gradient(130deg,#09355e,#146963);border:1px solid #50c5cb77;color:#a5fff3;border-radius:50%;font-weight:800}
+#keys .person22 code{max-height:6em;min-width:0;justify-self:start}
+.ops22{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.ops22 button,#panel22 .line button{font-size:.89rem;min-height:39px;padding:8px 12px}
+.remove22{color:#cf344f!important;border-color:#d9506770}
+:root[data-dark=yes] .remove22{color:#ffa5b1!important}
+.past22{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+#panel22{width:min(530px,94vw);overflow-wrap:anywhere}
+#panel22::backdrop{background:#020b1dce}
+#panel22 label{display:block;font-weight:680}
+#panelName22{margin:7px 0 12px}
+#panelCode22{height:auto;resize:vertical}
+#panel22 p,#panel22 .notice22{font-size:15px;line-height:1.55}
+#panel22 .notice22{padding:14px;background:var(--tint);border-radius:12px;margin-bottom:12px}
+#panel22 .keep22{padding:10px 0}
+#panelKeep22{width:18px;height:18px;vertical-align:middle}
+#panelError22:not(:empty){border-left:3px solid #ec8f42;padding-left:10px}
+#panel22 nav{justify-content:flex-end;margin-bottom:0}
+@media(max-width:860px){.person22{grid-template-columns:minmax(130px,1fr) minmax(90px,1fr);gap:12px}.ops22{grid-column:1/-1;justify-content:flex-start}.ops22 button{flex:1 0 auto}.avatar22{width:32px;height:32px}.person22 .name22{gap:7px}#keys .person22 code{justify-self:end}}
+</style>
+<style>
+#entries23>summary{font-size:1.15rem;font-weight:750;cursor:pointer}
+.top23{margin-top:12px}
+.row23{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.active23 .tag23{color:#adfff1;background:#0a565d}
+.tag23{padding:8px 3px;background:var(--tint);color:var(--accent);text-align:center;border-radius:9px;font-size:13px;letter-spacing:.6px;font-weight:800}
+.text23,.note23{overflow-wrap:anywhere}
+.text23 strong{font-size:1.06rem}
+.text23 span,#entryBox23 p{font-size:.9rem;color:var(--muted)}
+#entryBox23{width:min(530px,94vw);overflow-wrap:anywhere}
+#entryBox23::backdrop{background:#020b1dcc}
+#entryBox23 label{display:block;font-weight:650}
+#entryBox23 .full{margin:6px 0 13px}
+#entryBox23 .note23,.undo23{padding:12px 16px;border-radius:12px;background:var(--tint);margin-bottom:12px}
+#entryBox23 .note23 p{margin:6px 0 0}
+#entryBox23 #issue23:not(:empty){color:var(--ink);border-left:3px solid #ffa755;padding-left:10px}
+#entryBox23 nav{justify-content:flex-end;margin-bottom:0}
+#all23{width:18px;height:18px;vertical-align:middle}
+@media(max-width:880px){.row23{grid-template-columns:68px 1fr;gap:12px}.top23>button{flex:1 0 auto}}
+</style>
+</head><body><div id="sky" aria-hidden="true"></div><button hidden id="speaker" onclick="enableAudio()">♪ Kích hoạt loa</button><main><details class="prefs"><summary>Giao diện</summary><select aria-label="Chế độ sáng tối" id="mode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option><option value="hour">Theo giờ 18–6h</option></select> <select id="hue" aria-label="Màu chủ đạo"></select></details><div id="demo"></div><header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="t" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a1fff0"/><stop offset="1" stop-color="#19caff"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#08142b"/><path d="M17 96 53 27h15L34 96Zm28 0 25-49 9 17-16 32Z" fill="url(#t)"/><path d="m69 83 9-17 16 30H76Z" fill="#8c8aff"/><path d="M96 28v32" fill="none" stroke="#effdff" stroke-width="12"/><circle cx="96" cy="76" r="7" fill="#48ebd4"/></svg><div><strong>AI Arena</strong><span id="role"></span></div></div><span id="badge"></span></header><div id="status" role="alert"></div><div id="app">Đang kết nối…</div></main><dialog id="options"></dialog><dialog id="timingBox"><h2>Chuyển ảnh trên máy chiếu</h2><label>Thời gian hiển thị mỗi ảnh (giây)<br><input type="number" min="0" max="120" step="1" required id="seconds" inputmode="numeric"></label><p>Nhập 1–120 giây cho tất cả bài thi hoặc 0 để chỉ chuyển bằng nút mũi tên.</p><nav><button data-op="cancelTime">Hủy</button><button data-op="saveTime" class="primary">Lưu thời gian</button></nav></dialog>
+<dialog id="resetBox"><h2>Đặt lại cuộc thi</h2><p>Hệ thống tạo bản sao bảng tính trong Google Drive trước khi xóa. Giữ riêng bản sao vì có mã giám khảo.</p><h3>Chạy lại với danh sách hiện tại</h3><p>Xóa điểm, phiếu, kết quả và về phòng chờ. Giữ mã giám khảo, ảnh, mô tả và thứ tự.</p><button data-op="restartScores">Xóa điểm và chạy lại</button><hr><h3>Tạo cuộc thi mới</h3><p>Xóa thêm danh sách, mã giám khảo, ảnh, mô tả và thiết lập cuộc thi. Giữ khóa quản trị và kết nối.</p><button class="red" data-op="restartBlank">Xóa toàn bộ cuộc thi</button><p></p><button data-op="cancelReset">Hủy</button></dialog><dialog id="entryBox23" aria-labelledby="heading23"></dialog><dialog id="panel22" aria-labelledby="panelTitle22"></dialog><dialog id="pinBox" aria-labelledby="pinTitle"><h2 id="pinTitle"></h2><label for="newPin">Mã giám khảo mới</label><textarea class="full" rows="2" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" id="newPin" aria-describedby="pinHelp21 pinMsg" placeholder="Ví dụ: A, GK-01, Chị Hà 🌟"></textarea><p id="pinHelp21">Bạn có thể dùng chữ, số, dấu cách, emoji và ký tự đặc biệt. Mã phân biệt chữ hoa, chữ thường và tính cả khoảng trắng ở hai đầu.</p><p>Giám khảo sẽ đăng nhập lại bằng mã mới. Điểm đã chấm được giữ nguyên.</p><p id="pinMsg" role="alert"></p><nav><button data-op="randomPin">Tạo ngẫu nhiên</button><button data-op="cancelPin">Hủy</button><button class="primary" data-op="savePin">Lưu mã mới</button></nav></dialog><dialog id="editor"><h2 id="storyTitle"></h2><label>Mô tả ngắn · tối đa 500 ký tự<textarea id="summary" maxlength="500" placeholder="Ý tưởng, cách thực hiện và kết quả nổi bật…"></textarea></label>
 <p>Chọn tối đa 3 ảnh công khai. Ảnh được nén và tải lên ngay khi chọn.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="files"><div id="preview"></div><hr><label>Ảnh vinh danh nếu đạt quán quân · nên dùng ảnh vuông, khuôn mặt ở giữa<input id="faceFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="facePreview"></div><p id="mediaNote" role="status"></p><nav><button data-op="cancelStory">Hủy</button><button class="primary" data-op="saveStory">Lưu giới thiệu</button></nav></dialog>
 <dialog id="viewer"><img id="large" alt="Ảnh bài thi"><p id="caption"></p><nav><button data-op="prev">←</button><button data-op="next">→</button><button data-op="hide">Đóng</button></nav></dialog>
 
@@ -271,7 +318,7 @@ function timingText(seconds){return seconds===0?'Chuyển ảnh thủ công':'T�
 function originalInfo(i){
  const o=intro(i)
  if(!o.text&&!o.photos.length)return ''
- return '<div class="story">'+(o.photos.length?'<div class="pics">'+o.photos.map((r,k)=>'<button class="photo" data-op="zoom" data-arg="'+i+'" data-no="'+k+'" aria-label="Phóng to ảnh '+(k+1)+'"><img loading="lazy" alt="Ảnh '+(k+1)+' · Bài '+(i+1)+'" src="'+src(r)+'"></button>').join('')+'</div>':'')+(o.text?'<div class="summary">'+esc(o.text)+'</div>':'')+'</div>'
+ return '<div class="story">'+(o.photos.length?'<div class="pics">'+o.photos.map((r,k)=>'<button class="photo" data-op="zoom" data-arg="'+i+'" data-no="'+k+'" aria-label="Phóng to ảnh '+(k+1)+'"><img loading="lazy" alt="Ảnh '+(k+1)+' · Bài '+number23_(d,i)+'" src="'+src(r)+'"></button>').join('')+'</div>':'')+(o.text?'<div class="summary">'+esc(o.text)+'</div>':'')+'</div>'
 }
 function fullStage(){
  const still=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -305,12 +352,12 @@ function info(i){
  if(!o.text&&!o.photos.length)return ''
  const active=(slides.get(String(i))||0)%Math.max(1,o.photos.length)
  const controls=o.photos.length>1?'<div class="steps"><button aria-label="Ảnh trước" data-op="slide" data-arg="-1">‹</button><output>'+(active+1)+' / '+o.photos.length+'</output><button aria-label="Ảnh sau" data-op="slide" data-arg="1">›</button></div>':''
- return '<div class="story">'+(o.photos.length?'<div class="pics" data-item="'+i+'">'+o.photos.map((r,k)=>'<button '+(k===active?'':'hidden ')+'class="photo" data-op="zoom" data-arg="'+i+'" data-no="'+k+'" aria-label="Phóng to ảnh '+(k+1)+'"><img loading="lazy" alt="Ảnh '+(k+1)+' · Bài '+(i+1)+'" src="'+src(r)+'"></button>').join('')+controls+'</div>':'')+(o.text?'<div class="summary">'+esc(o.text)+'</div>':'')+'</div>'
+ return '<div class="story">'+(o.photos.length?'<div class="pics" data-item="'+i+'">'+o.photos.map((r,k)=>'<button '+(k===active?'':'hidden ')+'class="photo" data-op="zoom" data-arg="'+i+'" data-no="'+k+'" aria-label="Phóng to ảnh '+(k+1)+'"><img loading="lazy" alt="Ảnh '+(k+1)+' · Bài '+number23_(d,i)+'" src="'+src(r)+'"></button>').join('')+controls+'</div>':'')+(o.text?'<div class="summary">'+esc(o.text)+'</div>':'')+'</div>'
 }
 let draft,zoomed
 function editor(i){
- draft={i,portrait:intro(i).portrait||'',text:intro(i).text,photos:[...intro(i).photos]}
- $('storyTitle').textContent='Bài '+(i+1)+' · '+d.t[i]
+ draft={i,event:d.event,entryRev:d.entryRev||0,portrait:intro(i).portrait||'',text:intro(i).text,photos:[...intro(i).photos]}
+ $('storyTitle').textContent='Bài '+number23_(d,i)+' · '+entryLabel23_(d,i)
  $('summary').value=draft.text;$('mediaNote').textContent='';preview();$('editor').showModal()
 }
 function preview(){
@@ -369,7 +416,7 @@ $('files').onchange=async e=>{
 async function saveStory(){
  waitMedia(true);$('mediaNote').textContent='Đang lưu…'
  try{
- const x=await call({role,token:cfg.token,op:'intro',i:draft.i,content:{text:$('summary').value,photos:draft.photos,portrait:draft.portrait}})
+ const x=await call({role,token:cfg.token,op:'intro',i:draft.i,event:draft.event,entryRev:draft.entryRev,content:{text:$('summary').value,photos:draft.photos,portrait:draft.portrait}})
  if(draft.portrait&&x.intros?.[draft.i]?.portrait!==draft.portrait)throw Error('Hãy triển khai Code.gs V5.11 để lưu ảnh vinh danh.')
  if(!x.intros)throw Error('Kiểm tra phiên bản Code.gs.')
  $('editor').close();last='';request()
@@ -378,14 +425,17 @@ async function saveStory(){
 function zoom(i,k){
  const o=intro(i);if(!o.photos.length)return $('viewer').close();zoomed={i,k:(k+o.photos.length)%o.photos.length}
  $('large').src=src(o.photos[zoomed.k])
- $('caption').textContent=d.t[i]+' · '+(zoomed.k+1)+'/'+o.photos.length
+ $('caption').textContent=entryLabel23_(d,i)+' · '+(zoomed.k+1)+'/'+o.photos.length
  if(!$('viewer').open)$('viewer').showModal()
 }
 document.addEventListener('keydown',e=>{
  if($('viewer').open&&['ArrowLeft','ArrowRight'].includes(e.key))zoom(zoomed.i,zoomed.k+(e.key==='ArrowLeft'?-1:1))
 })
 
-function title(i){return 'Bài '+(i+1)+' · '+esc(d.t[i])}
+function number23_(s,i){return s.nos?.[i]??(i+1)}
+function project23_(s,i){return s.projects?.[i]||''}
+function entryLabel23_(s,i){return s.t[i]+(project23_(s,i)?' · '+project23_(s,i):'')}
+function title(i){return 'Bài '+number23_(d,i)+' · '+esc(entryLabel23_(d,i))}
 function link(r){return cfg.url+'?role='+r}
 function qr(r){return '<canvas data-qr="'+r+'"></canvas>'}
 function paint(c){
@@ -455,12 +505,14 @@ function request(op='read',extra={}){
  const write=op!=='read',ticket=++seq
  clearTimeout(timer);polling=true
  if(write){busy=true;document.body.classList.add('busy');status('Đang lưu…')}
- const a={role,token:cfg.token||'',key,id,op,...extra}
+ const a={role,token:cfg.token||'',key,id,op,event:d?.event,entryRev:d?.entryRev||0,...extra}
  function finish(){busy=false;polling=false;document.body.classList.remove('busy')}
  function fail(e){
   if(ticket!==seq)return
   finish();retryAfter=Date.now()+5000;status(e.message||String(e))
   if(role==='admin'&&/Sai khóa/.test(e.message)){cfg.token='';signIn();return}
+  if(op==='entryEdit'&&$('entryBox23').open)$('issue23').textContent=e.message||String(e)
+  if(op==='panelEdit'&&$('panel22').open)$('panelError22').textContent=e.message||String(e)
   if(op==='changePin'&&$('pinBox').open)$('pinMsg').textContent=e.message||String(e)
   if(role==='judge'&&/mã giám khảo|sai mã/i.test(e.message)){
    key='';last='';try{sessionStorage.removeItem('judge.'+cfg.url)}catch{}
@@ -472,6 +524,10 @@ function request(op='read',extra={}){
   if(ticket!==seq)return
   finish()
   if(x.now)offset=x.now-Date.now()
+  if(x.entryRev!==d?.entryRev||x.event!==d?.event){
+   chosen.clear();slides.clear();editing=-1
+   if($('viewer').open)$('viewer').close()
+  }
   if(x.phase!==d?.phase||x.i!==d?.i||write)editing=-1
   if(x.i!==d?.i||x.phase!==d?.phase||x.mediaRev!==d?.mediaRev){if($('viewer').open)$('viewer').close()}
   d=x
@@ -486,11 +542,19 @@ function request(op='read',extra={}){
   }
   if(role==='judge'&&x.j!==undefined)try{sessionStorage.setItem('judge.'+cfg.url,key)}catch(e){}
   syncCue()
-  const signature=role==='screen'&&x.phase==='awards'?[x.phase,x.ceremony?.revealAt,x.ceremony?.step].join('|'):[x.ceremony?.revealAt,x.styleRev,x.ceremony?.step,x.ceremony?.running,x.slideSeconds,x.mediaRev,x.phase,x.i,x.mine,x.round,x.sent,x.j,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
+  const signature=role==='screen'&&x.phase==='awards'?[x.phase,x.ceremony?.revealAt,x.ceremony?.step].join('|'):[x.ceremony?.revealAt,x.styleRev,x.ceremony?.step,x.ceremony?.running,x.slideSeconds,x.mediaRev,x.phase,x.i,x.mine,x.round,x.sent,x.j,x.panelRev,x.entryRev,role==='admin'||role==='screen'||role==='judge'&&x.phase==='vote'?x.rev:''].join('|')
   status('')
   if(write||signature!==last||(d.phase==='awards'&&d.ceremony&&!preShow()&&paintedAt!==d.ceremony.revealAt)){
    last=signature;draw();syncSlides()
    if(op==='resetArena'&&x.backupName)alert('Đã đặt lại. Tải lại các thiết bị. Bản sao trong Google Drive · '+x.backupName)
+   if(op==='entryEdit'){
+    $('entryBox23').close();entryDraft23=null
+    status(({add:'Đã thêm bài mới vào cuối thứ tự trình diễn.',edit:'Đã cập nhật tên và giữ nguyên dữ liệu.',remove:'Đã gỡ khỏi danh sách. Bạn có thể hoàn tác ngay.',undo:'Đã khôi phục bài và các điểm đã chấm.'})[extra.action])
+   }
+   if(op==='panelEdit'){
+    $('panel22').close();panel22=null
+    status(extra.action==='remove'?'Đã gỡ giám khảo và thu hồi mã cũ.':extra.action==='rename'?'Đã cập nhật tên. Mã và điểm được giữ nguyên.':'Đã lưu giám khảo. Hãy gửi riêng mã mới cho người được cấp.')
+   }
    if(op==='changePin'){$('pinBox').close();$('newPin').value='';pinEdit=null}
    if(op==='changePin')status('Đã đổi mã cho '+x.g[extra.judge]+'. Hãy gửi riêng mã mới cho giám khảo.')
    if(op==='resetEntry')status(extra.reopen?'Đã mở lượt chấm mới.':'Đã về phòng chờ. Chọn Mở ở bài muốn chấm.')
@@ -625,7 +689,7 @@ function stageTheme(){
 function controlShow(){
  const c=d.ceremony,r=c.levels[c.step],next=c.levels[c.step+1]
  if(preShow())return '<section class="controls"><h2>Đang chuẩn bị công bố '+esc(d.style.labels[r-1])+'</h2><p>Chờ hết hồi trống để chuyển bước.</p>'+soundButton()+'</section>'
- return '<section class="controls">'+soundButton()+'<small>Đang trao giải · '+(c.step+1)+' / '+c.levels.length+'</small><h1>'+esc(d.style.labels[r-1])+'</h1><p>'+d.winners.filter(x=>x.rank===r).map(x=>esc(d.t[x.i])).join(' · ')+'</p><p>'+(next?(c.running?'Tự chuyển hạng sau <time id="remaining"></time>':'Chờ hiệu lệnh của MC'):'Máy chiếu tự chuyển từ Top 3 sang kết quả. Bấm công bố để mở bảng điểm trên điện thoại.')+'</p><nav>'+(next?btn(c.running?'Tạm dừng':'Tiếp tục tự động',c.running?'pauseAward':'resumeAward')+btn('Hiện hạng '+next,'nextAward','','primary'):btn('Công bố bảng tổng sắp cho tất cả','release','','primary'))+btn('Phát lại từ đầu','replay')+'</nav></section><small>Bảng điểm riêng của quản trị viên</small>'+ranking()
+ return '<section class="controls">'+soundButton()+'<small>Đang trao giải · '+(c.step+1)+' / '+c.levels.length+'</small><h1>'+esc(d.style.labels[r-1])+'</h1><p>'+d.winners.filter(x=>x.rank===r).map(x=>esc(entryLabel23_(d,x.i))).join(' · ')+'</p><p>'+(next?(c.running?'Tự chuyển hạng sau <time id="remaining"></time>':'Chờ hiệu lệnh của MC'):'Máy chiếu tự chuyển từ Top 3 sang kết quả. Bấm công bố để mở bảng điểm trên điện thoại.')+'</p><nav>'+(next?btn(c.running?'Tạm dừng':'Tiếp tục tự động',c.running?'pauseAward':'resumeAward')+btn('Hiện hạng '+next,'nextAward','','primary'):btn('Công bố bảng tổng sắp cho tất cả','release','','primary'))+btn('Phát lại từ đầu','replay')+'</nav></section><small>Bảng điểm riêng của quản trị viên</small>'+ranking()
 }
 const digits18=['', 'number-1.png', 'number-2.png', 'number-3.png']
 const crowns18=['', 'crown-1.png', 'crown-2.png', 'crown-3.png']
@@ -762,7 +826,7 @@ function podiumStage(final=false){
  const face=group.length===1&&group[0].portrait
  let lines17=[]
  group.forEach(q=>{
-  const t=d.t[q.i]
+  const t=entryLabel23_(d,q.i)
   if(group.length===1&&measure(t,74)>680&&t.includes(' ')){
    let words=t.split(' '),a=1
    for(let i=1;i<words.length;i++)if(Math.abs(words.slice(0,i).join(' ').length-t.length/2)<Math.abs(words.slice(0,a).join(' ').length-t.length/2))a=i
@@ -790,7 +854,7 @@ function podiumStage(final=false){
  const show=final||s.points
  const area=834-top-(show?67:14)
  const gap=Math.min(area/names.length,50),start=top+area/2-(names.length-1)*gap/2
- names.forEach((q,i)=>svg+=txt(x,start+gap*i+gap*.36,d.t[q.i],Math.min(gap*.82,41),'#fff',403))
+ names.forEach((q,i)=>svg+=txt(x,start+gap*i+gap*.36,d.t.filter(v=>v===d.t[q.i]).length>1?entryLabel23_(d,q.i):d.t[q.i],Math.min(gap*.82,41),'#fff',403))
  if(show&&names.length)svg+=txt(x,812,names[0].total.toFixed(2),42,color,380,750)
  svg+='</g>'
  })
@@ -849,8 +913,10 @@ function svgBoard20(page){
    s+='<rect x="109" y="'+(mid-22)+'" width="76" height="44" rx="22" fill="#153f73" stroke="#599bcb"/>'
    s+=label(147,mid+9,'KK',25,shade,'middle',750)
   }
-  const name=d.t[r.i],width=scores?533:1240
-  if(measure(name,30,700)>width){
+  const name=d.t[r.i],width=scores?533:1240,project=project23_(d,r.i)
+  if(project){
+   s+=label(235,mid-3,name,30,'#fff','start',730,width)+label(235,mid+25,project,22,'#b9deff','start',530,width)
+  }else if(measure(name,30,700)>width){
    const chars=Array.from(name),midpoint=chars.length/2
    let split=Math.floor(midpoint),gap=Infinity
    chars.forEach((c,i)=>{if(c===' '&&Math.abs(i-midpoint)<gap){gap=Math.abs(i-midpoint);split=i}})
@@ -929,7 +995,7 @@ setInterval(countAward,500)
 
 function podium(){
  const top=d.results.filter(r=>r.rank<=3)
- return '<div class="grid podium '+(top.length===3&&top.every((x,i)=>x.rank===i+1)?'trio':'')+'">'+top.map(r=>'<section data-rank="'+r.rank+'"><div class="place" aria-label="Hạng '+r.rank+'">'+r.rank+'</div><h2>'+esc(d.t[r.i])+'</h2><strong>'+r.total.toFixed(2)+'</strong></section>').join('')+'</div>'
+ return '<div class="grid podium '+(top.length===3&&top.every((x,i)=>x.rank===i+1)?'trio':'')+'">'+top.map(r=>'<section data-rank="'+r.rank+'"><div class="place" aria-label="Hạng '+r.rank+'">'+r.rank+'</div><h2>'+esc(entryLabel23_(d,r.i))+'</h2><strong>'+r.total.toFixed(2)+'</strong></section>').join('')+'</div>'
 }
 function metrics(done){
  return '<div class="metrics">'+[['Bài đã chấm',done+' / '+d.t.length],['Giám khảo',d.g.length],['Phiếu khán giả',d.n]].map(([label,val])=>'<div><span>'+label+'</span><strong>'+val+'</strong></div>').join('')+'</div>'
@@ -943,32 +1009,123 @@ function login(){
  set(hero('Vào phòng chấm','Chỉ cần đăng nhập một lần cho cả buổi.')+'<section><h2>Mã giám khảo</h2><p class="pinHint21">Nhập đúng mã ban tổ chức đã cấp, kể cả chữ hoa, chữ thường và khoảng trắng.</p><textarea class="full" rows="2" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" id="code" aria-label="Mã giám khảo" placeholder="Nhập hoặc dán mã của bạn"></textarea>' +btn('Vào chấm thi','login','','primary full')+'</section>')
 }
 function table(review=false){
- return '<div class="scroll"><table><thead><tr><th>Bài thi</th>'+d.g.map((g,j)=>'<th class="'+(d.j===j?'me':'')+'">'+esc(g)+'</th>').join('')+'</tr></thead><tbody>'+d.t.map((t,i)=>'<tr><td>'+title(i)+'</td>'+d.marks[i].map((m,j)=>'<td class="'+(d.j===j?'me':'')+'">'+(review&&j===d.j&&m!==null?btn(m+' ✎','edit',i):m??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ const former=past22_(d)
+ return '<div class="scroll"><table><thead><tr><th>Bài thi</th>'+d.g.concat(former.map(p=>p.name+' (đã rời ban)')).map((g,j)=>'<th class="'+(d.j===j?'me':'')+'">'+esc(g)+'</th>').join('')+'</tr></thead><tbody>'+d.t.map((t,i)=>'<tr><td>'+title(i)+'</td>'+d.marks[i].concat(former.map(p=>p.scores[i])).map((m,j)=>'<td class="'+(d.j===j?'me':'')+'">'+(review&&j===d.j&&m!==null?btn(m+' ✎','edit',i):m??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 function ranking(){
  if(role==='screen')return book20(podiumStage(true))+'<details><summary>Chi tiết điểm giám khảo</summary>'+table()+'</details>'
  return ('<h1>Kết quả chung cuộc</h1><p>'+d.n+' phiếu · Giám khảo 70% · Khán giả 30%</p>'+podium())+'<section class="scroll"><table><tr><th>Bài thi</th><th>Hạng</th><th>TB GK</th><th>Lượt chọn</th><th>Điểm KG</th><th>Tổng</th></tr>'+d.results.map(r=>'<tr><td>'+title(r.i)+'</td><td>'+r.rank+'</td><td>'+r.avg.toFixed(2)+'</td><td>'+d.counts[r.i]+'</td><td>'+r.pop.toFixed(2)+'</td><td class="hot">'+r.total.toFixed(2)+'</td></tr>').join('')+'</table></section><details><summary>Chi tiết điểm giám khảo</summary>'+table()+'</details>'
 }
 function setup(){
- return '<section><h2>Đã có dữ liệu?</h2><input type="file" id="source" accept=".tsv,.json">'+btn('Nhập dữ liệu','migrate')+'</section><section><h1>Tạo cuộc thi</h1><p>Mỗi dòng một tên riêng biệt. Kiểm tra kỹ trước khi tạo, danh sách được cố định cho cả buổi.</p><div class="grid"><label>Giám khảo (1–20)<textarea id="g" placeholder="An&#10;Bình"></textarea></label><label>Bài thi (3–80)<textarea id="t" placeholder="Team 1&#10;Team 2&#10;Team 3&#10;Team 4"></textarea></label></div>'+btn('Tạo danh sách và cấp mã','create','','primary')+'</section>'
+ return '<section><h2>Đã có dữ liệu?</h2><input type="file" id="source" accept=".tsv,.json">'+btn('Nhập dữ liệu','migrate')+'</section><section><h1>Tạo cuộc thi</h1><p>Mỗi dòng một giám khảo hoặc một bài. Mỗi bài có thể ghi theo mẫu Tên thí sinh | Tên bài thi. Bạn có thể chỉnh danh sách sau khi tạo.</p><div class="grid"><label>Giám khảo (1–20)<textarea id="g" placeholder="An&#10;Bình"></textarea></label><label>Thí sinh và bài thi (1–80)<textarea id="t" placeholder="An | Trợ lý AI&#10;Bình | Kiểm tra bề mặt&#10;Chi | Kế hoạch sản xuất"></textarea></label></div>'+btn('Tạo danh sách và cấp mã','create','','primary')+'</section>'
 }
+let panel22=null
+const actions22={add:'Thêm giám khảo',rename:'Đổi tên',replace:'Thay người',remove:'Gỡ giám khảo'}
+function panelList22(){
+ const past=d.past||[]
+ return '<details id="keys"><summary>Quản lý giám khảo · '+d.g.length+' / 20</summary><div class="line panelHead22"><span>Mã riêng của giám khảo</span>'+btn('+ Thêm giám khảo','panelAdd','','primary',d.g.length>=20)+'</div>'+
+ d.g.map((g,j)=>'<div class="person22"><div class="name22"><span class="avatar22">'+esc(Array.from(g)[0].toUpperCase())+'</span><div><strong>'+esc(g)+'</strong><div>Đã chấm '+d.marks.filter(row=>Number.isInteger(row[j])).length+' / '+d.t.length+' bài</div></div></div><code dir="auto">'+esc(d.keys[j])+'</code><div class="ops22">'+btn('Đổi tên','panelRename',j)+btn('Đổi mã','editPin',j)+btn('Thay người','panelReplace',j)+btn('Gỡ','panelRemove',j,'remove22',d.g.length===1)+'</div></div>').join('')+
+ (past.length?'<details class="past22"><summary>Giám khảo đã rời ban · '+past.length+'</summary>'+past.map(p=>'<p>'+esc(p.name)+' · '+p.scores.filter(Number.isInteger).length+' bài · '+(p.keep?'Tính điểm đã gửi':'Không tính điểm đã gửi')+'</p>').join('')+'</details>':'')+'</details>'
+}
+function randomCode22(){
+ let pin
+ do{pin=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0')}while(d.keys.includes(pin))
+ return pin
+}
+function openPanel22(action,k){
+ const add=action==='add',fresh=add||action==='replace',leave=action==='remove'||action==='replace'
+ const snapshot=leave?d.marks.map(row=>row[k]):[]
+ const marked=snapshot.filter(Number.isInteger).length
+ panel22={action,judge:k,phase:d.phase,event:d.event,panelRev:d.panelRev||0,previous:add?undefined:d.keys[k],snapshot}
+ const name=add?'':d.g[k]
+ const label=actions22[action]
+ const box=$('panel22')
+ box.innerHTML='<h2 id="panelTitle22">'+label+'</h2>'+(add?'':'<p>Giám khảo hiện tại · <strong>'+esc(name)+'</strong></p>')+
+ (action==='remove'?'':'<label for="panelName22">'+(fresh?'Tên giám khảo mới':'Tên hiển thị')+'</label><input class="full" id="panelName22" type="text" autocomplete="off" maxlength="80" placeholder="Họ và tên">')+
+ (fresh?'<div class="line"><label for="panelCode22">Mã đăng nhập mới</label>'+btn('Tạo ngẫu nhiên','panelRandom')+'</div><textarea rows="2" id="panelCode22" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Nhập mã tùy chọn"></textarea><p>Mã phân biệt chữ hoa, chữ thường và khoảng trắng.</p>':'')+
+ (action==='rename'?'<p>Giữ nguyên mã đăng nhập và toàn bộ điểm. Nếu đổi sang người khác, hãy dùng Thay người.</p>':'')+
+ (leave?'<div class="notice22"><strong>Mã cũ sẽ hết hiệu lực.</strong> '+(marked?'<label class="keep22"><input id="panelKeep22" type="checkbox" checked> Giữ '+marked+' điểm đã gửi dưới tên '+esc(name)+'</label><span>Bỏ chọn để loại các điểm này khỏi điểm trung bình.</span>':'Giám khảo chưa gửi điểm.')+'</div>':'')+
+ (action==='replace'&&d.phase==='live'&&Number.isInteger(snapshot[d.i])?'<p>Nếu giữ điểm cũ và người mới cũng chấm bài đang mở, cả hai điểm đều được tính cho bài này.</p>':'')+
+ (fresh?'<p>'+(['vote','stop'].includes(d.phase)?'Đã kết thúc phần chấm. Người mới chỉ xem được điểm, không thể chấm thay.':'Giám khảo mới có cột điểm riêng, có thể chấm bài đang mở và các bài tiếp theo. Bài đã chốt không cần chấm lại.')+'</p>':'')+
+ '<p id="panelError22" role="alert"></p><nav>'+btn('Hủy','panelCancel')+btn(action==='rename'?'Lưu tên':label,'panelSave','',action==='remove'?'red':'primary')+'</nav>'
+ if(action==='rename')$('panelName22').value=name
+ if(fresh)$('panelCode22').value=randomCode22()
+ box.showModal()
+ if(action!=='remove')$('panelName22').focus()
+}
+function savePanel22(){
+ if(!panel22)return
+ const a=panel22,name=$('panelName22')?.value.trim()||'',pin=pinText21($('panelCode22')?.value),keep=$('panelKeep22')?.checked??true
+ const warn=t=>{$('panelError22').textContent=t}
+ if(a.action!=='remove'&&!name)return warn('Vui lòng nhập tên giám khảo.')
+ if(a.action==='add'||a.action==='replace'){
+  if(!pin.trim())return warn('Vui lòng nhập mã đăng nhập.')
+  if(d.keys.includes(pin))return warn('Mã đang được dùng. Hãy chọn mã khác.')
+ }
+ if(!keep&&!confirm('Loại khỏi điểm trung bình tất cả điểm do '+d.g[a.judge]+' đã chấm? Các bài không còn điểm sẽ cần chấm lại.'))return
+ request('panelEdit',{...a,name,pin,keep})
+}
+
+let entryDraft23=null
+function entries23(){
+ const open=['wait','live','reveal'].includes(d.phase),max=d.t.length>=80,people=new Set(d.t)
+ return '<details id="entries23"><summary>Quản lý thí sinh và bài thi</summary><div class="line top23"><strong>'+people.size+' thí sinh · '+d.t.length+' / 80 bài</strong>'+btn('+ Thêm thí sinh / bài thi','add23','','primary',!open||max)+'</div>'+
+ (!open?'<p>Đã mở bình chọn. Bạn có thể sửa tên, danh sách bài thi được giữ nguyên.</p>':d.t.length<3?'<p>Cần ít nhất 3 bài để khán giả có thể bình chọn.</p>':'')+
+ (open&&d.removed23?.length?'<div class="line undo23"><span>Vừa gỡ bài '+d.removed23.join(', ')+'</span>'+btn('Hoàn tác gỡ','undo23')+'</div>':'')+
+ d.order.map(i=>{
+  const count=scores22_(d,i).filter(Number.isInteger).length
+  const active=d.i===i&&d.phase==='live'
+  return '<div class="row23'+(active?' active23':'')+'"><div class="tag23">BÀI '+String(number23_(d,i)).padStart(2,'0')+'</div><div class="text23"><strong>'+esc(d.t[i])+'</strong><div>'+esc(project23_(d,i)||'Chưa đặt tên bài thi')+'</div><span>'+(active?'Đang chấm · ':'')+count+' điểm đã gửi · '+intro(i).photos.length+' ảnh</span></div><div class="ops22">'+btn('Đổi tên','edit23',i)+btn('Ảnh & mô tả','story',i)+(open?btn('+ Bài','more23',i,'',max)+btn('Gỡ','remove23',i,'remove22',d.t.length<=1):'')+'</div></div>'
+ }).join('')+'</details>'
+}
+function editEntry23(mode,i){
+ const add=mode==='add',remove=mode==='remove',newPerson=add&&i<0
+ const name=newPerson?'':d.t[i],project=add?'':project23_(d,i)
+ const num=add?null:number23_(d,i),same=d.t.filter(t=>t===name).length
+ const count=remove?scores22_(d,i).filter(Number.isInteger).length:0
+ entryDraft23={action:mode,i,no:num,phase:d.phase,event:d.event,entryRev:d.entryRev||0,version:d.rev}
+ const dialog=$('entryBox23')
+ dialog.innerHTML='<h2 id="heading23">'+(add?'Thêm thí sinh và bài thi':remove?'Gỡ bài '+num:'Đổi tên · Bài '+num)+'</h2>'+
+ (remove?'<div class="note23"><strong>'+esc(entryLabel23_(d,i))+'</strong><p>'+count+' điểm đã gửi · '+intro(i).photos.length+' ảnh giới thiệu</p></div>':
+ '<label for="who23">Tên thí sinh</label><input id="who23" class="full" autocomplete="off" maxlength="80" placeholder="Ví dụ: Nelly Pham"'+(add?' list="people23"':'')+'>'+
+ (add?'<datalist id="people23">'+[...new Set(d.t)].map(t=>'<option value="'+esc(t)+'"></option>').join('')+'</datalist>':'')+
+ '<label for="what23">Tên bài thi</label><input id="what23" class="full" autocomplete="off" maxlength="80" placeholder="Ví dụ: AssemblyBuilder"><p>Bạn có thể để trống tên bài thi và bổ sung sau.</p>')+
+ (!add&&same>1?'<label class="note23"><input type="checkbox" id="all23"> '+(remove?'Gỡ cả '+same+' bài của ':'Đổi tên thí sinh trên cả '+same+' bài của ')+esc(name)+'</label>':'')+
+ '<p>'+(add?'Dùng tên có sẵn để thêm bài cho cùng thí sinh. Bài mới được xếp cuối thứ tự trình diễn.':remove?'Bài được gỡ cùng điểm, ảnh và mô tả. Nếu gỡ bài đang trình chiếu, máy chiếu sẽ về phòng chờ. Các bài khác giữ nguyên số và dữ liệu.':'Thao tác này giữ nguyên số bài, điểm, ảnh, mô tả và phiếu bình chọn. Tên bài thi chỉ đổi cho bài đang chọn.')+'</p>'+
+ '<p id="issue23" role="alert"></p><nav>'+btn('Hủy','cancel23')+btn(remove?'Xác nhận gỡ':add?'Thêm bài':'Lưu thay đổi','save23','',remove?'red':'primary')+'</nav>'
+ if(!remove){$('who23').value=name;$('what23').value=project}
+ dialog.showModal()
+ if(!remove)$(add&&!newPerson?'what23':'who23').focus()
+}
+function saveEntry23(){
+ const item=entryDraft23
+ if(!item)return
+ const all=$('all23')?.checked===true
+ if(item.action==='remove'){
+  if(all&&!confirm('Gỡ tất cả bài thi của thí sinh này cùng điểm và phần giới thiệu?'))return
+  return request('entryEdit',{...item,all})
+ }
+ const name=$('who23').value.trim(),project=$('what23').value.trim()
+ if(!name){$('issue23').textContent='Vui lòng nhập tên thí sinh.';return}
+ request('entryEdit',{...item,name,project,all})
+}
+
 function admin(){
  const p=d.phase,i=d.i,complete=k=>d.marks[k].every(Number.isInteger)||!!d.closed?.[k],all=d.order.every(complete)
- let h=hero('Điều khiển cuộc thi')+metrics(d.order.filter(complete).length)+ceremonyConfig()+'<details id="links"><summary>Link máy chiếu, giám khảo và khán giả</summary>'+['screen','judge','fan'].map(r=>'<p>'+labels[r]+'<input class="full" readonly onclick="this.select()" value="'+esc(link(r))+'"></p>').join('')+'</details><details id="keys"><summary>Mã riêng của giám khảo</summary>'+d.g.map((g,j)=>'<div class="line"><strong>'+esc(g)+'</strong><code>'+esc(d.keys[j])+'</code>'+btn('Đổi mã','editPin',j)+'</div>').join('')+'</details>'
+ let h=hero('Điều khiển cuộc thi')+metrics(d.order.filter(complete).length)+ceremonyConfig()+'<details id="links"><summary>Link máy chiếu, giám khảo và khán giả</summary>'+['screen','judge','fan'].map(r=>'<p>'+labels[r]+'<input class="full" readonly onclick="this.select()" value="'+esc(link(r))+'"></p>').join('')+'</details>'+entries23()+panelList22()
  h+='<div class="line config"><strong>Máy chiếu · '+timingText(d.slideSeconds??6)+'</strong>'+btn('Chỉnh thời gian chuyển ảnh','timingBox')+'</div>'
- h+='<details id="stories" ><summary>Ảnh và mô tả bài thi</summary>'+d.order.map(k=>'<div class="line"><strong>'+title(k)+' · '+intro(k).photos.length+' ảnh'+(intro(k).text?' · Có mô tả':'')+'</strong>'+btn('Chỉnh sửa','story',k)+'</div>').join('')+'</details>'
  if(['wait','live','reveal'].includes(p)){
   const next=d.order.find(k=>!complete(k))
   h+='<section><small>'+d.order.filter(complete).length+' / '+d.t.length+' bài hoàn tất</small><h2>'+(i<0?'Sẵn sàng bắt đầu':title(i))+'</h2>'
-  if(i>=0)h+='<p>'+d.g.map((g,j)=>esc(g)+(d.marks[i][j]?' ✓':' …')).join('　')+'</p>'
-  h+='<div class="line">'+(p==='live'?btn('Hiện điểm lên máy chiếu','reveal','','primary',!complete(i)):'')+(next!==undefined?btn('Mở bài '+(next+1),'show',next,'primary',p==='live'&&!complete(i)):'')+'</div></section>'
+  if(i>=0)h+='<p>'+d.g.map((g,j)=>esc(g)+(d.marks[i][j]?' ✓':' …')).concat(past22_(d,i).map(p=>esc(p.name)+' ✓ (đã rời ban)')).join('　')+'</p>'
+  h+='<div class="line">'+(p==='live'?btn('Hiện điểm lên máy chiếu','reveal','','primary',!complete(i)):'')+(next!==undefined?btn('Mở bài '+number23_(d,next),'show',next,'primary',p==='live'&&!complete(i)):'')+'</div></section>'
   if(p==='live'&&!complete(i)&&d.ready>0){
    const k=d.order.find(x=>x!==i&&!complete(x))
-   h+='<section><h2>Chốt với '+d.ready+'/'+d.g.length+' giám khảo</h2><p>Chưa chấm · '+d.g.filter((_,j)=>d.marks[i][j]===null).map(esc).join(', ')+'</p><p>Chỉ tính trung bình các điểm đã nhận. Giám khảo vắng vẫn được chấm bài sau.</p><div class="line">'+btn('Chốt và hiện điểm','partialReveal',i)+(k!==undefined?btn('Chốt và mở bài '+(k+1),'partialNext',k,'primary'):'')+'</div></section>'
+   h+='<section><h2>Chốt với '+d.ready+'/'+(d.panelTotal||d.g.length)+' giám khảo</h2><p>Chưa chấm · '+d.g.filter((_,j)=>d.marks[i][j]===null).map(esc).join(', ')+'</p><p>Chỉ tính trung bình các điểm đã nhận. Giám khảo vắng vẫn được chấm bài sau.</p><div class="line">'+btn('Chốt và hiện điểm','partialReveal',i)+(k!==undefined?btn('Chốt và mở bài '+number23_(d,k),'partialNext',k,'primary'):'')+'</div></section>'
   }
-  if(i>=0)h+='<section class="retryPanel"><h2>Chấm lại bài '+(i+1)+' · '+esc(d.t[i])+'</h2><p>Đã nhận '+d.marks[i].filter(Number.isInteger).length+'/'+d.g.length+' điểm. Chỉ xóa điểm của bài này. Các bài khác giữ nguyên.</p><div class="line">'+btn('Xóa điểm và về phòng chờ','clearEntry',i)+btn('Xóa điểm và chấm lại ngay','retryEntry',i)+'</div></section>'
-  if(all)h+=timeForm()
-  h+='<section><h2>Thứ tự trình diễn</h2>'+d.order.map((k,z)=>'<div class="line '+(k===i?'onAir':'')+'"><strong>'+(d.closed?.[k]?'✓ '+d.marks[k].filter(Number.isInteger).length+'/'+d.g.length+' GK · ':complete(k)?'✓ ':'')+title(k)+'</strong>'+btn('↑','up',k,'',!z)+btn('↓','down',k,'',z===d.order.length-1)+btn(k===i&&p==='live'?'Đang chấm':complete(k)?'Chấm lại':'Mở', 'show',k,'',p==='live'&&(!complete(i)||i===k))+'</div>').join('')+'</section>'
+  if(i>=0)h+='<section class="retryPanel"><h2>Chấm lại bài '+number23_(d,i)+' · '+esc(d.t[i])+'</h2><p>Đã nhận '+scores22_(d,i).filter(Number.isInteger).length+'/'+(d.panelTotal||d.g.length)+' điểm. Chỉ xóa điểm của bài này. Các bài khác giữ nguyên.</p><div class="line">'+btn('Xóa điểm và về phòng chờ','clearEntry',i)+btn('Xóa điểm và chấm lại ngay','retryEntry',i)+'</div></section>'
+  if(all&&d.t.length>=3)h+=timeForm();else if(d.t.length<3)h+='<p>Cần ít nhất 3 bài thi để mở bình chọn.</p>'
+  h+='<section><h2>Thứ tự trình diễn</h2>'+d.order.map((k,z)=>'<div class="line '+(k===i?'onAir':'')+'"><strong>'+(d.closed?.[k]?'✓ '+scores22_(d,k).filter(Number.isInteger).length+'/'+(d.g.length+past22_(d,k).length)+' GK · ':complete(k)?'✓ ':'')+title(k)+'</strong>'+btn('↑','up',k,'',!z)+btn('↓','down',k,'',z===d.order.length-1)+btn(k===i&&p==='live'?'Đang chấm':complete(k)?'Chấm lại':'Mở', 'show',k,'',p==='live'&&(!complete(i)||i===k))+'</div>').join('')+'</section>'
  }
  if(p==='vote')h+='<section><h2><time id="clock"></time>　'+d.n+' phiếu</h2>'+btn('Dừng bình chọn và sửa điểm','stop','','red')+'</section>'
  if(p==='stop')h+='<section><h2>Đã khóa điểm và '+d.n+' phiếu</h2>'+btn('Bắt đầu trao giải','publish','','primary',!d.n)+'</section>'+timeForm()+(d.results?'<small>Xem trước riêng cho quản trị viên</small>'+ranking():'')
@@ -978,13 +1135,13 @@ function timeForm(){return '<section><h2>Bình chọn và rà soát điểm</h2>
 function screen(){
  if(['wait','vote'].includes(d.phase))return portal(d.phase==='vote')
  if(d.phase==='stop')return '<section class="board">'+wave()+'<div class="eyebrow">'+esc(d?.style?.name||'Cuộc thi ứng dụng AI')+'</div><h1>Đã kết thúc bình chọn</h1><h2>'+d.n+' phiếu · Chờ công bố kết quả</h2></section>'
- const heading='<h1 class="stageTitle"><span>'+String(d.i+1).padStart(2,'0')+' /</span>'+esc(d.t[d.i])+'</h1>'+info(d.i)
- if(d.phase==='live')return heading+'<section class="board"><div class="big">'+d.ready+' / '+d.g.length+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+d.g.length+'"></progress></section>'
+ const heading='<h1 class="stageTitle"><span>'+String(number23_(d,d.i)).padStart(2,'0')+' /</span>'+esc(entryLabel23_(d,d.i))+'</h1>'+info(d.i)
+ if(d.phase==='live')return heading+'<section class="board"><div class="big">'+d.ready+' / '+(d.panelTotal||d.g.length)+'</div><h2>giám khảo đã gửi điểm</h2><progress value="'+d.ready+'" max="'+(d.panelTotal||d.g.length)+'"></progress></section>'
  return heading+'<div class="grid revealGrid">'+d.g.map((g,j)=>'<section><h2>'+esc(g)+'</h2><div class="big">'+(d.scores[j]??'—')+'</div></section>').join('')+'</div><section class="totalScore"><h2>Điểm trung bình　'+(d.scores.reduce((a,b)=>a+(b??0),0)/d.scores.filter(Number.isInteger).length).toFixed(2)+'</h2></section>'
 }
 function pad(i){
  const m=d.phase==='vote'?d.marks[i][d.j]:d.mine
- return '<section><small>Dự án '+String(i+1).padStart(2,'0')+' · Thang điểm 10</small><h2>'+esc(d.t[i])+'</h2>'+info(i)+'<p>'+(m?'Đã lưu '+m+'/10. Chọn lại để thay điểm.':'Chọn điểm rồi xác nhận.')+'</p><div class="score">'+Array.from({length:10},(_,k)=>btn(k+1,'score',k+1,m===k+1?'picked':'')).join('')+'</div></section>'
+ return '<section><small>Dự án '+String(number23_(d,i)).padStart(2,'0')+' · Thang điểm 10</small><h2>'+esc(entryLabel23_(d,i))+'</h2>'+info(i)+'<p>'+(m?'Đã lưu '+m+'/10. Chọn lại để thay điểm.':'Chọn điểm rồi xác nhận.')+'</p><div class="score">'+Array.from({length:10},(_,k)=>btn(k+1,'score',k+1,m===k+1?'picked':'')).join('')+'</div></section>'
 }
 function judge(){
  let h='<div class="line"><strong>'+esc(d.g[d.j])+'</strong>'+btn('Thoát','exit')+'</div>'
@@ -997,7 +1154,7 @@ function fan(){
  if(d.phase==='stop')return '<section><h1>Đã hết giờ</h1>Chờ công bố kết quả.</section>'
  if(d.phase!=='vote')return hero('Chưa mở bình chọn','Hãy chờ thông báo từ ban tổ chức.')
  if(d.sent)return '<section><h1>Đã ghi nhận phiếu</h1>Cảm ơn bạn đã bình chọn. Bảng điểm sẽ hiện sau khi ban tổ chức công bố.</section>'
- return hero('Chọn 3 bài yêu thích')+'<section><time id="clock"></time><p>Mỗi trình duyệt một phiếu. Trang lưu ID ngẫu nhiên để hạn chế gửi trùng.</p><div class="ballot">'+d.t.map((t,i)=>'<article class="entry"><strong>'+title(i)+'</strong>'+info(i)+btn(chosen.has(i)?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+(i+1),'pick',i,'full '+(chosen.has(i)?'picked':''),!chosen.has(i)&&chosen.size===3)+'</article>').join('')+'</div><div class="bar">'+btn('Gửi bình chọn · '+chosen.size+'/3','send','','full primary',chosen.size!==3)+'</div></section>'
+ return hero('Chọn 3 bài yêu thích')+'<section><time id="clock"></time><p>Mỗi trình duyệt một phiếu. Trang lưu ID ngẫu nhiên để hạn chế gửi trùng.</p><div class="ballot">'+d.t.map((t,i)=>'<article class="entry"><strong>'+title(i)+'</strong>'+info(i)+btn(chosen.has(i)?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+number23_(d,i),'pick',i,'full '+(chosen.has(i)?'picked':''),!chosen.has(i)&&chosen.size===3)+'</article>').join('')+'</div><div class="bar">'+btn('Gửi bình chọn · '+chosen.size+'/3','send','','full primary',chosen.size!==3)+'</div></section>'
 }
 let paintedAt=null;function draw(){paintedAt=preShow()?null:d?.ceremony?.revealAt;
  const details=Array.from(document.querySelectorAll('details[open]')).map(e=>e.id)
@@ -1013,6 +1170,20 @@ let paintedAt=null;function draw(){paintedAt=preShow()?null:d?.ceremony?.revealA
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-op]');if(!b||busy)return
  const op=b.dataset.op,i=Number(b.dataset.arg)
+ if(op==='add23')return editEntry23('add',-1)
+ if(op==='more23')return editEntry23('add',i)
+ if(op==='edit23')return editEntry23('edit',i)
+ if(op==='remove23')return editEntry23('remove',i)
+ if(op==='cancel23')return $('entryBox23').close()
+ if(op==='save23')return saveEntry23()
+ if(op==='undo23')return request('entryEdit',{action:'undo',phase:d.phase,version:d.rev})
+ if(op==='panelAdd')return openPanel22('add',-1)
+ if(op==='panelRename')return openPanel22('rename',i)
+ if(op==='panelReplace')return openPanel22('replace',i)
+ if(op==='panelRemove')return openPanel22('remove',i)
+ if(op==='panelCancel')return $('panel22').close()
+ if(op==='panelRandom'){$('panelCode22').value=randomCode22();$('panelError22').textContent='';return}
+ if(op==='panelSave')return savePanel22()
  if(op==='editPin'){
   pinEdit={judge:i,event:d.event,previous:d.keys[i]}
   $('pinTitle').textContent='Đổi mã · '+d.g[i];$('newPin').value='';$('pinMsg').textContent=''
@@ -1032,12 +1203,12 @@ document.addEventListener('click',e=>{
  }
  if(op==='partialNext'||op==='partialReveal'){
   const next=op==='partialNext'?i:null
-  if(confirm('Chốt bài '+(d.i+1)+' · '+d.t[d.i]+' với '+d.ready+'/'+d.g.length+' giám khảo?\nVắng · '+d.g.filter((_,j)=>d.marks[d.i][j]===null).join(', ')+'\n'+(next===null?'Hiện điểm lên máy chiếu.':'Chuyển tới bài '+(next+1)+' · '+d.t[next])))request('closePartial',{i:d.i,event:d.event,version:d.rev,next})
+  if(confirm('Chốt bài '+number23_(d,d.i)+' · '+entryLabel23_(d,d.i)+' với '+d.ready+'/'+(d.panelTotal||d.g.length)+' giám khảo?\nVắng · '+d.g.filter((_,j)=>d.marks[d.i][j]===null).join(', ')+'\n'+(next===null?'Hiện điểm lên máy chiếu.':'Chuyển tới bài '+number23_(d,next)+' · '+d.t[next])))request('closePartial',{i:d.i,event:d.event,version:d.rev,next})
   return
  }
  if(op==='retryEntry'||op==='clearEntry'){
-  const reopen=op==='retryEntry',count=d.marks[i].filter(Number.isInteger).length
-  if(confirm('Bài '+(i+1)+' · '+d.t[i]+'\nXóa toàn bộ '+count+' điểm đã gửi và '+(reopen?'mở lại bài này ngay':'đưa giám khảo về phòng chờ')+'?\nKhông thể hoàn tác trong ứng dụng.'))request('resetEntry',{i,version:d.rev,event:d.event,reopen})
+  const reopen=op==='retryEntry',count=scores22_(d,i).filter(Number.isInteger).length
+  if(confirm('Bài '+number23_(d,i)+' · '+entryLabel23_(d,i)+'\nXóa toàn bộ '+count+' điểm đã gửi và '+(reopen?'mở lại bài này ngay':'đưa giám khảo về phòng chờ')+'?\nKhông thể hoàn tác trong ứng dụng.'))request('resetEntry',{i,version:d.rev,event:d.event,reopen})
   return
  }
  if(op==='soundToggle')return request('sound',{enabled:d.style.sound===false})
@@ -1083,29 +1254,29 @@ document.addEventListener('click',e=>{
  if(op==='migrate')return migrate()
  if(op==='login'){const entered=pinText21($('code').value);if(!entered.trim())return status('Nhập mã giám khảo.');key=entered;last='';return request()}
  if(op==='exit'){seq++;clearTimeout(timer);key='';last='';try{sessionStorage.removeItem('judge.'+cfg.url)}catch(e){}status('');return login()}
- if(op==='create'){if(confirm('Cố định danh sách và tạo cuộc thi?'))request(op,{g:$('g').value,t:$('t').value});return}
+ if(op==='create'){if(confirm('Tạo cuộc thi với danh sách này?'))request(op,{g:$('g').value,t:$('t').value,paired:true});return}
  if(op==='pick'){
   chosen.has(i)?chosen.delete(i):chosen.add(i)
   document.querySelectorAll('[data-op="pick"]').forEach(el=>{
    const k=Number(el.dataset.arg),on=chosen.has(k)
    el.classList.toggle('picked',on);el.setAttribute('aria-pressed',on);el.disabled=!on&&chosen.size===3
-   el.textContent=on?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+(k+1)
+   el.textContent=on?'✓ Đã chọn · Bỏ chọn':'Chọn bài '+number23_(d,k)
   })
   const send=document.querySelector('[data-op="send"]')
   send.textContent='Gửi bình chọn · '+chosen.size+'/3';send.disabled=chosen.size!==3;return
  }
- if(op==='send'){if(confirm('Xác nhận phiếu cho các bài '+Array.from(chosen,k=>k+1).join(', ')+'?'))request('ballot',{picks:Array.from(chosen)});return}
+ if(op==='send'){if(confirm('Xác nhận phiếu cho các bài '+Array.from(chosen,k=>number23_(d,k)).join(', ')+'?'))request('ballot',{picks:Array.from(chosen)});return}
  if(op==='edit'){editing=i;draw();document.querySelector('.score').scrollIntoView({block:'center'});return}
  if(op==='score'){
   const k=d.phase==='vote'?editing:d.i
-  if(confirm('Lưu '+i+'/10 cho '+d.t[k]+'?'))request(op,{i:k,value:i,round:d.round||0})
+  if(confirm('Lưu '+i+'/10 cho '+entryLabel23_(d,k)+'?'))request(op,{i:k,value:i,round:d.round||0})
   return
  }
  if(op==='up'||op==='down')return request('move',{i,dir:op==='up'?-1:1})
  if(op==='start'){if(confirm('Bắt đầu đếm ngược và cho phép chỉnh điểm?'))request(op,{minutes:Number($('minutes').value)});return}
  if(op==='stop'&&!confirm('Dừng cả bình chọn và chỉnh điểm ngay?'))return
  if(op==='publish'&&!confirm('Khóa điểm vĩnh viễn và bắt đầu trao giải từ hạng thấp nhất trong Top 3?'))return
- if(op==='show'&&!confirm('Chuyển toàn bộ giám khảo sang bài '+(i+1)+'?'))return
+ if(op==='show'&&!confirm('Chuyển toàn bộ giám khảo sang bài '+number23_(d,i)+'?'))return
  request(op,{i})
 })
 function boot(){
@@ -1134,12 +1305,12 @@ async function backup(csv){
  try{
  const {backup:s}=await call({role,token:cfg.token,op:'export'})
  if(!csv)return saveFile('ChamThi-private.json',JSON.stringify(s))
- const rows=[['Bài','Tên','Lượt chọn','Hạng','TB GK','Điểm KG','Tổng',...s.g]]
+ const rows=[['Bài','Thí sinh','Tên bài thi','Lượt chọn','Hạng','TB GK','Điểm KG','Tổng',...s.g,...past22_(s).map(p=>p.name+' (đã rời ban)')]]
  for(const r of (s.phase==='final'?result_(s):s.t.map((_,i)=>({i})))){
-  const i=r.i;rows.push([i+1,s.t[i],s.counts[i],r.rank,r.avg?.toFixed(2),r.pop?.toFixed(2),r.total,...s.marks[i]])
+  const i=r.i;rows.push([number23_(s,i),s.t[i],project23_(s,i),s.counts[i],r.rank,r.avg?.toFixed(2),r.pop?.toFixed(2),r.total,...s.marks[i],...past22_(s).map(p=>p.scores[i])])
  }
  saveFile('Ket-qua.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'))
- saveFile('Phieu.csv','\ufeff'+['Thời gian,Bài A,Bài B,Bài C',...s.votes.map(v=>[new Date(v[1]).toISOString(),...v.slice(2).map(i=>i+1)].join(','))].join('\r\n'))
+ saveFile('Phieu.csv','\ufeff'+['Thời gian,Bài A,Bài B,Bài C',...s.votes.map(v=>[new Date(v[1]).toISOString(),...v.slice(2).map(i=>number23_(s,i))].join(','))].join('\r\n'))
  }catch(e){status(e.message)}
 }
 async function migrate(){
@@ -1154,9 +1325,15 @@ async function migrate(){
  if(confirm('Nhập '+data.g.length+' giám khảo, '+data.t.length+' bài, '+data.votes.length+' phiếu? Trạng thái và giờ kết thúc cũ được giữ nguyên.'))request('import',{state:data})
  }catch(e){status('Kiểm tra tệp V3 Data tải xuống ở định dạng TSV. '+e.message)}
 }
+function past22_(s,i){
+ return (s.past||[]).filter(p=>p.keep&&(i===undefined||Number.isInteger(p.scores[i])))
+}
+function scores22_(s,i){
+ return s.marks[i].concat(past22_(s,i).map(p=>p.scores[i]))
+}
 function result_(s){
  const rows=s.t.map((name,i)=>{
-  const avg=s.marks[i].reduce((a,b)=>a+(b??0),0)/s.marks[i].filter(Number.isInteger).length,pop=10*s.counts[i]/s.votes.length
+  const entries=scores22_(s,i).filter(Number.isInteger),avg=entries.reduce((a,b)=>a+b,0)/entries.length,pop=10*s.counts[i]/s.votes.length
   return {i,avg,pop,total:Math.round((avg*.7+pop*.3)*100)/100}
  }).sort((a,b)=>b.total-a.total||a.i-b.i)
  rows.forEach((r,i)=>r.rank=i&&r.total===rows[i-1].total?rows[i-1].rank:i+1)
